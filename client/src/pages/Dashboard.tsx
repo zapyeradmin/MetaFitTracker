@@ -1,0 +1,333 @@
+import { useEffect } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { useLocation } from "wouter";
+import { useToast } from "@/hooks/use-toast";
+import { useAuth } from "@/hooks/useAuth";
+import { isUnauthorizedError } from "@/lib/authUtils";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { 
+  User, 
+  Edit, 
+  LogOut, 
+  Flame, 
+  Activity, 
+  Target, 
+  Droplets,
+  Utensils,
+  Beef,
+  Wheat,
+  Cookie
+} from "lucide-react";
+import MacroEditor from "@/components/MacroEditor";
+import MacroChart from "@/components/Charts/MacroChart";
+import ProgressChart from "@/components/Charts/ProgressChart";
+import { calculateMetabolics, calculateMacronutrients } from "@/lib/calculations";
+import type { UserProfile } from "@shared/schema";
+
+export default function Dashboard() {
+  const [, setLocation] = useLocation();
+  const { toast } = useToast();
+  const { isAuthenticated, isLoading } = useAuth();
+
+  // Redirect to home if not authenticated
+  useEffect(() => {
+    if (!isLoading && !isAuthenticated) {
+      toast({
+        title: "Unauthorized",
+        description: "You are logged out. Logging in again...",
+        variant: "destructive",
+      });
+      setTimeout(() => {
+        window.location.href = "/api/login";
+      }, 500);
+      return;
+    }
+  }, [isAuthenticated, isLoading, toast]);
+
+  const { data: profile, isLoading: profileLoading, error } = useQuery<UserProfile>({
+    queryKey: ["/api/profile"],
+    retry: false,
+  });
+
+  useEffect(() => {
+    if (error && isUnauthorizedError(error)) {
+      toast({
+        title: "Unauthorized",
+        description: "You are logged out. Logging in again...",
+        variant: "destructive",
+      });
+      setTimeout(() => {
+        window.location.href = "/api/login";
+      }, 500);
+      return;
+    }
+  }, [error, toast]);
+
+  // Redirect to anamnesis if no profile
+  useEffect(() => {
+    if (!profileLoading && !profile && !error) {
+      setLocation("/anamnesis");
+    }
+  }, [profile, profileLoading, error, setLocation]);
+
+  const handleLogout = () => {
+    window.location.href = "/api/logout";
+  };
+
+  if (isLoading || profileLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-dark-bg">
+        <div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
+      </div>
+    );
+  }
+
+  if (!profile) {
+    return null; // Will redirect to anamnesis
+  }
+
+  const age = new Date().getFullYear() - new Date(profile.birthDate).getFullYear();
+  const calculations = calculateMetabolics(profile, age);
+  const macronutrients = calculateMacronutrients(calculations.dailyCalories, profile);
+
+  return (
+    <div className="min-h-screen p-6 bg-dark-bg">
+      <div className="max-w-7xl mx-auto">
+        
+        {/* Header */}
+        <div className="flex items-center justify-between mb-8">
+          <div>
+            <h1 className="text-3xl font-bold font-[Poppins]">Dashboard MetaFit</h1>
+            <p className="text-text-secondary mt-1">Seu plano nutricional personalizado</p>
+          </div>
+          <div className="flex items-center space-x-4">
+            <Button
+              onClick={() => setLocation("/anamnesis")}
+              variant="outline"
+              size="icon"
+              className="glass-card border-white/10 hover:bg-white/10"
+            >
+              <Edit className="h-4 w-4" />
+            </Button>
+            <Button
+              onClick={handleLogout}
+              variant="outline"
+              size="icon"
+              className="glass-card border-white/10 hover:bg-white/10"
+            >
+              <LogOut className="h-4 w-4" />
+            </Button>
+          </div>
+        </div>
+        
+        {/* User Info Section */}
+        <Card className="glass-card rounded-2xl border-white/10 mb-8">
+          <CardContent className="p-6">
+            <div className="flex items-center space-x-6">
+              <div className="w-20 h-20 gradient-primary rounded-full flex items-center justify-center">
+                <User className="text-white text-2xl" />
+              </div>
+              <div className="flex-1">
+                <h2 className="text-2xl font-semibold font-[Poppins]">{profile.fullName}</h2>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4">
+                  <div>
+                    <p className="text-text-secondary text-sm">Idade</p>
+                    <p className="font-semibold">{age} anos</p>
+                  </div>
+                  <div>
+                    <p className="text-text-secondary text-sm">Altura</p>
+                    <p className="font-semibold">{profile.height} cm</p>
+                  </div>
+                  <div>
+                    <p className="text-text-secondary text-sm">Peso Atual</p>
+                    <p className="font-semibold">{profile.currentWeight} kg</p>
+                  </div>
+                  <div>
+                    <p className="text-text-secondary text-sm">Objetivo</p>
+                    <Badge variant="secondary" className="bg-secondary/20 text-secondary">
+                      {profile.objective === 'emagrecimento' ? 'Emagrecimento' :
+                       profile.objective === 'hipertrofia' ? 'Hipertrofia' : 'Manutenção'}
+                    </Badge>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+        
+        {/* Calculations Grid */}
+        <div className="grid lg:grid-cols-3 gap-8 mb-8">
+          
+          {/* Metabolic Calculations */}
+          <div className="lg:col-span-2 space-y-6">
+            
+            {/* TMB and GET Cards */}
+            <div className="grid md:grid-cols-2 gap-6">
+              <Card className="glass-card rounded-2xl border-white/10">
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between mb-4">
+                    <h3 className="font-semibold font-[Poppins] text-lg">TMB</h3>
+                    <div className="w-10 h-10 bg-primary/20 rounded-lg flex items-center justify-center">
+                      <Flame className="text-primary" />
+                    </div>
+                  </div>
+                  <div className="mb-2">
+                    <span className="text-3xl font-bold">{calculations.tmb.toLocaleString()}</span>
+                    <span className="text-text-secondary ml-2">kcal/dia</span>
+                  </div>
+                  <p className="text-text-secondary text-sm">Taxa Metabólica Basal</p>
+                </CardContent>
+              </Card>
+              
+              <Card className="glass-card rounded-2xl border-white/10">
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between mb-4">
+                    <h3 className="font-semibold font-[Poppins] text-lg">GET</h3>
+                    <div className="w-10 h-10 bg-secondary/20 rounded-lg flex items-center justify-center">
+                      <Activity className="text-secondary" />
+                    </div>
+                  </div>
+                  <div className="mb-2">
+                    <span className="text-3xl font-bold">{calculations.get.toLocaleString()}</span>
+                    <span className="text-text-secondary ml-2">kcal/dia</span>
+                  </div>
+                  <p className="text-text-secondary text-sm">Gasto Energético Total</p>
+                </CardContent>
+              </Card>
+            </div>
+            
+            {/* Daily Calories */}
+            <Card className="glass-card rounded-2xl border-white/10">
+              <CardContent className="p-6">
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="font-semibold font-[Poppins] text-lg">Meta Calórica Diária</h3>
+                  <div className="w-10 h-10 bg-accent/20 rounded-lg flex items-center justify-center">
+                    <Target className="text-accent" />
+                  </div>
+                </div>
+                <div className="mb-4">
+                  <span className="text-4xl font-bold">{calculations.dailyCalories.toLocaleString()}</span>
+                  <span className="text-text-secondary ml-2">kcal/dia</span>
+                </div>
+                <div className="w-full bg-white/10 rounded-full h-3">
+                  <div 
+                    className="bg-gradient-to-r from-accent to-primary h-3 rounded-full transition-all duration-500" 
+                    style={{ width: `${Math.min((calculations.dailyCalories / calculations.get) * 100, 100)}%` }}
+                  ></div>
+                </div>
+                <p className="text-text-secondary text-sm mt-2">
+                  {profile.objective === 'emagrecimento' ? `Déficit calórico para ${profile.intensity} emagrecimento` :
+                   profile.objective === 'hipertrofia' ? `Superávit calórico para ${profile.intensity} hipertrofia` :
+                   'Manutenção do peso atual'}
+                </p>
+              </CardContent>
+            </Card>
+            
+            {/* Macronutrients */}
+            <Card className="glass-card rounded-2xl border-white/10">
+              <CardContent className="p-6">
+                <div className="flex items-center justify-between mb-6">
+                  <h3 className="font-semibold font-[Poppins] text-lg">Macronutrientes</h3>
+                  <MacroEditor profile={profile} calculations={calculations} />
+                </div>
+                
+                <div className="grid md:grid-cols-3 gap-6">
+                  <div className="text-center">
+                    <div className="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                      <Beef className="text-primary text-xl" />
+                    </div>
+                    <div className="mb-2">
+                      <div className="text-2xl font-bold">{macronutrients.protein.grams}g</div>
+                      <div className="text-text-secondary text-sm">{macronutrients.protein.calories} kcal</div>
+                    </div>
+                    <div className="text-primary font-semibold">{macronutrients.protein.percentage}%</div>
+                    <p className="text-text-secondary text-sm mt-1">Proteínas</p>
+                  </div>
+                  
+                  <div className="text-center">
+                    <div className="w-16 h-16 bg-secondary/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                      <Wheat className="text-secondary text-xl" />
+                    </div>
+                    <div className="mb-2">
+                      <div className="text-2xl font-bold">{macronutrients.carbs.grams}g</div>
+                      <div className="text-text-secondary text-sm">{macronutrients.carbs.calories} kcal</div>
+                    </div>
+                    <div className="text-secondary font-semibold">{macronutrients.carbs.percentage}%</div>
+                    <p className="text-text-secondary text-sm mt-1">Carboidratos</p>
+                  </div>
+                  
+                  <div className="text-center">
+                    <div className="w-16 h-16 bg-accent/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                      <Cookie className="text-accent text-xl" />
+                    </div>
+                    <div className="mb-2">
+                      <div className="text-2xl font-bold">{macronutrients.fats.grams}g</div>
+                      <div className="text-text-secondary text-sm">{macronutrients.fats.calories} kcal</div>
+                    </div>
+                    <div className="text-accent font-semibold">{macronutrients.fats.percentage}%</div>
+                    <p className="text-text-secondary text-sm mt-1">Gorduras</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+            
+            {/* Hydration */}
+            <Card className="glass-card rounded-2xl border-white/10">
+              <CardContent className="p-6">
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="font-semibold font-[Poppins] text-lg">Hidratação Diária</h3>
+                  <div className="w-10 h-10 bg-blue-500/20 rounded-lg flex items-center justify-center">
+                    <Droplets className="text-blue-400" />
+                  </div>
+                </div>
+                <div className="mb-4">
+                  <span className="text-4xl font-bold">{calculations.waterIntake.toLocaleString()}</span>
+                  <span className="text-text-secondary ml-2">ml/dia</span>
+                </div>
+                <div className="flex items-center space-x-4">
+                  <div className="flex-1">
+                    <div className="w-full bg-white/10 rounded-full h-3">
+                      <div className="bg-gradient-to-r from-blue-500 to-blue-300 h-3 rounded-full transition-all duration-500" style={{ width: "100%" }}></div>
+                    </div>
+                  </div>
+                  <div className="text-blue-400 font-semibold">
+                    <span>{Math.round(calculations.waterIntake / 250)}</span> copos
+                  </div>
+                </div>
+                <p className="text-text-secondary text-sm mt-2">Recomendação: 50ml × peso corporal</p>
+              </CardContent>
+            </Card>
+          </div>
+          
+          {/* Charts Section */}
+          <div className="space-y-6">
+            
+            {/* Macro Distribution Chart */}
+            <Card className="glass-card rounded-2xl border-white/10">
+              <CardContent className="p-6">
+                <h3 className="font-semibold font-[Poppins] text-lg mb-4">Distribuição de Macros</h3>
+                <div className="h-[300px]">
+                  <MacroChart macronutrients={macronutrients} />
+                </div>
+              </CardContent>
+            </Card>
+            
+            {/* Progress Chart */}
+            <Card className="glass-card rounded-2xl border-white/10">
+              <CardContent className="p-6">
+                <h3 className="font-semibold font-[Poppins] text-lg mb-4">Progresso Semanal</h3>
+                <div className="h-[300px]">
+                  <ProgressChart currentWeight={profile.currentWeight} goalWeight={profile.goalWeight} />
+                </div>
+              </CardContent>
+            </Card>
+            
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,116 @@
+# MetaFit - Personalized Fitness Application
+
+## Overview
+
+MetaFit is a comprehensive fitness and nutrition application that provides personalized meal plans and metabolic calculations based on scientific principles. The application helps users calculate their BMR (Basal Metabolic Rate), TDEE (Total Daily Energy Expenditure), and macronutrient distribution to achieve their fitness goals through evidence-based nutrition planning.
+
+## System Architecture
+
+### Frontend Architecture
+- **Framework**: React 18 with TypeScript
+- **Build Tool**: Vite for fast development and optimized production builds
+- **Routing**: Wouter for lightweight client-side routing
+- **State Management**: TanStack Query (React Query) for server state management
+- **UI Framework**: Shadcn/ui components built on Radix UI primitives
+- **Styling**: Tailwind CSS with custom CSS variables for theming
+- **Charts**: Recharts for data visualization (macro distribution and progress tracking)
+
+### Backend Architecture
+- **Runtime**: Node.js with Express.js framework
+- **Language**: TypeScript with ES modules
+- **Authentication**: Replit Auth with OpenID Connect integration
+- **Session Management**: Express sessions with PostgreSQL storage
+- **API Design**: RESTful API with error handling middleware
+
+### Data Storage Solutions
+- **Primary Database**: PostgreSQL (Neon serverless)
+- **ORM**: Drizzle ORM with type-safe schema definitions
+- **Session Storage**: PostgreSQL table-based session store
+- **Migration Strategy**: Drizzle Kit for database migrations
+
+## Key Components
+
+### Authentication System
+- **Provider**: Replit Auth using OpenID Connect
+- **Session Strategy**: Server-side sessions stored in PostgreSQL
+- **User Management**: Automatic user creation/update on authentication
+- **Route Protection**: Middleware-based authentication checks
+
+### User Profile Management
+- **Anamnesis System**: Multi-step form for collecting user health data
+- **Profile Data**: Personal information, physical metrics, fitness goals
+- **Validation**: Zod schema validation for type safety
+- **Custom Macros**: User-configurable macronutrient distributions
+
+### Metabolic Calculations
+- **BMR Calculation**: Mifflin-St Jeor equation implementation
+- **TDEE Calculation**: Activity factor-based total energy expenditure
+- **Caloric Goals**: Objective and intensity-based calorie adjustments
+- **Macronutrient Distribution**: Customizable protein, carbohydrate, and fat ratios
+
+### Data Visualization
+- **Macro Charts**: Pie charts showing macronutrient distribution
+- **Progress Tracking**: Line charts for weight progression over time
+- **Interactive Elements**: Tooltips and responsive design
+
+## Data Flow
+
+1. **User Authentication**: Users authenticate via Replit Auth, creating/updating user records
+2. **Profile Creation**: New users complete anamnesis questionnaire with personal and fitness data
+3. **Metabolic Calculations**: System calculates BMR, TDEE, and caloric goals based on user data
+4. **Macro Distribution**: Default or custom macronutrient ratios are applied
+5. **Dashboard Display**: Calculated values and charts are presented in the user dashboard
+6. **Profile Updates**: Users can modify their data and macro preferences as needed
+
+## External Dependencies
+
+### Database & Hosting
+- **Neon Database**: Serverless PostgreSQL hosting
+- **Replit Deployment**: Autoscale deployment with built-in PostgreSQL module
+
+### Authentication
+- **Replit Auth**: OAuth provider integration
+- **OpenID Connect**: Standard authentication protocol
+
+### UI & Styling
+- **Radix UI**: Accessible component primitives
+- **Tailwind CSS**: Utility-first CSS framework
+- **Lucide React**: Icon library
+- **Google Fonts**: Inter and Poppins font families
+
+### Development Tools
+- **ESBuild**: Fast JavaScript bundler for production
+- **TypeScript**: Type safety and developer experience
+- **Vite**: Development server and build tool
+
+## Deployment Strategy
+
+### Development Environment
+- **Command**: `npm run dev` starts development server with hot reload
+- **Port**: Application runs on port 5000
+- **Database**: Connected to development PostgreSQL instance
+
+### Production Build
+- **Frontend**: Vite builds optimized static assets to `dist/public`
+- **Backend**: ESBuild bundles server code to `dist/index.js`
+- **Assets**: Static files served by Express in production
+
+### Replit Deployment
+- **Target**: Autoscale deployment for high availability
+- **Build Command**: `npm run build` creates production assets
+- **Start Command**: `npm run start` runs the production server
+- **Environment**: PostgreSQL module automatically provisioned
+
+### Database Management
+- **Migrations**: `npm run db:push` applies schema changes
+- **Schema**: Located in `shared/schema.ts` for type sharing
+- **Connection**: Neon serverless with WebSocket support
+
+## Changelog
+
+Changelog:
+- June 25, 2025. Initial setup
+
+## User Preferences
+
+Preferred communication style: Simple, everyday language.
