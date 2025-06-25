@@ -23,7 +23,7 @@ import {
 import MacroEditor from "@/components/MacroEditor";
 import MacroChart from "@/components/Charts/MacroChart";
 import ProgressChart from "@/components/Charts/ProgressChart";
-import { calculateMetabolics, calculateMacronutrients } from "@/lib/calculations";
+import { calculateMetabolics, calculateMacronutrients, calculateAge } from "@/lib/calculations";
 import type { UserProfile } from "@shared/schema";
 
 export default function Dashboard() {
@@ -88,7 +88,7 @@ export default function Dashboard() {
     return null; // Will redirect to anamnesis
   }
 
-  const age = new Date().getFullYear() - new Date(profile.birthDate).getFullYear();
+  const age = calculateAge(profile.birthDate);
   const calculations = calculateMetabolics(profile, age);
   const macronutrients = calculateMacronutrients(calculations.dailyCalories, profile);
 

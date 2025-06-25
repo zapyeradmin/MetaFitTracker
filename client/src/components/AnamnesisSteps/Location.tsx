@@ -1,5 +1,6 @@
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
+import { brazilianStates, getCitiesByState } from "@/data/brazilian-locations";
 import type { AnamnesisData } from "@/types/user";
 
 interface LocationProps {
@@ -8,23 +9,11 @@ interface LocationProps {
 }
 
 export default function Location({ data, updateData }: LocationProps) {
-  const states = [
-    { value: "sp", label: "São Paulo" },
-    { value: "rj", label: "Rio de Janeiro" },
-    { value: "mg", label: "Minas Gerais" },
-    { value: "rs", label: "Rio Grande do Sul" },
-    { value: "pr", label: "Paraná" },
-    { value: "sc", label: "Santa Catarina" }
-  ];
+  const handleStateChange = (stateCode: string) => {
+    updateData({ state: stateCode, city: "" }); // Reset city when state changes
+  };
 
-  const cities = [
-    { value: "sao-paulo", label: "São Paulo" },
-    { value: "rio-de-janeiro", label: "Rio de Janeiro" },
-    { value: "belo-horizonte", label: "Belo Horizonte" },
-    { value: "porto-alegre", label: "Porto Alegre" },
-    { value: "curitiba", label: "Curitiba" },
-    { value: "florianopolis", label: "Florianópolis" }
-  ];
+  const availableCities = data.state ? getCitiesByState(data.state) : [];
 
   return (
     <div>
@@ -44,12 +33,12 @@ export default function Location({ data, updateData }: LocationProps) {
         
         <div>
           <Label htmlFor="state" className="text-sm font-medium mb-2 block">Estado</Label>
-          <Select value={data.state} onValueChange={(value) => updateData({ state: value })}>
+          <Select value={data.state} onValueChange={handleStateChange}>
             <SelectTrigger className="bg-white/5 border-white/10 text-white focus:border-secondary">
               <SelectValue placeholder="Selecione o estado" />
             </SelectTrigger>
-            <SelectContent className="bg-card-bg border-white/10">
-              {states.map((state) => (
+            <SelectContent className="bg-card-bg border-white/10 max-h-60">
+              {brazilianStates.map((state) => (
                 <SelectItem key={state.value} value={state.value}>
                   {state.label}
                 </SelectItem>
@@ -60,14 +49,18 @@ export default function Location({ data, updateData }: LocationProps) {
         
         <div>
           <Label htmlFor="city" className="text-sm font-medium mb-2 block">Cidade</Label>
-          <Select value={data.city} onValueChange={(value) => updateData({ city: value })}>
+          <Select 
+            value={data.city} 
+            onValueChange={(value) => updateData({ city: value })}
+            disabled={!data.state}
+          >
             <SelectTrigger className="bg-white/5 border-white/10 text-white focus:border-secondary">
-              <SelectValue placeholder="Selecione a cidade" />
+              <SelectValue placeholder={data.state ? "Selecione a cidade" : "Selecione o estado primeiro"} />
             </SelectTrigger>
-            <SelectContent className="bg-card-bg border-white/10">
-              {cities.map((city) => (
-                <SelectItem key={city.value} value={city.value}>
-                  {city.label}
+            <SelectContent className="bg-card-bg border-white/10 max-h-60">
+              {availableCities.map((city) => (
+                <SelectItem key={city} value={city}>
+                  {city}
                 </SelectItem>
               ))}
             </SelectContent>

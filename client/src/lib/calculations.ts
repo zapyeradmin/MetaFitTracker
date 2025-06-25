@@ -55,6 +55,22 @@ export function calculateWaterIntake(weight: number): number {
 }
 
 // Complete metabolic calculations
+// Calculate precise age from birth date
+export function calculateAge(birthDate: string): number {
+  const birth = new Date(birthDate);
+  const today = new Date();
+  
+  let age = today.getFullYear() - birth.getFullYear();
+  const monthDiff = today.getMonth() - birth.getMonth();
+  
+  // If birthday hasn't occurred this year yet, subtract 1
+  if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birth.getDate())) {
+    age--;
+  }
+  
+  return age;
+}
+
 export function calculateMetabolics(profile: UserProfile, age: number): MetabolicCalculations {
   const tmb = calculateTMB(profile.currentWeight, profile.height, age, profile.gender);
   const get = calculateGET(tmb, profile.activityFactor);
