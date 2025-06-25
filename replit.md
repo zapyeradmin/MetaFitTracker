@@ -108,8 +108,9 @@ MetaFit is a comprehensive fitness and nutrition application that provides perso
 
 ## Changelog
 
-Changelog:
-- June 25, 2025. Initial setup
+- June 25, 2025 - Initial setup with complete MetaFit application
+- June 25, 2025 - Fixed age calculation to be precise (no rounding) using proper date arithmetic
+- June 25, 2025 - Implemented complete Brazilian location system with all 27 states and respective municipalities
 
 ## User Preferences
 
