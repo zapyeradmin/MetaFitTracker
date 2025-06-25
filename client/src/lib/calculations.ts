@@ -37,6 +37,7 @@ export function calculateDailyCalories(get: number, objective: string, intensity
     },
     'hipertrofia': {
       'leve': 300,
+      'moderado': 500,
       'agressivo': 650,
       'recomposicao': -150
     },
@@ -46,7 +47,7 @@ export function calculateDailyCalories(get: number, objective: string, intensity
   };
 
   const adjustment = adjustments[objective]?.[intensity] || 0;
-  return get + adjustment;
+  return Math.round(get + adjustment);
 }
 
 // Calculate water intake (50ml per kg of body weight)
@@ -89,40 +90,78 @@ export function calculateMetabolics(profile: UserProfile, age: number): Metaboli
 export function getDefaultMacroPercentages(objective: string) {
   const defaults: Record<string, { protein: number; carbs: number; fats: number }> = {
     'emagrecimento': { protein: 30, carbs: 45, fats: 25 },
-    'hipertrofia': { protein: 27, carbs: 50, fats: 23 },
+    'hipertrofia': { protein: 25, carbs: 50, fats: 25 },
     'manutencao': { protein: 25, carbs: 50, fats: 25 }
   };
 
   return defaults[objective] || defaults.manutencao;
 }
 
-// Calculate macronutrients distribution
+// Validation function to ensure macros sum to exact daily calories
+export function validateMacroCalculation(macros: MacronutrientData, expectedCalories: number): boolean {
+  const totalCalories = macros.protein.calories + macros.carbs.calories + macros.fats.calories;
+  return totalCalories === expectedCalories;
+}
+
+// Calculate macronutrients distribution with precise calorie matching
 export function calculateMacronutrients(dailyCalories: number, profile: UserProfile): MacronutrientData {
   // Use custom macros if available, otherwise use defaults
   const macroPercentages = profile.customMacros || getDefaultMacroPercentages(profile.objective);
 
+  // Calculate exact calorie distribution
   const proteinCalories = dailyCalories * (macroPercentages.protein / 100);
   const carbsCalories = dailyCalories * (macroPercentages.carbs / 100);
   const fatsCalories = dailyCalories * (macroPercentages.fats / 100);
 
+  // Calculate grams from calories (exact values)
   const proteinGrams = proteinCalories / 4; // 4 kcal per gram
   const carbsGrams = carbsCalories / 4; // 4 kcal per gram
   const fatsGrams = fatsCalories / 9; // 9 kcal per gram
 
+  // Round grams but recalculate calories from rounded grams to ensure accuracy
+  const roundedProteinGrams = Math.round(proteinGrams);
+  const roundedCarbsGrams = Math.round(carbsGrams);
+  const roundedFatsGrams = Math.round(fatsGrams);
+
+  // Recalculate calories from rounded grams
+  const actualProteinCalories = roundedProteinGrams * 4;
+  const actualCarbsCalories = roundedCarbsGrams * 4;
+  const actualFatsCalories = roundedFatsGrams * 9;
+
+  // Calculate the difference and adjust the largest macro to match exact daily calories
+  const totalCalculatedCalories = actualProteinCalories + actualCarbsCalories + actualFatsCalories;
+  const difference = dailyCalories - totalCalculatedCalories;
+
+  // Adjust the largest macro category to match exact daily calories
+  let finalProteinCalories = actualProteinCalories;
+  let finalCarbsCalories = actualCarbsCalories;
+  let finalFatsCalories = actualFatsCalories;
+
+  if (difference !== 0) {
+    // Find the largest macro by calories and adjust it
+    if (actualCarbsCalories >= actualProteinCalories && actualCarbsCalories >= actualFatsCalories) {
+      finalCarbsCalories += difference;
+    } else if (actualProteinCalories >= actualFatsCalories) {
+      finalProteinCalories += difference;
+    } else {
+      finalFatsCalories += difference;
+    }
+  }
+
   return {
     protein: {
-      grams: Math.round(proteinGrams),
-      calories: Math.round(proteinCalories),
+      grams: roundedProteinGrams,
+      calories: finalProteinCalories,
       percentage: macroPercentages.protein
     },
     carbs: {
-      grams: Math.round(carbsGrams),
-      calories: Math.round(carbsCalories),
+      grams: roundedCarbsGrams,
+      calories: finalCarbsCalories,
       percentage: macroPercentages.carbs
     },
     fats: {
-      grams: Math.round(fatsGrams),
-      calories: Math.round(fatsCalories),
+      grams: roundedFatsGrams,
+      calories: finalFatsCalories,
       percentage: macroPercentages.fats
     }
   };

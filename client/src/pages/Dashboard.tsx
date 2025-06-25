@@ -23,7 +23,7 @@ import {
 import MacroEditor from "@/components/MacroEditor";
 import MacroChart from "@/components/Charts/MacroChart";
 import ProgressChart from "@/components/Charts/ProgressChart";
-import { calculateMetabolics, calculateMacronutrients, calculateAge } from "@/lib/calculations";
+import { calculateMetabolics, calculateMacronutrients, calculateAge, validateMacroCalculation } from "@/lib/calculations";
 import type { UserProfile } from "@shared/schema";
 
 export default function Dashboard() {
@@ -91,6 +91,10 @@ export default function Dashboard() {
   const age = calculateAge(profile.birthDate);
   const calculations = calculateMetabolics(profile, age);
   const macronutrients = calculateMacronutrients(calculations.dailyCalories, profile);
+  
+  // Validate that macros sum to exact daily calories
+  const isValidMacroCalc = validateMacroCalculation(macronutrients, calculations.dailyCalories);
+  const totalMacroCalories = macronutrients.protein.calories + macronutrients.carbs.calories + macronutrients.fats.calories;
 
   return (
     <div className="min-h-screen p-6 bg-dark-bg">
@@ -210,6 +214,14 @@ export default function Dashboard() {
                 <div className="mb-4">
                   <span className="text-4xl font-bold">{calculations.dailyCalories.toLocaleString()}</span>
                   <span className="text-text-secondary ml-2">kcal/dia</span>
+                </div>
+                {/* Validation indicator */}
+                <div className="flex items-center justify-between text-xs mb-2">
+                  <span className="text-text-secondary">Soma dos Macros:</span>
+                  <span className={`font-medium ${isValidMacroCalc ? 'text-green-400' : 'text-red-400'}`}>
+                    {totalMacroCalories.toLocaleString()} kcal
+                    {isValidMacroCalc ? ' ✓' : ' ⚠️'}
+                  </span>
                 </div>
                 <div className="w-full bg-white/10 rounded-full h-3">
                   <div 
