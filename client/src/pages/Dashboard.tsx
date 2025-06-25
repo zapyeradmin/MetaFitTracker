@@ -95,6 +95,14 @@ export default function Dashboard() {
   // Validate that macros sum to exact daily calories
   const isValidMacroCalc = validateMacroCalculation(macronutrients, calculations.dailyCalories);
   const totalMacroCalories = macronutrients.protein.calories + macronutrients.carbs.calories + macronutrients.fats.calories;
+  
+  // Additional validation for gram calculations
+  const proteinCalFromGrams = Math.round(macronutrients.protein.grams * 4);
+  const carbsCalFromGrams = Math.round(macronutrients.carbs.grams * 4);
+  const fatsCalFromGrams = Math.round(macronutrients.fats.grams * 9);
+  const totalCalFromGrams = proteinCalFromGrams + carbsCalFromGrams + fatsCalFromGrams;
+  
+  const gramsCalculationValid = totalCalFromGrams === calculations.dailyCalories;
 
   return (
     <div className="min-h-screen p-6 bg-dark-bg">
@@ -215,13 +223,22 @@ export default function Dashboard() {
                   <span className="text-4xl font-bold">{calculations.dailyCalories.toLocaleString()}</span>
                   <span className="text-text-secondary ml-2">kcal/dia</span>
                 </div>
-                {/* Validation indicator */}
-                <div className="flex items-center justify-between text-xs mb-2">
-                  <span className="text-text-secondary">Soma dos Macros:</span>
-                  <span className={`font-medium ${isValidMacroCalc ? 'text-green-400' : 'text-red-400'}`}>
-                    {totalMacroCalories.toLocaleString()} kcal
-                    {isValidMacroCalc ? ' ✓' : ' ⚠️'}
-                  </span>
+                {/* Validation indicators */}
+                <div className="space-y-1 text-xs mb-2">
+                  <div className="flex items-center justify-between">
+                    <span className="text-text-secondary">Soma dos Macros:</span>
+                    <span className={`font-medium ${isValidMacroCalc ? 'text-green-400' : 'text-red-400'}`}>
+                      {totalMacroCalories.toLocaleString()} kcal
+                      {isValidMacroCalc ? ' ✓' : ' ⚠️'}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-text-secondary">Validação Gramas:</span>
+                    <span className={`font-medium ${gramsCalculationValid ? 'text-green-400' : 'text-red-400'}`}>
+                      {totalCalFromGrams.toLocaleString()} kcal
+                      {gramsCalculationValid ? ' ✓' : ' ⚠️'}
+                    </span>
+                  </div>
                 </div>
                 <div className="w-full bg-white/10 rounded-full h-3">
                   <div 
@@ -253,6 +270,7 @@ export default function Dashboard() {
                     <div className="mb-2">
                       <div className="text-2xl font-bold">{macronutrients.protein.grams}g</div>
                       <div className="text-text-secondary text-sm">{macronutrients.protein.calories} kcal</div>
+                      <div className="text-text-secondary text-xs">({proteinCalFromGrams} cal)</div>
                     </div>
                     <div className="text-primary font-semibold">{macronutrients.protein.percentage}%</div>
                     <p className="text-text-secondary text-sm mt-1">Proteínas</p>
@@ -265,6 +283,7 @@ export default function Dashboard() {
                     <div className="mb-2">
                       <div className="text-2xl font-bold">{macronutrients.carbs.grams}g</div>
                       <div className="text-text-secondary text-sm">{macronutrients.carbs.calories} kcal</div>
+                      <div className="text-text-secondary text-xs">({carbsCalFromGrams} cal)</div>
                     </div>
                     <div className="text-secondary font-semibold">{macronutrients.carbs.percentage}%</div>
                     <p className="text-text-secondary text-sm mt-1">Carboidratos</p>
@@ -277,6 +296,7 @@ export default function Dashboard() {
                     <div className="mb-2">
                       <div className="text-2xl font-bold">{macronutrients.fats.grams}g</div>
                       <div className="text-text-secondary text-sm">{macronutrients.fats.calories} kcal</div>
+                      <div className="text-text-secondary text-xs">({fatsCalFromGrams} cal)</div>
                     </div>
                     <div className="text-accent font-semibold">{macronutrients.fats.percentage}%</div>
                     <p className="text-text-secondary text-sm mt-1">Gorduras</p>
