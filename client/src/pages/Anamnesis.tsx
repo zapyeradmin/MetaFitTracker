@@ -256,9 +256,8 @@ export default function Anamnesis() {
               <Button
                 onClick={previousStep}
                 disabled={currentStep === 1}
-                variant="outline"
                 size="lg"
-                className="glass-card border-slate-600/50 hover:border-emerald-400/50 hover:bg-emerald-400/10 text-white disabled:opacity-50 disabled:cursor-not-allowed"
+                className="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-semibold px-8 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <ArrowLeft className="w-5 h-5 mr-2" />
                 Anterior

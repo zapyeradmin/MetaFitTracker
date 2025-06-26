@@ -125,6 +125,8 @@ MetaFit is a comprehensive fitness and nutrition application that provides perso
 - June 26, 2025 - Added Super Admin account: admin@metafit.ai / MetaFit@2025!
 - June 26, 2025 - Redesigned anamnesis page with modern dark theme and emerald accents
 - June 26, 2025 - Updated anamnesis form components with glass morphism effects and gradient designs
+- June 26, 2025 - Fixed select dropdown colors from orange to emerald green across all components
+- June 26, 2025 - Unified navigation buttons with matching emerald gradient design
 
 ## User Preferences
 

@@ -69,8 +69,8 @@ export default function PersonalData({ data, updateData }: PersonalDataProps) {
               <SelectValue placeholder="Selecione seu gênero" />
             </SelectTrigger>
             <SelectContent className="bg-slate-800 border-emerald-400/30">
-              <SelectItem value="masculino" className="text-white hover:bg-emerald-600/20">Masculino</SelectItem>
-              <SelectItem value="feminino" className="text-white hover:bg-emerald-600/20">Feminino</SelectItem>
+              <SelectItem value="masculino" className="text-white hover:bg-emerald-600/20 focus:bg-emerald-600/30 data-[state=checked]:bg-emerald-600/40">Masculino</SelectItem>
+              <SelectItem value="feminino" className="text-white hover:bg-emerald-600/20 focus:bg-emerald-600/30 data-[state=checked]:bg-emerald-600/40">Feminino</SelectItem>
             </SelectContent>
           </Select>
         </div>
