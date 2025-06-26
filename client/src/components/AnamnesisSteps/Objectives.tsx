@@ -14,31 +14,33 @@ export default function Objectives({ data, updateData }: ObjectivesProps) {
       title: "Emagrecimento",
       description: "Perder peso de forma saudável",
       icon: Weight,
-      color: "text-accent",
-      bgColor: "bg-accent/20"
+      gradient: "from-red-500 to-orange-500"
     },
     {
       value: "hipertrofia",
       title: "Hipertrofia",
       description: "Ganhar massa muscular",
       icon: Dumbbell,
-      color: "text-primary",
-      bgColor: "bg-primary/20"
+      gradient: "from-emerald-500 to-teal-500"
     },
     {
       value: "manutencao",
       title: "Manutenção",
       description: "Manter peso atual",
       icon: Scale,
-      color: "text-secondary",
-      bgColor: "bg-secondary/20"
+      gradient: "from-blue-500 to-cyan-500"
     }
   ];
 
   return (
-    <div>
-      <h2 className="text-2xl font-semibold font-[Poppins] mb-6">Qual seu objetivo principal?</h2>
-      <div className="grid md:grid-cols-3 gap-4">
+    <div className="space-y-8">
+      <div className="text-center">
+        <p className="text-slate-300 text-lg">
+          Qual é o seu objetivo principal?
+        </p>
+      </div>
+      
+      <div className="grid md:grid-cols-3 gap-6">
         {objectives.map((objective) => {
           const Icon = objective.icon;
           const isSelected = data.objective === objective.value;
@@ -46,19 +48,22 @@ export default function Objectives({ data, updateData }: ObjectivesProps) {
           return (
             <Card
               key={objective.value}
-              className={`cursor-pointer transition-all duration-300 hover:scale-105 ${
+              className={`cursor-pointer transition-all duration-300 hover:scale-105 glass-card ${
                 isSelected 
-                  ? 'border-secondary bg-secondary/10 glass-card' 
-                  : 'border-white/10 glass-card hover:border-secondary'
+                  ? 'border-emerald-400/50 bg-emerald-900/20 ring-2 ring-emerald-400/30' 
+                  : 'border-slate-600/50 hover:border-emerald-400/30 hover:bg-emerald-900/10'
               }`}
               onClick={() => updateData({ objective: objective.value })}
             >
-              <CardContent className="p-6">
-                <div className={`w-12 h-12 ${objective.bgColor} rounded-lg flex items-center justify-center mb-4 mx-auto`}>
-                  <Icon className={`${objective.color} text-xl`} />
+              <CardContent className="p-6 text-center">
+                <div className={`w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br ${objective.gradient} flex items-center justify-center`}>
+                  <Icon className="w-8 h-8 text-white" />
                 </div>
-                <h3 className="font-semibold text-center mb-2">{objective.title}</h3>
-                <p className="text-text-secondary text-sm text-center">{objective.description}</p>
+                <h3 className="font-semibold text-white text-lg mb-2">{objective.title}</h3>
+                <p className="text-slate-300 text-sm">{objective.description}</p>
+                {isSelected && (
+                  <div className="mt-4 w-2 h-2 bg-emerald-400 rounded-full mx-auto"></div>
+                )}
               </CardContent>
             </Card>
           );

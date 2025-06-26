@@ -123,6 +123,8 @@ MetaFit is a comprehensive fitness and nutrition application that provides perso
 - June 26, 2025 - Created Super Admin system with role-based access control
 - June 26, 2025 - Implemented administrative panel for user management
 - June 26, 2025 - Added Super Admin account: admin@metafit.ai / MetaFit@2025!
+- June 26, 2025 - Redesigned anamnesis page with modern dark theme and emerald accents
+- June 26, 2025 - Updated anamnesis form components with glass morphism effects and gradient designs
 
 ## User Preferences
 

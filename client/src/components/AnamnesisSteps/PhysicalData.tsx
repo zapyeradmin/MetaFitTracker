@@ -9,42 +9,53 @@ interface PhysicalDataProps {
 
 export default function PhysicalData({ data, updateData }: PhysicalDataProps) {
   return (
-    <div>
-      <h2 className="text-2xl font-semibold font-[Poppins] mb-6">Dados Físicos</h2>
-      <div className="grid md:grid-cols-2 gap-6">
-        <div className="floating-label">
+    <div className="space-y-8">
+      <div className="text-center">
+        <p className="text-slate-300 text-lg">
+          Agora, informe seus dados físicos atuais e suas metas
+        </p>
+      </div>
+      
+      <div className="grid md:grid-cols-2 gap-8">
+        <div className="space-y-2">
+          <Label htmlFor="currentWeight" className="text-emerald-300 font-medium">
+            Peso Atual (kg)
+          </Label>
           <Input
             id="currentWeight"
             type="number"
             value={data.currentWeight || ""}
             onChange={(e) => updateData({ currentWeight: parseFloat(e.target.value) || 0 })}
-            placeholder=" "
+            placeholder="Ex: 70.5"
             min="30"
             max="300"
             step="0.1"
-            className="bg-white/5 border-white/10 text-white focus:border-secondary"
+            className="glass-input bg-slate-800/50 border-emerald-400/30 text-white placeholder:text-slate-400 focus:border-emerald-400 focus:ring-emerald-400/20"
           />
-          <Label htmlFor="currentWeight" className="absolute left-4 top-4 transition-all duration-300 pointer-events-none text-text-secondary">
-            Peso Atual (kg)
-          </Label>
         </div>
         
-        <div className="floating-label">
+        <div className="space-y-2">
+          <Label htmlFor="goalWeight" className="text-emerald-300 font-medium">
+            Meta de Peso (kg)
+          </Label>
           <Input
             id="goalWeight"
             type="number"
             value={data.goalWeight || ""}
             onChange={(e) => updateData({ goalWeight: parseFloat(e.target.value) || 0 })}
-            placeholder=" "
+            placeholder="Ex: 65.0"
             min="30"
             max="300"
             step="0.1"
-            className="bg-white/5 border-white/10 text-white focus:border-secondary"
+            className="glass-input bg-slate-800/50 border-emerald-400/30 text-white placeholder:text-slate-400 focus:border-emerald-400 focus:ring-emerald-400/20"
           />
-          <Label htmlFor="goalWeight" className="absolute left-4 top-4 transition-all duration-300 pointer-events-none text-text-secondary">
-            Meta de Peso (kg)
-          </Label>
         </div>
+      </div>
+      
+      <div className="bg-emerald-900/20 border border-emerald-400/30 rounded-lg p-4">
+        <p className="text-emerald-300 text-sm">
+          💡 <strong>Dica:</strong> Seja realista com sua meta de peso. Mudanças graduais são mais sustentáveis e saudáveis.
+        </p>
       </div>
     </div>
   );
