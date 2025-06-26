@@ -104,10 +104,10 @@ export default function Landing() {
           </div>
           <div className="hidden md:flex items-center space-x-4">
             <Button variant="outline" className="border-emerald-400 text-emerald-400 hover:bg-emerald-400 hover:text-gray-900" asChild>
-              <a href="/api/login">Login</a>
+              <a href="/auth">Login</a>
             </Button>
             <Button className="bg-emerald-500 hover:bg-emerald-600" asChild>
-              <a href="/api/login">Cadastre-se Grátis</a>
+              <a href="/auth">Cadastre-se Grátis</a>
             </Button>
           </div>
           <div className="md:hidden">
@@ -124,10 +124,10 @@ export default function Landing() {
             <button onClick={() => scrollToSection('faq-section')} className="block py-2 px-4 text-sm hover:bg-gray-700 rounded transition-colors w-full text-left">FAQ</button>
             <div className="mt-4 pt-4 border-t border-gray-700 space-y-2">
               <Button variant="outline" className="w-full border-emerald-400 text-emerald-400 hover:bg-emerald-400 hover:text-gray-900" asChild>
-                <a href="/api/login">Login</a>
+                <a href="/auth">Login</a>
               </Button>
               <Button className="w-full bg-emerald-500 hover:bg-emerald-600" asChild>
-                <a href="/api/login">Cadastre-se Grátis</a>
+                <a href="/auth">Cadastre-se Grátis</a>
               </Button>
             </div>
           </div>
@@ -145,7 +145,7 @@ export default function Landing() {
             Receba planos de dieta e treino 100% personalizados pela nossa IA avançada. Alcance seus objetivos de forma eficaz, inteligente e sustentável.
           </p>
           <Button size="lg" className="bg-emerald-500 text-white text-xl font-semibold px-10 py-4 hover:bg-emerald-600 transition-all duration-300 transform hover:scale-105 shadow-lg" asChild>
-            <a href="/api/login">Comece Sua Transformação Agora</a>
+            <a href="/auth">Comece Sua Transformação Agora</a>
           </Button>
           <p className="mt-6 text-sm text-gray-400">
             ✓ Cadastro gratuito ✓ Planos gerados em minutos ✓ Resultados comprovados
@@ -211,7 +211,7 @@ export default function Landing() {
                 <h3 className="text-2xl font-semibold text-white mb-3">Perca Peso de Verdade</h3>
                 <p className="text-gray-300 mb-6">Nossa IA cria estratégias de emagrecimento sustentáveis, com dietas saborosas e treinos que queimam gordura.</p>
                 <Button className="bg-emerald-500 hover:bg-emerald-600" asChild>
-                  <a href="/api/login">Emagreça Agora →</a>
+                  <a href="/auth">Emagreça Agora →</a>
                 </Button>
               </CardContent>
             </Card>
@@ -227,7 +227,7 @@ export default function Landing() {
                 <h3 className="text-2xl font-semibold text-white mb-3">Conquiste Massa Muscular</h3>
                 <p className="text-gray-300 mb-6">Planos de hipertrofia com superávit calórico preciso e programas de treino com periodização inteligente.</p>
                 <Button className="bg-emerald-500 hover:bg-emerald-600" asChild>
-                  <a href="/api/login">Ganhe Músculos Agora →</a>
+                  <a href="/auth">Ganhe Músculos Agora →</a>
                 </Button>
               </CardContent>
             </Card>
@@ -243,7 +243,7 @@ export default function Landing() {
                 <h3 className="text-2xl font-semibold text-white mb-3">Mantenha Sua Forma e Vitalidade</h3>
                 <p className="text-gray-300 mb-6">Nossa IA te ajuda a manter sua composição corporal, otimizar sua energia e performance com planos equilibrados.</p>
                 <Button className="bg-emerald-500 hover:bg-emerald-600" asChild>
-                  <a href="/api/login">Otimize Sua Saúde →</a>
+                  <a href="/auth">Otimize Sua Saúde →</a>
                 </Button>
               </CardContent>
             </Card>
@@ -383,7 +383,7 @@ export default function Landing() {
             Chega de adiar seus objetivos. Cadastre-se gratuitamente no MetaFit AI e deixe nossa inteligência artificial guiar você rumo a resultados extraordinários.
           </p>
           <Button size="lg" className="bg-gray-900 text-emerald-400 text-xl font-semibold px-12 py-4 hover:bg-gray-800 transition-all duration-300 transform hover:scale-105 shadow-lg" asChild>
-            <a href="/api/login">Quero Começar Minha Evolução!</a>
+            <a href="/auth">Quero Começar Minha Evolução!</a>
           </Button>
           <p className="mt-6 text-sm text-emerald-100">
             <button onClick={() => scrollToSection('faq-section')} className="hover:underline">Ainda tenho dúvidas? Veja nosso FAQ</button>
