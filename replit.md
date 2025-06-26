@@ -111,6 +111,12 @@ MetaFit is a comprehensive fitness and nutrition application that provides perso
 - June 25, 2025 - Initial setup with complete MetaFit application
 - June 25, 2025 - Fixed age calculation to be precise (no rounding) using proper date arithmetic
 - June 25, 2025 - Implemented complete Brazilian location system with all 27 states and respective municipalities
+- June 25, 2025 - Fixed critical authentication flow issue causing black screen after login
+- June 25, 2025 - Corrected GET calculations and implemented 100% precise macronutrient distribution
+- June 25, 2025 - Added real-time validation system for all metabolic calculations
+- June 25, 2025 - Created comprehensive production documentation (producao.md)
+- June 26, 2025 - Completely redesigned landing page with modern UI based on provided design template
+- June 26, 2025 - Implemented scroll animations, mobile-responsive navigation, and interactive sections
 
 ## User Preferences
 

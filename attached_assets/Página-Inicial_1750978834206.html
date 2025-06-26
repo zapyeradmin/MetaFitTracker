@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página Inicial</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #030712; /* bg-gray-950 - Um tom mais escuro para o corpo */
+        }
+        .font-montserrat {
+            font-family: 'Montserrat', sans-serif;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111827; /* bg-gray-900 */
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #10B981; /* emerald-500 */
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #059669; /* emerald-600 */
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        .hero-bg {
+            /* Imagem de fundo da Hero Section - Unsplash - Mulher se alongando em ambiente moderno e claro */
+            background-image: url('https://images.unsplash.com/photo-1649789261044-0c6a9fb528ff?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
+            background-size: cover;
+            background-position: center;
+        }
+        .testimonial-card {
+            min-height: 280px; 
+        }
+        /* Animações de Scroll */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .animate-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .stagger-animation > * {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+        }
+        .stagger-animation.is-visible > * {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Delay para animações escalonadas */
+        .stagger-animation.is-visible > *:nth-child(1) { transition-delay: 0.1s; }
+        .stagger-animation.is-visible > *:nth-child(2) { transition-delay: 0.2s; }
+        .stagger-animation.is-visible > *:nth-child(3) { transition-delay: 0.3s; }
+        .stagger-animation.is-visible > *:nth-child(4) { transition-delay: 0.4s; }
+        .stagger-animation.is-visible > *:nth-child(5) { transition-delay: 0.5s; }
+        .stagger-animation.is-visible > *:nth-child(6) { transition-delay: 0.6s; }
+
+        /* Efeito Glow Verde para os Cards (Intensidade Ainda Mais Reduzida) */
+        .card-glow {
+            /* Brilho verde esmeralda muito subtil persistente */
+            box-shadow: 0 0 5px 0px rgba(16, 185, 129, 0.10); /* Cor emerald-500 com 10% de opacidade */
+            transition: box-shadow 0.3s ease-in-out;
+        }
+
+        .card-glow:hover {
+            /* Brilho verde esmeralda levemente intensificado ao passar o rato */
+            box-shadow: 0 0 10px 2px rgba(16, 185, 129, 0.25); /* Cor emerald-500 com 25% de opacidade */
+        }
+
+    </style>
+</head>
+<body class="text-gray-100">
+
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out py-4 px-6 md:px-12">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="#" class="text-3xl font-montserrat font-bold text-emerald-400">
+                MetaFit <span class="text-white">AI</span>
+            </a>
+            <div class="hidden md:flex items-center space-x-6 text-gray-200">
+                <a href="#como-funciona" class="hover:text-emerald-400 transition-colors">Como Funciona</a>
+                <a href="#beneficios" class="hover:text-emerald-400 transition-colors">Benefícios</a>
+                <a href="#depoimentos" class="hover:text-emerald-400 transition-colors">Depoimentos</a>
+                <a href="#faq-link" class="hover:text-emerald-400 transition-colors">FAQ</a>
+            </div>
+            <div class="hidden md:flex items-center space-x-4">
+                <a href="#login" class="px-6 py-2 border border-emerald-400 text-emerald-400 rounded-lg hover:bg-emerald-400 hover:text-gray-900 font-medium transition-colors">
+                    Login
+                </a>
+                <a href="#signup" class="px-6 py-2 bg-emerald-500 text-white rounded-lg hover:bg-emerald-600 font-medium transition-colors">
+                    Cadastre-se Grátis
+                </a>
+            </div>
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-gray-200 focus:outline-none">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden mt-4 bg-gray-800 rounded-lg shadow-lg p-4">
+            <a href="#como-funciona" class="block py-2 px-4 text-sm hover:bg-gray-700 rounded transition-colors">Como Funciona</a>
+            <a href="#beneficios" class="block py-2 px-4 text-sm hover:bg-gray-700 rounded transition-colors">Benefícios</a>
+            <a href="#depoimentos" class="block py-2 px-4 text-sm hover:bg-gray-700 rounded transition-colors">Depoimentos</a>
+            <a href="#faq-link" class="block py-2 px-4 text-sm hover:bg-gray-700 rounded transition-colors">FAQ</a>
+            <div class="mt-4 pt-4 border-t border-gray-700 space-y-2">
+                <a href="#login" class="block w-full text-center px-6 py-2 border border-emerald-400 text-emerald-400 rounded-lg hover:bg-emerald-400 hover:text-gray-900 transition-colors">
+                    Login
+                </a>
+                <a href="#signup" class="block w-full text-center px-6 py-2 bg-emerald-500 text-white rounded-lg hover:bg-emerald-600 transition-colors">
+                    Cadastre-se Grátis
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-bg min-h-screen flex items-center justify-center pt-24 md:pt-0 relative">
+        <div class="absolute inset-0 bg-gradient-to-b from-gray-900/80 via-gray-900/60 to-gray-900/90"></div>
+        <div class="container mx-auto px-6 text-center relative z-10 animate-on-scroll">
+            <h1 class="text-5xl md:text-7xl font-montserrat font-extrabold text-white leading-tight mb-6">
+                MetaFit AI: Sua <span class="text-emerald-400">Transformação Inteligente</span> Começa Agora.
+            </h1>
+            <p class="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto mb-10">
+                Receba planos de dieta e treino 100% personalizados pela nossa IA avançada. Alcance seus objetivos de forma eficaz, inteligente e sustentável.
+            </p>
+            <a href="#signup" class="bg-emerald-500 text-white text-xl font-semibold px-10 py-4 rounded-lg hover:bg-emerald-600 transition-all duration-300 transform hover:scale-105 shadow-lg">
+                Comece Sua Transformação Agora
+            </a>
+            <p class="mt-6 text-sm text-gray-400">
+                ✓ Cadastro gratuito ✓ Planos gerados em minutos ✓ Resultados comprovados
+            </p>
+        </div>
+    </section>
+
+    <section id="como-funciona" class="py-20 bg-gray-900">
+        <div class="container mx-auto px-6">
+            <div class="animate-on-scroll">
+                <h2 class="text-4xl font-montserrat font-bold text-center text-white mb-4">Sua Jornada Simplificada pela</h2>
+                <h2 class="text-4xl font-montserrat font-bold text-center text-emerald-400 mb-16">Inteligência Artificial</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-10 stagger-animation">
+                <div class="bg-gray-800 p-8 rounded-xl text-center transform hover:scale-105 transition-transform duration-300 card-glow">
+                    <div class="flex justify-center mb-6">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-20 h-20 text-emerald-400">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-white mb-3">Conte-nos Sobre Você</h3>
+                    <p class="text-gray-300">Responda nossa anamnese inteligente. Detalhe seus objetivos, histórico, preferências e estilo de vida em poucos minutos.</p>
+                </div>
+                <div class="bg-gray-800 p-8 rounded-xl text-center transform hover:scale-105 transition-transform duration-300 card-glow">
+                    <div class="flex justify-center mb-6">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-20 h-20 text-emerald-400">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 1 1-3 0m3 0a1.5 1.5 0 1 0-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-9.75 0h9.75" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-white mb-3">Receba Seus Planos Personalizados</h3>
+                    <p class="text-gray-300">Nossa IA analisa seus dados e cria um plano alimentar completo e um programa de treino totalmente adaptado para você.</p>
+                </div>
+                <div class="bg-gray-800 p-8 rounded-xl text-center transform hover:scale-105 transition-transform duration-300 card-glow">
+                    <div class="flex justify-center mb-6">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-20 h-20 text-emerald-400">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18 9 11.25l4.306 4.306a11.95 11.95 0 0 1 5.814-5.518l2.74-1.22m0 0-5.94-2.281m5.94 2.28-2.28 5.941" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-white mb-3">Siga, Acompanhe e Evolua</h3>
+                    <p class="text-gray-300">Acesse seus planos, registre seu progresso, ganhe pontos e veja sua evolução. Nossa IA ajusta as estratégias conforme você avança!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="para-quem" class="py-20 bg-gray-950">
+        <div class="container mx-auto px-6">
+            <div class="animate-on-scroll">
+                <h2 class="text-4xl font-montserrat font-bold text-center text-white mb-16">Criado para Seus <span class="text-emerald-400">Objetivos Únicos</span></h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-10 stagger-animation">
+                <div class="bg-gray-800 rounded-xl overflow-hidden group card-glow">
+                    <div class="overflow-hidden h-64">
+                        <img src="https://images.unsplash.com/photo-1571019613914-85f342c6a11e?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="[Imagem de Duas Pessoas Comemorando o Sucesso no Treino - Foco em Emagrecimento e Parceria]" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 ease-in-out">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-semibold text-white mb-3">Perca Peso de Verdade</h3>
+                        <p class="text-gray-300 mb-6">Nossa IA cria estratégias de emagrecimento sustentáveis, com dietas saborosas e treinos que queimam gordura.</p>
+                        <a href="#signup" class="inline-block bg-emerald-500 text-white px-6 py-3 rounded-lg hover:bg-emerald-600 font-medium transition-colors">Comece a Emagrecer →</a>
+                    </div>
+                </div>
+                <div class="bg-gray-800 rounded-xl overflow-hidden group transition-all duration-500 ease-in-out card-glow">
+                     <div class="overflow-hidden h-64">
+                        <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="[Imagem de Homem Levantando Peso com Intensidade para Hipertrofia]" class="w-full h-full object-cover group-hover:scale-110 group-hover:brightness-110 transition-all duration-500 ease-in-out">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-semibold text-white mb-3">Conquiste Massa Muscular</h3>
+                        <p class="text-gray-300 mb-6">Planos de hipertrofia com superávit calórico preciso e programas de treino com periodização inteligente.</p>
+                        <a href="#signup" class="inline-block bg-emerald-500 text-white px-6 py-3 rounded-lg hover:bg-emerald-600 font-medium transition-colors">Ganhe Músculos Agora →</a>
+                    </div>
+                </div>
+                <div class="bg-gray-800 rounded-xl overflow-hidden group card-glow">
+                     <div class="overflow-hidden h-64">
+                        <img src="https://images.unsplash.com/photo-1580997892007-69f89c8ce37f?q=80&w=2069&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="[Imagem de Mulher Meditando em Ambiente Tranquilo para Manutenção da Forma e Bem-Estar]" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 ease-in-out">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-semibold text-white mb-3">Mantenha Sua Forma e Vitalidade</h3>
+                        <p class="text-gray-300 mb-6">Nossa IA te ajuda a manter sua composição corporal, otimizar sua energia e performance com planos equilibrados.</p>
+                        <a href="#signup" class="inline-block bg-emerald-500 text-white px-6 py-3 rounded-lg hover:bg-emerald-600 font-medium transition-colors">Otimize Sua Saúde →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="beneficios" class="py-20 bg-gray-900">
+        <div class="container mx-auto px-6">
+            <div class="animate-on-scroll">
+                <h2 class="text-4xl font-montserrat font-bold text-center text-white mb-16">Tudo o que Você Precisa para o Sucesso, <span class="text-emerald-400">Potencializado por IA</span></h2>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 stagger-animation">
+                <div class="bg-gray-800 p-6 rounded-xl flex items-start space-x-4 transition-shadow duration-300 card-glow">
+                    <div class="flex-shrink-0 bg-emerald-500/20 p-3 rounded-full">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8 text-emerald-400">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L1.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456ZM16.5 13.5h3.75m0 0V10.5m0 3.75V16.5m0-3.75H13.5m3 0h3.75" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold text-white mb-1">Dietas Ultra-Personalizadas</h3>
+                        <p class="text-gray-300 text-sm">Planos alimentares sob medida, considerando calorias, macros, restrições, e estratégias como Jejum e Cetogênica.</p>
+                    </div>
+                </div>
+                <div class="bg-gray-800 p-6 rounded-xl flex items-start space-x-4 transition-shadow duration-300 card-glow">
+                     <div class="flex-shrink-0 bg-emerald-500/20 p-3 rounded-full">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8 text-emerald-400">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold text-white mb-1">Treinos Inteligentes e Adaptáveis</h3>
+                        <p class="text-gray-300 text-sm">Programas de musculação (básico ao avançado) com periodização, que se ajustam à sua evolução.</p>
+                    </div>
+                </div>
+                <div class="bg-gray-800 p-6 rounded-xl flex items-start space-x-4 transition-shadow duration-300 card-glow">
+                     <div class="flex-shrink-0 bg-emerald-500/20 p-3 rounded-full">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8 text-emerald-400">
+                           <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 19.5v-15a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21.75 4.5v15a2.25 2.25 0 0 1-2.25 2.25H6.75A2.25 2.25 0 0 1 3.75 19.5Z M8.25 9.75h7.5M8.25 13.5h7.5M8.25 17.25h7.5M12 5.25v.007" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold text-white mb-1">Acompanhamento Detalhado</h3>
+                        <p class="text-gray-300 text-sm">Registre peso, medidas, fotos. Visualize sua jornada de transformação de forma clara e motivadora.</p>
+                    </div>
+                </div>
+                <div class="bg-gray-800 p-6 rounded-xl flex items-start space-x-4 transition-shadow duration-300 card-glow">
+                    <div class="flex-shrink-0 bg-emerald-500/20 p-3 rounded-full">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8 text-emerald-400">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 0 1-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0 1 15 18.257V17.25m6-12V15a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 15V5.25A2.25 2.25 0 0 1 5.25 3h13.5A2.25 2.25 0 0 1 21 5.25Z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold text-white mb-1">Dashboard com Insights da IA</h3>
+                        <p class="text-gray-300 text-sm">Seu painel com relatórios de desempenho e análises geradas pela IA sobre seu progresso.</p>
+                    </div>
+                </div>
+                <div class="bg-gray-800 p-6 rounded-xl flex items-start space-x-4 transition-shadow duration-300 card-glow">
+                    <div class="flex-shrink-0 bg-emerald-500/20 p-3 rounded-full">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8 text-emerald-400">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 0 1 1.04 0l2.125 5.111a.563.563 0 0 0 .475.324l5.36-.772a.563.563 0 0 1 .672.405l.83 4.28a.562.562 0 0 1-.323.545l-4.28.83a.563.563 0 0 0-.323.475l-.772 5.36a.562.562 0 0 1-.405.672l-4.28.83a.562.562 0 0 1-.545-.323l-5.11-2.125a.563.563 0 0 0-.324-.475l-5.36.772a.562.562 0 0 1-.672-.405l-.83-4.28a.562.562 0 0 1 .323-.545l4.28-.83a.563.563 0 0 0 .323-.475l.772-5.36a.562.562 0 0 1 .405-.672l4.28-.83a.562.562 0 0 1 .545.323Z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold text-white mb-1">Motive-se com Pontos</h3>
+                        <p class="text-gray-300 text-sm">Ganhe pontos ao completar treinos, seguir a dieta e atingir metas. Mantenha-se engajado!</p>
+                    </div>
+                </div>
+                <div class="bg-gray-800 p-6 rounded-xl flex items-start space-x-4 transition-shadow duration-300 card-glow">
+                    <div class="flex-shrink-0 bg-emerald-500/20 p-3 rounded-full">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8 text-emerald-400">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold text-white mb-1">Base de Conhecimento</h3>
+                        <p class="text-gray-300 text-sm">Acesse informações sobre alimentos e vídeos demonstrativos de exercícios, tudo validado para seu aprendizado.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="depoimentos" class="py-20 bg-gray-950">
+        <div class="container mx-auto px-6">
+            <div class="animate-on-scroll">
+                <h2 class="text-4xl font-montserrat font-bold text-center text-white mb-16">O que Nossos <span class="text-emerald-400">Usuários Dizem</span></h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8 stagger-animation">
+                <div class="bg-gray-800 p-8 rounded-xl testimonial-card flex flex-col justify-between transform hover:scale-105 transition-transform duration-300 card-glow">
+                    <div>
+                        <p class="text-gray-300 mb-6 italic leading-relaxed">"Finalmente encontrei um sistema que entende minhas necessidades! Os planos da IA são fáceis de seguir e os resultados apareceram muito rápido. Recomendo demais!"</p>
+                    </div>
+                    <div class="flex items-center mt-auto">
+                        <img src="https://images.unsplash.com/photo-1599566150163-29194dcaad36?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=facearea&facepad=3&w=50&h=50&q=80" alt="[Avatar de Joana S., usuária do MetaFit AI]" class="w-14 h-14 rounded-full mr-4 border-2 border-emerald-400">
+                        <div>
+                            <p class="font-semibold text-white text-lg">Joana S.</p>
+                            <p class="text-sm text-emerald-400">Perdeu 12kg</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-800 p-8 rounded-xl testimonial-card flex flex-col justify-between transform hover:scale-105 transition-transform duration-300 card-glow">
+                    <div>
+                        <p class="text-gray-300 mb-6 italic leading-relaxed">"A IA montou um treino perfeito para mim, mesmo com minhas limitações no joelho. Estou ganhando força e vendo meus músculos crescerem como nunca!"</p>
+                    </div>
+                    <div class="flex items-center mt-auto">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=facearea&facepad=3&w=50&h=50&q=80" alt="[Avatar de Marcos R., usuário do MetaFit AI]" class="w-14 h-14 rounded-full mr-4 border-2 border-emerald-400">
+                        <div>
+                            <p class="font-semibold text-white text-lg">Marcos R.</p>
+                            <p class="text-sm text-emerald-400">Ganhou 5kg de Massa Magra</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-800 p-8 rounded-xl testimonial-card flex flex-col justify-between transform hover:scale-105 transition-transform duration-300 card-glow">
+                    <div>
+                        <p class="text-gray-300 mb-6 italic leading-relaxed">"Manter o peso e a energia era meu desafio. Com os planos inteligentes do MetaFit AI, me sinto ótimo e com total controle da minha saúde."</p>
+                    </div>
+                    <div class="flex items-center mt-auto">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=facearea&facepad=3&w=50&h=50&q=80" alt="[Avatar de Lúcia F., usuária do MetaFit AI]" class="w-14 h-14 rounded-full mr-4 border-2 border-emerald-400">
+                        <div>
+                            <p class="font-semibold text-white text-lg">Lúcia F.</p>
+                            <p class="text-sm text-emerald-400">Manutenção Corporal</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="cta-final" class="py-24 bg-gradient-to-r from-emerald-500 to-green-500 text-white">
+        <div class="container mx-auto px-6 text-center animate-on-scroll">
+            <h2 class="text-4xl md:text-5xl font-montserrat font-bold mb-6">Pronto para Desbloquear Sua <span class="text-gray-900">Melhor Versão?</span></h2>
+            <p class="text-lg md:text-xl max-w-2xl mx-auto mb-10 text-emerald-50">
+                Chega de adiar seus objetivos. Cadastre-se gratuitamente no MetaFit AI e deixe nossa inteligência artificial guiar você rumo a resultados extraordinários.
+            </p>
+            <a href="#signup" class="bg-gray-900 text-emerald-400 text-xl font-semibold px-12 py-4 rounded-lg hover:bg-gray-800 transition-all duration-300 transform hover:scale-105 shadow-lg">
+                Quero Começar Minha Evolução!
+            </a>
+             <p id="faq-link" class="mt-6 text-sm text-emerald-100">
+                <a href="#faq-section" class="hover:underline">Ainda tenho dúvidas? Veja nosso FAQ</a>
+            </p>
+        </div>
+    </section>
+
+    <footer class="bg-gray-950 text-gray-400 py-16">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h3 class="text-2xl font-montserrat font-bold text-emerald-400 mb-3">MetaFit <span class="text-white">AI</span></h3>
+                    <p class="text-sm mb-4">MetaFit AI: Seu Fitness, Inteligente.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="hover:text-emerald-400 transition-colors" aria-label="Facebook">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"></path></svg>
+                        </a>
+                        <a href="#" class="hover:text-emerald-400 transition-colors" aria-label="Instagram">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.059 1.689.073 4.948.073 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.948-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg>
+                        </a>
+                        <a href="#" class="hover:text-emerald-400 transition-colors" aria-label="Twitter">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-.422.724-.665 1.565-.665 2.454 0 1.717.873 3.229 2.212 4.107-.806-.026-1.566-.247-2.229-.616v.054c0 2.395 1.703 4.382 3.951 4.84-.414.111-.849.17-1.296.17-.316 0-.623-.031-.921-.086.632 1.956 2.448 3.379 4.604 3.419-1.69.946-3.823 1.512-6.142 1.512-.399 0-.793-.023-1.175-.068 2.189 1.394 4.768 2.209 7.557 2.209 9.054 0 13.999-7.502 13.999-13.986 0-.213-.005-.426-.015-.637.961-.695 1.798-1.562 2.457-2.549z"></path></svg>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold text-white mb-4">Links Rápidos</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#hero-section" class="hover:text-emerald-400 transition-colors">Início</a></li>
+                        <li><a href="#como-funciona" class="hover:text-emerald-400 transition-colors">Como Funciona</a></li>
+                        <li><a href="#beneficios" class="hover:text-emerald-400 transition-colors">Benefícios</a></li>
+                        <li><a href="#depoimentos" class="hover:text-emerald-400 transition-colors">Depoimentos</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold text-white mb-4">Suporte</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#faq-section" class="hover:text-emerald-400 transition-colors">Perguntas Frequentes (FAQ)</a></li>
+                        <li><a href="#contato" class="hover:text-emerald-400 transition-colors">Contato</a></li>
+                    </ul>
+                </div>
+                 <div>
+                    <h4 class="text-lg font-semibold text-white mb-4">Legal</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#privacidade" class="hover:text-emerald-400 transition-colors">Política de Privacidade</a></li>
+                        <li><a href="#termos" class="hover:text-emerald-400 transition-colors">Termos de Uso</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-12 border-t border-gray-700 pt-8 text-center text-sm">
+                <p>&copy; 2025 MetaFit AI. Todos os direitos reservados.</p>
+                <p>Desenvolvido por Zapyer Soluções em Tecnologia. Desenvolvido com <span class="text-emerald-400">💚</span>.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar color change on scroll
+        const navbar = document.getElementById('navbar');
+        const initialNavbarClasses = ['py-4'];
+        const scrolledNavbarClasses = ['bg-gray-950', 'shadow-xl', 'py-3'];
+
+        window.onscroll = function () {
+            if (window.pageYOffset > 50) {
+                navbar.classList.add(...scrolledNavbarClasses);
+                navbar.classList.remove(...initialNavbarClasses);
+            } else {
+                navbar.classList.remove(...scrolledNavbarClasses);
+                navbar.classList.add(...initialNavbarClasses);
+            }
+        };
+
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', function() {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when a link is clicked
+        const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+        mobileMenuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Animate on Scroll
+        const scrollElements = document.querySelectorAll(".animate-on-scroll, .stagger-animation");
+
+        const elementInView = (el, dividend = 1) => {
+            const elementTop = el.getBoundingClientRect().top;
+            return (
+                elementTop <= (window.innerHeight || document.documentElement.clientHeight) / dividend
+            );
+        };
+
+        const displayScrollElement = (element) => {
+            element.classList.add("is-visible");
+        };
+
+        const handleScrollAnimation = () => {
+            scrollElements.forEach((el) => {
+                if (elementInView(el, 1.25)) { 
+                    displayScrollElement(el);
+                } 
+            });
+        };
+
+        window.addEventListener("scroll", handleScrollAnimation);
+        document.addEventListener("DOMContentLoaded", handleScrollAnimation);
+
+
+    </script>
+
+</body>
+</html>
