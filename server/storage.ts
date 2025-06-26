@@ -16,6 +16,16 @@ export interface IStorage {
   getUserByEmail(email: string): Promise<User | undefined>;
   createUser(user: Omit<InsertUser, 'id'>): Promise<User>;
   
+  // Admin operations
+  getAllUsers(): Promise<User[]>;
+  updateUserRole(userId: string, role: string): Promise<User | undefined>;
+  getSystemStats(): Promise<{
+    totalUsers: number;
+    totalProfiles: number;
+    usersByRole: Record<string, number>;
+    profileCompletionRate: string;
+  }>;
+  
   // User profile operations
   getUserProfile(userId: string): Promise<UserProfile | undefined>;
   createUserProfile(profile: InsertUserProfile): Promise<UserProfile>;
@@ -44,6 +54,38 @@ export class DatabaseStorage implements IStorage {
       })
       .returning();
     return user;
+  }
+
+  // Admin operations
+  async getAllUsers(): Promise<User[]> {
+    const allUsers = await db.select().from(users);
+    return allUsers;
+  }
+
+  async updateUserRole(userId: string, role: string): Promise<User | undefined> {
+    const [updatedUser] = await db
+      .update(users)
+      .set({ role, updatedAt: new Date() })
+      .where(eq(users.id, userId))
+      .returning();
+    return updatedUser;
+  }
+
+  async getSystemStats(): Promise<any> {
+    const totalUsers = await db.select().from(users);
+    const totalProfiles = await db.select().from(userProfiles);
+    
+    const usersByRole = totalUsers.reduce((acc, user) => {
+      acc[user.role] = (acc[user.role] || 0) + 1;
+      return acc;
+    }, {} as Record<string, number>);
+
+    return {
+      totalUsers: totalUsers.length,
+      totalProfiles: totalProfiles.length,
+      usersByRole,
+      profileCompletionRate: totalProfiles.length > 0 ? ((totalProfiles.length / totalUsers.length) * 100).toFixed(2) : 0,
+    };
   }
 
   // User profile operations
