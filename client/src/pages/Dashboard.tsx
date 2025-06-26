@@ -18,7 +18,8 @@ import {
   Utensils,
   Beef,
   Wheat,
-  Cookie
+  Cookie,
+  Shield
 } from "lucide-react";
 import MacroEditor from "@/components/MacroEditor";
 import MacroChart from "@/components/Charts/MacroChart";
@@ -29,7 +30,7 @@ import type { UserProfile } from "@shared/schema";
 export default function Dashboard() {
   const [, setLocation] = useLocation();
   const { toast } = useToast();
-  const { isAuthenticated, isLoading } = useAuth();
+  const { user, isAuthenticated, isLoading } = useAuth();
 
   // Redirect to home if not authenticated
   useEffect(() => {
@@ -115,6 +116,17 @@ export default function Dashboard() {
             <p className="text-text-secondary mt-1">Seu plano nutricional personalizado</p>
           </div>
           <div className="flex items-center space-x-4">
+            {user?.role === "superadmin" && (
+              <Button
+                onClick={() => setLocation("/admin")}
+                variant="outline"
+                size="icon"
+                className="glass-card border-emerald-400/30 hover:bg-emerald-400/10 text-emerald-400"
+                title="Painel Administrativo"
+              >
+                <Shield className="h-4 w-4" />
+              </Button>
+            )}
             <Button
               onClick={() => setLocation("/anamnesis")}
               variant="outline"

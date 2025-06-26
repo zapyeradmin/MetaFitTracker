@@ -10,6 +10,7 @@ import Landing from "@/pages/Landing";
 import AuthPage from "@/pages/AuthPage";
 import Anamnesis from "@/pages/Anamnesis";
 import Dashboard from "@/pages/Dashboard";
+import AdminPanel from "@/pages/AdminPanel";
 import NotFound from "@/pages/not-found";
 
 function AuthenticatedRouter() {
@@ -35,6 +36,7 @@ function AuthenticatedRouter() {
     <Switch>
       <Route path="/" component={Dashboard} />
       <Route path="/anamnesis" component={Anamnesis} />
+      <Route path="/admin" component={AdminPanel} />
       <Route component={NotFound} />
     </Switch>
   );
