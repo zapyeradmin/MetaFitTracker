@@ -10,59 +10,67 @@ interface PersonalDataProps {
 
 export default function PersonalData({ data, updateData }: PersonalDataProps) {
   return (
-    <div>
-      <h2 className="text-2xl font-semibold font-[Poppins] mb-6">Dados Pessoais</h2>
+    <div className="space-y-8">
+      <div className="text-center">
+        <p className="text-slate-300 text-lg">
+          Vamos começar com suas informações básicas
+        </p>
+      </div>
+      
       <div className="grid md:grid-cols-2 gap-6">
-        <div className="floating-label">
+        <div className="space-y-2">
+          <Label htmlFor="fullName" className="text-emerald-300 font-medium">
+            Nome Completo
+          </Label>
           <Input
             id="fullName"
             value={data.fullName}
             onChange={(e) => updateData({ fullName: e.target.value })}
-            placeholder=" "
-            className="bg-white/5 border-white/10 text-white focus:border-secondary"
+            placeholder="Digite seu nome completo"
+            className="glass-input bg-slate-800/50 border-emerald-400/30 text-white placeholder:text-slate-400 focus:border-emerald-400 focus:ring-emerald-400/20"
           />
-          <Label htmlFor="fullName" className="absolute left-4 top-4 transition-all duration-300 pointer-events-none text-text-secondary">
-            Nome Completo
-          </Label>
         </div>
         
-        <div className="floating-label">
+        <div className="space-y-2">
+          <Label htmlFor="birthDate" className="text-emerald-300 font-medium">
+            Data de Nascimento
+          </Label>
           <Input
             id="birthDate"
             type="date"
             value={data.birthDate}
             onChange={(e) => updateData({ birthDate: e.target.value })}
-            className="bg-white/5 border-white/10 text-white focus:border-secondary"
+            className="glass-input bg-slate-800/50 border-emerald-400/30 text-white focus:border-emerald-400 focus:ring-emerald-400/20"
           />
-          <Label htmlFor="birthDate" className="absolute left-4 top-4 transition-all duration-300 pointer-events-none text-text-secondary">
-            Data de Nascimento
-          </Label>
         </div>
         
-        <div className="floating-label">
+        <div className="space-y-2">
+          <Label htmlFor="height" className="text-emerald-300 font-medium">
+            Altura (cm)
+          </Label>
           <Input
             id="height"
             type="number"
             value={data.height || ""}
             onChange={(e) => updateData({ height: parseInt(e.target.value) || 0 })}
-            placeholder=" "
+            placeholder="Ex: 175"
             min="100"
             max="250"
-            className="bg-white/5 border-white/10 text-white focus:border-secondary"
+            className="glass-input bg-slate-800/50 border-emerald-400/30 text-white placeholder:text-slate-400 focus:border-emerald-400 focus:ring-emerald-400/20"
           />
-          <Label htmlFor="height" className="absolute left-4 top-4 transition-all duration-300 pointer-events-none text-text-secondary">
-            Altura (cm)
-          </Label>
         </div>
         
-        <div>
+        <div className="space-y-2">
+          <Label htmlFor="gender" className="text-emerald-300 font-medium">
+            Gênero
+          </Label>
           <Select value={data.gender} onValueChange={(value) => updateData({ gender: value })}>
-            <SelectTrigger className="bg-white/5 border-white/10 text-white focus:border-secondary">
-              <SelectValue placeholder="Selecione o sexo" />
+            <SelectTrigger className="glass-input bg-slate-800/50 border-emerald-400/30 text-white focus:border-emerald-400 focus:ring-emerald-400/20">
+              <SelectValue placeholder="Selecione seu gênero" />
             </SelectTrigger>
-            <SelectContent className="bg-card-bg border-white/10">
-              <SelectItem value="feminino">Feminino</SelectItem>
-              <SelectItem value="masculino">Masculino</SelectItem>
+            <SelectContent className="bg-slate-800 border-emerald-400/30">
+              <SelectItem value="masculino" className="text-white hover:bg-emerald-600/20">Masculino</SelectItem>
+              <SelectItem value="feminino" className="text-white hover:bg-emerald-600/20">Feminino</SelectItem>
             </SelectContent>
           </Select>
         </div>

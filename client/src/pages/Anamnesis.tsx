@@ -186,92 +186,116 @@ export default function Anamnesis() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-dark-bg">
-        <div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950">
+        <div className="w-12 h-12 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin"></div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen p-6 bg-dark-bg">
-      <div className="max-w-4xl mx-auto">
-        {/* Progress Header */}
-        <div className="mb-8">
-          <div className="flex items-center justify-between mb-4">
-            <h1 className="text-3xl font-bold font-[Poppins]">Anamnese Inteligente</h1>
-            <div className="text-text-secondary">
-              <span>{currentStep}</span> de <span>{TOTAL_STEPS}</span>
+    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 relative overflow-hidden">
+      {/* Background Effects */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(16,185,129,0.1),transparent_50%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,rgba(16,185,129,0.05),transparent_50%)]" />
+      
+      <div className="relative z-10 min-h-screen flex flex-col">
+        {/* Header with Gradient */}
+        <div className="bg-gradient-to-r from-emerald-600/20 to-teal-600/20 backdrop-blur-sm border-b border-emerald-400/20">
+          <div className="max-w-6xl mx-auto px-6 py-8">
+            <div className="flex items-center justify-between mb-6">
+              <div>
+                <h1 className="text-4xl font-bold font-[Poppins] bg-gradient-to-r from-white to-emerald-200 bg-clip-text text-transparent">
+                  Anamnese MetaFit
+                </h1>
+                <p className="text-slate-300 mt-2 text-lg">
+                  Conte-nos sobre você para criar seu plano personalizado
+                </p>
+              </div>
+              <div className="flex items-center space-x-4">
+                <div className="text-right">
+                  <div className="text-emerald-400 font-semibold text-lg">
+                    Passo {currentStep} de {TOTAL_STEPS}
+                  </div>
+                  <div className="text-slate-400 text-sm">
+                    {stepTitles[currentStep - 1]}
+                  </div>
+                </div>
+                <div className="w-16 h-16 bg-gradient-to-br from-emerald-500 to-teal-500 rounded-2xl flex items-center justify-center">
+                  {currentStep <= 2 && <Heart className="w-8 h-8 text-white" />}
+                  {currentStep > 2 && currentStep <= 4 && <Target className="w-8 h-8 text-white" />}
+                  {currentStep > 4 && <ActivityIcon className="w-8 h-8 text-white" />}
+                </div>
+              </div>
+            </div>
+            
+            {/* Progress Bar */}
+            <div className="w-full bg-slate-800/50 rounded-full h-3 overflow-hidden">
+              <div 
+                className="h-full bg-gradient-to-r from-emerald-500 to-teal-500 rounded-full transition-all duration-500 ease-out"
+                style={{ width: `${(currentStep / TOTAL_STEPS) * 100}%` }}
+              />
             </div>
           </div>
-          
-          {/* Progress Steps */}
-          <div className="flex items-center space-x-4 overflow-x-auto pb-4">
-            {stepTitles.map((title, index) => {
-              const stepNumber = index + 1;
-              let stepClass = "step-indicator inactive";
-              
-              if (stepNumber < currentStep) {
-                stepClass = "step-indicator completed";
-              } else if (stepNumber === currentStep) {
-                stepClass = "step-indicator active";
-              }
-              
-              return (
-                <div key={stepNumber} className="flex items-center space-x-2">
-                  <div className={stepClass}>
-                    {stepNumber < currentStep ? <Check className="w-5 h-5" /> : stepNumber}
-                  </div>
-                  <span className="text-sm text-text-secondary whitespace-nowrap">{title}</span>
-                  {stepNumber < TOTAL_STEPS && <div className="w-8 h-0.5 bg-white/10"></div>}
-                </div>
-              );
-            })}
-          </div>
-          
-          {/* Progress Bar */}
-          <Progress 
-            value={(currentStep / TOTAL_STEPS) * 100} 
-            className="mt-4 h-2"
-          />
         </div>
-        
-        {/* Form Steps */}
-        <div className="glass-card rounded-2xl p-8 animate-fade-in">
-          {getStepComponent()}
-          
-          {/* Navigation Buttons */}
-          <div className="flex justify-between mt-8">
-            {currentStep > 1 ? (
+
+        {/* Main Content */}
+        <div className="flex-1 p-6">
+          <div className="max-w-4xl mx-auto">
+            <Card className="glass-card border-emerald-400/20 backdrop-blur-xl bg-slate-900/40">
+              <CardHeader className="pb-6">
+                <CardTitle className="text-2xl font-[Poppins] text-center text-white">
+                  {stepTitles[currentStep - 1]}
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                {getStepComponent()}
+              </CardContent>
+            </Card>
+
+            {/* Navigation */}
+            <div className="flex justify-between mt-8">
               <Button
                 onClick={previousStep}
+                disabled={currentStep === 1}
                 variant="outline"
-                className="px-6 py-3 border-white/20 text-white hover:bg-white/10"
+                size="lg"
+                className="glass-card border-slate-600/50 hover:border-emerald-400/50 hover:bg-emerald-400/10 text-white disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                <ArrowLeft className="w-4 h-4 mr-2" />
+                <ArrowLeft className="w-5 h-5 mr-2" />
                 Anterior
               </Button>
-            ) : (
-              <div />
-            )}
-            
-            {currentStep < TOTAL_STEPS ? (
-              <Button
-                onClick={nextStep}
-                className="btn-primary px-6 py-3 rounded-lg font-semibold"
-              >
-                Próximo
-                <ArrowRight className="w-4 h-4 ml-2" />
-              </Button>
-            ) : (
-              <Button
-                onClick={finishAnamnesis}
-                disabled={saveProfileMutation.isPending}
-                className="btn-primary px-6 py-3 rounded-lg font-semibold"
-              >
-                {saveProfileMutation.isPending ? "Salvando..." : "Finalizar"}
-                <Check className="w-4 h-4 ml-2" />
-              </Button>
-            )}
+
+              {currentStep === TOTAL_STEPS ? (
+                <Button
+                  onClick={finishAnamnesis}
+                  disabled={saveProfileMutation.isPending || !validateCurrentStep()}
+                  size="lg"
+                  className="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-semibold px-8 disabled:opacity-50"
+                >
+                  {saveProfileMutation.isPending ? (
+                    <>
+                      <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin mr-2" />
+                      Finalizando...
+                    </>
+                  ) : (
+                    <>
+                      <Check className="w-5 h-5 mr-2" />
+                      Finalizar Anamnese
+                    </>
+                  )}
+                </Button>
+              ) : (
+                <Button
+                  onClick={nextStep}
+                  disabled={!validateCurrentStep()}
+                  size="lg"
+                  className="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-semibold px-8 disabled:opacity-50"
+                >
+                  Próximo Passo
+                  <ArrowRight className="w-5 h-5 ml-2" />
+                </Button>
+              )}
+            </div>
           </div>
         </div>
       </div>
