@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { setupAuth, isAuthenticated } from "./auth";
+import { setupAuth, isAuthenticated, requireAdmin, requireSuperAdmin } from "./auth";
 import { insertUserProfileSchema } from "@shared/schema";
 import { z } from "zod";
 

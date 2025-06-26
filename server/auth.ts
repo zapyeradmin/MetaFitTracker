@@ -54,6 +54,38 @@ export function isAuthenticated(req: Request, res: Response, next: NextFunction)
   return res.status(401).json({ message: "Unauthorized" });
 }
 
+// Role-based authorization middleware
+export function requireRole(allowedRoles: string[]) {
+  return async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const userId = (req.session as any).userId;
+      if (!userId) {
+        return res.status(401).json({ message: "Unauthorized" });
+      }
+
+      const user = await storage.getUser(userId);
+      if (!user) {
+        return res.status(401).json({ message: "User not found" });
+      }
+
+      if (!allowedRoles.includes(user.role)) {
+        return res.status(403).json({ message: "Acesso negado - Permissões insuficientes" });
+      }
+
+      // Add user to request for use in route handlers
+      (req as any).user = user;
+      next();
+    } catch (error) {
+      console.error("Role check error:", error);
+      res.status(500).json({ message: "Erro interno do servidor" });
+    }
+  };
+}
+
+// Specific role middlewares
+export const requireAdmin = requireRole(["admin", "superadmin"]);
+export const requireSuperAdmin = requireRole(["superadmin"]);
+
 // Setup auth routes
 export function setupAuth(app: Express) {
   app.set("trust proxy", 1);
