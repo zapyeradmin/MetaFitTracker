@@ -49,7 +49,7 @@ export default function Intensity({ data, updateData }: IntensityProps) {
               }`}
               onClick={() => updateData({ intensity: option.value })}
             >
-              <CardContent className="p-4">
+              <CardContent className="p-4 bg-[#052c2f]">
                 <div className="flex items-center justify-between">
                   <div>
                     <h3 className="font-semibold">{option.title}</h3>
