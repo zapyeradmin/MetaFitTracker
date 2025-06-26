@@ -247,3 +247,32 @@
   color: hsl(166, 100%, 42%) !important;
   background-color: rgba(16, 185, 129, 0.2) !important;
 }
+
+/* Custom date input styling with green calendar icon */
+input[type="date"] {
+  position: relative;
+  color-scheme: dark;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(46%) sepia(97%) saturate(1307%) hue-rotate(136deg) brightness(96%) contrast(101%);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator:hover {
+  background-color: rgba(16, 185, 129, 0.2);
+  filter: invert(55%) sepia(97%) saturate(1400%) hue-rotate(136deg) brightness(106%) contrast(101%);
+}
+
+/* Firefox date input styling */
+input[type="date"]::-moz-calendar-picker-indicator {
+  filter: invert(46%) sepia(97%) saturate(1307%) hue-rotate(136deg) brightness(96%) contrast(101%);
+  cursor: pointer;
+}
+
+input[type="date"]::-moz-calendar-picker-indicator:hover {
+  filter: invert(55%) sepia(97%) saturate(1400%) hue-rotate(136deg) brightness(106%) contrast(101%);
+}
