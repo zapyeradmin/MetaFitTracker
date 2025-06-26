@@ -197,7 +197,6 @@ export default function Anamnesis() {
       {/* Background Effects */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(16,185,129,0.1),transparent_50%)]" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,rgba(16,185,129,0.05),transparent_50%)]" />
-      
       <div className="relative z-10 min-h-screen flex flex-col">
         {/* Header with Gradient */}
         <div className="bg-gradient-to-r from-emerald-600/20 to-teal-600/20 backdrop-blur-sm border-b border-emerald-400/20">
@@ -229,7 +228,7 @@ export default function Anamnesis() {
             </div>
             
             {/* Progress Bar */}
-            <div className="w-full bg-slate-800/50 rounded-full h-3 overflow-hidden">
+            <div className="w-full rounded-full h-3 overflow-hidden bg-[#e4ede7e8]">
               <div 
                 className="h-full bg-gradient-to-r from-emerald-500 to-teal-500 rounded-full transition-all duration-500 ease-out"
                 style={{ width: `${(currentStep / TOTAL_STEPS) * 100}%` }}
