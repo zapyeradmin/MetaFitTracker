@@ -87,11 +87,11 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
                   icon: user?.profileImageUrl ? (
                     <img
                       src={user.profileImageUrl}
-                      className="h-7 w-7 flex-shrink-0 rounded-full object-cover border-2 border-emerald-400"
+                      className="h-7 w-7 min-w-[28px] min-h-[28px] flex-shrink-0 rounded-full object-cover border-2 border-emerald-400"
                       alt="Profile"
                     />
                   ) : (
-                    <div className="h-7 w-7 flex-shrink-0 rounded-full bg-gradient-to-br from-emerald-500 to-teal-500 flex items-center justify-center">
+                    <div className="h-7 w-7 min-w-[28px] min-h-[28px] flex-shrink-0 rounded-full bg-gradient-to-br from-emerald-500 to-teal-500 flex items-center justify-center">
                       <User className="h-4 w-4 text-white" />
                     </div>
                   ),
