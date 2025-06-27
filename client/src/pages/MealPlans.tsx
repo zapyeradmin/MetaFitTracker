@@ -261,7 +261,12 @@ export default function MealPlans() {
   };
 
   return (
-    <div className="w-full space-y-6 ml-[-1px] mr-[-1px] pl-[29px] pr-[29px] mt-[16px] mb-[16px] pt-[12px] pb-[12px]">
+    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 relative overflow-hidden">
+      {/* Background Effects */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(16,185,129,0.1),transparent_50%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,rgba(16,185,129,0.05),transparent_50%)]" />
+
+      <div className="relative z-10 w-full space-y-6 p-4 sm:p-6">
       {/* Header */}
       <header className="flex flex-wrap justify-between items-center gap-4">
         <div>
@@ -562,6 +567,7 @@ export default function MealPlans() {
             )}
           </div>
         ))}
+      </div>
       </div>
     </div>
   );
