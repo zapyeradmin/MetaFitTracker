@@ -166,7 +166,7 @@ export default function Reminders() {
                     Configure um novo lembrete personalizado para manter seus hábitos
                   </CardDescription>
                 </CardHeader>
-                <CardContent className="p-4 sm:p-6 space-y-6">
+                <CardContent className="p-4 sm:p-6 space-y-4 sm:space-y-6">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
                     <div>
                       <Label className="text-slate-300">Tipo de Lembrete</Label>
@@ -268,8 +268,8 @@ export default function Reminders() {
               </Card>
             )}
 
-            {/* Existing Reminders */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-4 sm:gap-6">
+            {/* Reminders Grid */}
+            <div className="grid sm:grid-cols-2 gap-4 sm:gap-6">
               {reminderTypes.map((type) => {
                 const settings = getSettingsByType(type.type);
                 const IconComponent = type.icon;
