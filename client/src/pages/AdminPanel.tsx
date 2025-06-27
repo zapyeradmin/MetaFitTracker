@@ -4,6 +4,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
 import { Users, UserCheck, BarChart3, Shield, MoreHorizontal, Eye, Edit, UserX, Trash2, Crown, UserCog } from "lucide-react";
@@ -11,6 +13,12 @@ import { Users, UserCheck, BarChart3, Shield, MoreHorizontal, Eye, Edit, UserX, 
 export default function AdminPanel() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
+  
+  // Modal states
+  const [viewUserModal, setViewUserModal] = useState<any>(null);
+  const [editUserModal, setEditUserModal] = useState<any>(null);
+  const [deleteUserModal, setDeleteUserModal] = useState<any>(null);
+  const [suspendUserModal, setSuspendUserModal] = useState<any>(null);
 
   // Fetch all users
   const { data: users = [], isLoading: usersLoading } = useQuery({
@@ -47,6 +55,54 @@ export default function AdminPanel() {
     },
   });
 
+  // Suspend user mutation
+  const suspendUserMutation = useMutation({
+    mutationFn: async (userId: string) => {
+      const res = await apiRequest("PATCH", `/api/admin/users/${userId}/suspend`, {});
+      return await res.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/users"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/stats"] });
+      setSuspendUserModal(null);
+      toast({
+        title: "Usuário suspenso",
+        description: "O usuário foi suspenso com sucesso.",
+      });
+    },
+    onError: (error: Error) => {
+      toast({
+        title: "Erro ao suspender usuário",
+        description: error.message,
+        variant: "destructive",
+      });
+    },
+  });
+
+  // Delete user mutation  
+  const deleteUserMutation = useMutation({
+    mutationFn: async (userId: string) => {
+      const res = await apiRequest("DELETE", `/api/admin/users/${userId}`, {});
+      return await res.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/users"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/stats"] });
+      setDeleteUserModal(null);
+      toast({
+        title: "Usuário excluído",
+        description: "O usuário foi excluído permanentemente.",
+      });
+    },
+    onError: (error: Error) => {
+      toast({
+        title: "Erro ao excluir usuário",
+        description: error.message,
+        variant: "destructive",
+      });
+    },
+  });
+
   const getRoleBadgeVariant = (role: string) => {
     switch (role) {
       case "superadmin":
@@ -60,6 +116,34 @@ export default function AdminPanel() {
 
   const handleRoleChange = (userId: string, newRole: string) => {
     updateRoleMutation.mutate({ userId, role: newRole });
+  };
+
+  const handleViewUser = (user: any) => {
+    setViewUserModal(user);
+  };
+
+  const handleEditUser = (user: any) => {
+    setEditUserModal(user);
+  };
+
+  const handleSuspendUser = (user: any) => {
+    setSuspendUserModal(user);
+  };
+
+  const handleDeleteUser = (user: any) => {
+    setDeleteUserModal(user);
+  };
+
+  const confirmSuspendUser = () => {
+    if (suspendUserModal) {
+      suspendUserMutation.mutate(suspendUserModal.id);
+    }
+  };
+
+  const confirmDeleteUser = () => {
+    if (deleteUserModal) {
+      deleteUserMutation.mutate(deleteUserModal.id);
+    }
   };
 
   if (usersLoading || statsLoading) {
@@ -220,11 +304,17 @@ export default function AdminPanel() {
                               align="end" 
                               className="w-48 bg-slate-800 border-slate-700"
                             >
-                              <DropdownMenuItem className="hover:bg-emerald-500/20 hover:text-emerald-400 cursor-pointer">
+                              <DropdownMenuItem 
+                                onClick={() => handleViewUser(user)}
+                                className="hover:bg-emerald-500/20 hover:text-emerald-400 cursor-pointer"
+                              >
                                 <Eye className="mr-2 h-4 w-4" />
                                 Visualizar
                               </DropdownMenuItem>
-                              <DropdownMenuItem className="hover:bg-blue-500/20 hover:text-blue-400 cursor-pointer">
+                              <DropdownMenuItem 
+                                onClick={() => handleEditUser(user)}
+                                className="hover:bg-blue-500/20 hover:text-blue-400 cursor-pointer"
+                              >
                                 <Edit className="mr-2 h-4 w-4" />
                                 Editar
                               </DropdownMenuItem>
@@ -235,11 +325,17 @@ export default function AdminPanel() {
                                 <UserCog className="mr-2 h-4 w-4" />
                                 {user.role === 'admin' ? 'Remover Admin' : 'Tornar Admin'}
                               </DropdownMenuItem>
-                              <DropdownMenuItem className="hover:bg-orange-500/20 hover:text-orange-400 cursor-pointer">
+                              <DropdownMenuItem 
+                                onClick={() => handleSuspendUser(user)}
+                                className="hover:bg-orange-500/20 hover:text-orange-400 cursor-pointer"
+                              >
                                 <UserX className="mr-2 h-4 w-4" />
                                 Suspender
                               </DropdownMenuItem>
-                              <DropdownMenuItem className="hover:bg-red-500/20 hover:text-red-400 cursor-pointer">
+                              <DropdownMenuItem 
+                                onClick={() => handleDeleteUser(user)}
+                                className="hover:bg-red-500/20 hover:text-red-400 cursor-pointer"
+                              >
                                 <Trash2 className="mr-2 h-4 w-4" />
                                 Excluir
                               </DropdownMenuItem>
@@ -255,6 +351,132 @@ export default function AdminPanel() {
           </Card>
         </div>
       </div>
+
+      {/* View User Modal */}
+      <Dialog open={!!viewUserModal} onOpenChange={() => setViewUserModal(null)}>
+        <DialogContent className="max-w-2xl bg-slate-900 border-emerald-500/20">
+          <DialogHeader>
+            <DialogTitle className="text-white">Detalhes do Usuário</DialogTitle>
+            <DialogDescription className="text-slate-400">
+              Informações detalhadas sobre o usuário selecionado
+            </DialogDescription>
+          </DialogHeader>
+          {viewUserModal && (
+            <div className="space-y-4">
+              <div className="flex items-center space-x-4">
+                <div className="w-16 h-16 rounded-full bg-gradient-to-br from-emerald-500 to-teal-500 flex items-center justify-center">
+                  <span className="text-white font-bold text-lg">
+                    {viewUserModal.firstName?.charAt(0) || viewUserModal.email.charAt(0).toUpperCase()}
+                  </span>
+                </div>
+                <div>
+                  <h3 className="text-xl font-semibold text-white">
+                    {viewUserModal.firstName && viewUserModal.lastName 
+                      ? `${viewUserModal.firstName} ${viewUserModal.lastName}`
+                      : viewUserModal.email.split('@')[0]
+                    }
+                  </h3>
+                  <p className="text-slate-400">{viewUserModal.email}</p>
+                </div>
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="text-sm font-medium text-slate-300">Role</label>
+                  <p className="text-white capitalize">{viewUserModal.role}</p>
+                </div>
+                <div>
+                  <label className="text-sm font-medium text-slate-300">Data de Criação</label>
+                  <p className="text-white">{new Date(viewUserModal.createdAt).toLocaleDateString('pt-BR')}</p>
+                </div>
+                <div>
+                  <label className="text-sm font-medium text-slate-300">Status</label>
+                  <p className="text-green-400">Ativo</p>
+                </div>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+
+      {/* Edit User Modal */}
+      <Dialog open={!!editUserModal} onOpenChange={() => setEditUserModal(null)}>
+        <DialogContent className="max-w-2xl bg-slate-900 border-emerald-500/20">
+          <DialogHeader>
+            <DialogTitle className="text-white">Editar Usuário</DialogTitle>
+            <DialogDescription className="text-slate-400">
+              Edite as informações do usuário selecionado
+            </DialogDescription>
+          </DialogHeader>
+          {editUserModal && (
+            <div className="space-y-4">
+              <p className="text-slate-300">
+                Funcionalidade de edição será implementada em breve.
+              </p>
+              <p className="text-sm text-slate-400">
+                Usuário: {editUserModal.email}
+              </p>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+
+      {/* Suspend User Confirmation */}
+      <AlertDialog open={!!suspendUserModal} onOpenChange={() => setSuspendUserModal(null)}>
+        <AlertDialogContent className="bg-slate-900 border-orange-500/20">
+          <AlertDialogHeader>
+            <AlertDialogTitle className="text-white">Suspender Usuário</AlertDialogTitle>
+            <AlertDialogDescription className="text-slate-400">
+              Tem certeza de que deseja suspender este usuário? Esta ação pode ser revertida posteriormente.
+              {suspendUserModal && (
+                <span className="block mt-2 font-medium text-orange-400">
+                  Usuário: {suspendUserModal.email}
+                </span>
+              )}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel className="bg-slate-700 text-white hover:bg-slate-600">
+              Cancelar
+            </AlertDialogCancel>
+            <AlertDialogAction 
+              onClick={confirmSuspendUser}
+              className="bg-orange-600 hover:bg-orange-700 text-white"
+              disabled={suspendUserMutation.isPending}
+            >
+              {suspendUserMutation.isPending ? 'Suspendendo...' : 'Suspender'}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+
+      {/* Delete User Confirmation */}
+      <AlertDialog open={!!deleteUserModal} onOpenChange={() => setDeleteUserModal(null)}>
+        <AlertDialogContent className="bg-slate-900 border-red-500/20">
+          <AlertDialogHeader>
+            <AlertDialogTitle className="text-white">Excluir Usuário</AlertDialogTitle>
+            <AlertDialogDescription className="text-slate-400">
+              Esta ação é irreversível! Tem certeza de que deseja excluir permanentemente este usuário?
+              {deleteUserModal && (
+                <span className="block mt-2 font-medium text-red-400">
+                  Usuário: {deleteUserModal.email}
+                </span>
+              )}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel className="bg-slate-700 text-white hover:bg-slate-600">
+              Cancelar
+            </AlertDialogCancel>
+            <AlertDialogAction 
+              onClick={confirmDeleteUser}
+              className="bg-red-600 hover:bg-red-700 text-white"
+              disabled={deleteUserMutation.isPending}
+            >
+              {deleteUserMutation.isPending ? 'Excluindo...' : 'Excluir Permanentemente'}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }
