@@ -12,6 +12,7 @@ import Anamnesis from "@/pages/Anamnesis";
 import Dashboard from "@/pages/Dashboard";
 import AdminPanel from "@/pages/AdminPanel";
 import Profile from "@/pages/Profile";
+import MetaDados from "@/pages/MetaDados";
 import NotFound from "@/pages/not-found";
 import DashboardLayout from "@/components/DashboardLayout";
 
@@ -45,6 +46,11 @@ function AuthenticatedRouter() {
       <Route path="/admin">
         <DashboardLayout>
           <AdminPanel />
+        </DashboardLayout>
+      </Route>
+      <Route path="/meta-dados">
+        <DashboardLayout>
+          <MetaDados />
         </DashboardLayout>
       </Route>
       <Route path="/">

@@ -26,7 +26,7 @@ import MacroChart from "@/components/Charts/MacroChart";
 import ProgressChart from "@/components/Charts/ProgressChart";
 import ProfileImageUpload from "@/components/ProfileImageUpload";
 import { calculateMetabolics, calculateMacronutrients, calculateAge, validateMacroCalculation } from "@/lib/calculations";
-import type { UserProfile } from "@shared/schema";
+import type { UserProfile, Anamnesis } from "@shared/schema";
 
 export default function Dashboard() {
   const [, setLocation] = useLocation();
@@ -49,8 +49,13 @@ export default function Dashboard() {
     }
   }, [isAuthenticated, isLoading, toast]);
 
-  const { data: profile, isLoading: profileLoading, error } = useQuery<UserProfile>({
+  const { data: profile, isLoading: profileLoading } = useQuery<UserProfile>({
     queryKey: ["/api/profile"],
+    retry: false,
+  });
+
+  const { data: activeAnamnesis, isLoading: anamnesisLoading, error } = useQuery<Anamnesis>({
+    queryKey: ["/api/anamneses/active"],
     retry: false,
   });
 

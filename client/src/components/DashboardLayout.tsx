@@ -9,7 +9,8 @@ import {
   LogOut, 
   Shield,
   Utensils,
-  BarChart3
+  BarChart3,
+  Database
 } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -40,6 +41,11 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
       label: "Dashboard",
       href: "/",
       icon: <LayoutDashboard className="h-5 w-5 flex-shrink-0" />,
+    },
+    {
+      label: "Meta Dados",
+      href: "/meta-dados",
+      icon: <Database className="h-5 w-5 flex-shrink-0" />,
     },
     {
       label: "Nutrição",
