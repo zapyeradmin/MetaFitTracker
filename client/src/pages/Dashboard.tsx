@@ -117,52 +117,53 @@ export default function Dashboard() {
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(16,185,129,0.1),transparent_50%)]" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,rgba(16,185,129,0.05),transparent_50%)]" />
 
-      <div className="relative z-10 p-6">
-        <div className="max-w-7xl mx-auto">
+      <div className="relative z-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-          {/* Header */}
-          <div className="flex items-center justify-between mb-8">
-            <div>
-              <h1 className="text-4xl font-bold font-[Poppins] bg-gradient-to-r from-white to-emerald-200 bg-clip-text text-transparent">
+          {/* Header - Mobile Optimized */}
+          <div className="mb-6 sm:mb-8">
+            <div className="text-center sm:text-left">
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold font-[Poppins] bg-gradient-to-r from-white to-emerald-200 bg-clip-text text-transparent mb-2">
                 Dashboard MetaFit
               </h1>
-              <p className="text-slate-300 mt-2 text-lg">Seu plano nutricional personalizado</p>
+              <p className="text-slate-300 text-sm sm:text-base lg:text-lg">Seu plano nutricional personalizado</p>
             </div>
-            
           </div>
 
-          {/* User Info Section */}
-          <Card className="glass-card border-emerald-400/20 backdrop-blur-xl bg-slate-900/40 mb-8">
-            <CardContent className="p-8">
-              <div className="flex items-center space-x-6">
-                <ProfileImageUpload 
-                  currentImageUrl={user?.profileImageUrl} 
-                  onImageUpdate={(imageUrl) => {
-                    // Update the user data in cache
-                    queryClient.setQueryData(["/api/auth/user"], (oldData: any) => ({
-                      ...oldData,
-                      profileImageUrl: imageUrl
-                    }));
-                  }}
-                />
-                <div className="flex-1">
-                  <h2 className="text-3xl font-bold font-[Poppins] text-white mb-4">{activeAnamnesis.fullName}</h2>
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-                    <div className="text-center">
-                      <p className="text-emerald-300 text-sm font-medium mb-1">Idade</p>
-                      <p className="text-white text-xl font-bold">{age} anos</p>
+          {/* User Info Section - Mobile Optimized */}
+          <Card className="glass-card border-emerald-400/20 backdrop-blur-xl bg-slate-900/40 mb-6 sm:mb-8">
+            <CardContent className="p-4 sm:p-6 lg:p-8">
+              <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6">
+                <div className="flex-shrink-0">
+                  <ProfileImageUpload 
+                    currentImageUrl={user?.profileImageUrl} 
+                    onImageUpdate={(imageUrl) => {
+                      // Update the user data in cache
+                      queryClient.setQueryData(["/api/auth/user"], (oldData: any) => ({
+                        ...oldData,
+                        profileImageUrl: imageUrl
+                      }));
+                    }}
+                  />
+                </div>
+                <div className="flex-1 w-full text-center sm:text-left">
+                  <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold font-[Poppins] text-white mb-3 sm:mb-4">{activeAnamnesis.fullName}</h2>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-6">
+                    <div className="text-center p-3 rounded-lg bg-slate-800/30 hover:bg-slate-800/50 transition-all">
+                      <p className="text-emerald-300 text-xs sm:text-sm font-medium mb-1">Idade</p>
+                      <p className="text-white text-lg sm:text-xl font-bold">{age} anos</p>
                     </div>
-                    <div className="text-center">
-                      <p className="text-emerald-300 text-sm font-medium mb-1">Altura</p>
-                      <p className="text-white text-xl font-bold">{activeAnamnesis.height} cm</p>
+                    <div className="text-center p-3 rounded-lg bg-slate-800/30 hover:bg-slate-800/50 transition-all">
+                      <p className="text-emerald-300 text-xs sm:text-sm font-medium mb-1">Altura</p>
+                      <p className="text-white text-lg sm:text-xl font-bold">{activeAnamnesis.height} cm</p>
                     </div>
-                    <div className="text-center">
-                      <p className="text-emerald-300 text-sm font-medium mb-1">Peso Atual</p>
-                      <p className="text-white text-xl font-bold">{activeAnamnesis.currentWeight} kg</p>
+                    <div className="text-center p-3 rounded-lg bg-slate-800/30 hover:bg-slate-800/50 transition-all">
+                      <p className="text-emerald-300 text-xs sm:text-sm font-medium mb-1">Peso Atual</p>
+                      <p className="text-white text-lg sm:text-xl font-bold">{activeAnamnesis.currentWeight} kg</p>
                     </div>
-                    <div className="text-center">
-                      <p className="text-emerald-300 text-sm font-medium mb-1">Objetivo</p>
-                      <Badge className="bg-emerald-600/30 text-emerald-300 border-emerald-400/50 hover:bg-emerald-600/40">
+                    <div className="text-center p-3 rounded-lg bg-slate-800/30 hover:bg-slate-800/50 transition-all">
+                      <p className="text-emerald-300 text-xs sm:text-sm font-medium mb-2">Objetivo</p>
+                      <Badge className="bg-emerald-600/30 text-emerald-300 border-emerald-400/50 hover:bg-emerald-600/40 text-xs sm:text-sm">
                         {activeAnamnesis.objective === 'perder_peso' ? 'Emagrecimento' :
                          activeAnamnesis.objective === 'ganhar_massa' ? 'Hipertrofia' : 'Manutenção'}
                       </Badge>
@@ -173,14 +174,14 @@ export default function Dashboard() {
             </CardContent>
           </Card>
 
-          {/* Calculations Grid */}
-          <div className="grid lg:grid-cols-3 gap-8 mb-8">
+          {/* Calculations Grid - Mobile Optimized */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 mb-6 sm:mb-8">
 
             {/* Metabolic Calculations */}
-            <div className="lg:col-span-2 space-y-6">
+            <div className="lg:col-span-2 space-y-4 sm:space-y-6">
 
               {/* TMB and GET Cards */}
-              <div className="grid md:grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
                 <Card className="glass-card border-emerald-400/20 backdrop-blur-xl bg-slate-900/40 hover:bg-slate-900/60 transition-all duration-300">
                   <CardContent className="p-6">
                     <div className="flex items-center justify-between mb-4">
