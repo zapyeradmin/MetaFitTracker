@@ -135,7 +135,7 @@ export default function Reminders() {
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,rgba(16,185,129,0.05),transparent_50%)]" />
         
         <div className="relative z-10 p-4 sm:p-6">
-          <div className="max-w-7xl mx-auto">
+          <div className="w-full">
             {/* Header */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-6 sm:mb-8">
               <div className="mb-4 sm:mb-0">

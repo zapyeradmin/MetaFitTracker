@@ -197,7 +197,7 @@ export default function AdminPanel() {
       <div className="absolute bottom-20 right-20 w-96 h-96 bg-emerald-600/5 rounded-full blur-3xl"></div>
       
       <div className="relative z-10 p-6">
-        <div className="max-w-7xl mx-auto space-y-8">
+        <div className="w-full space-y-8">
           {/* Header */}
           <div className="flex items-center justify-between backdrop-blur-sm bg-slate-900/20 rounded-2xl p-6 border border-emerald-500/20">
             <div>

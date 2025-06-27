@@ -170,7 +170,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
           open ? 'md:ml-[280px]' : 'md:ml-[70px]'
         }`}
       >
-        <div className="w-full overflow-y-auto">
+        <div className="w-full h-full overflow-y-auto">
           {children}
         </div>
       </div>
