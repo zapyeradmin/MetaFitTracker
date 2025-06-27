@@ -14,7 +14,7 @@ import Dashboard from "@/pages/Dashboard";
 import AdminPanel from "@/pages/AdminPanel";
 import Profile from "@/pages/Profile";
 
-import Reminders from "@/pages/Reminders";
+
 import NotFound from "@/pages/not-found";
 import DashboardLayout from "@/components/DashboardLayout";
 
@@ -54,7 +54,7 @@ function AuthenticatedRouter() {
         </DashboardLayout>
       </Route>
 
-      <Route path="/reminders" component={Reminders} />
+
       <Route path="/">
         <DashboardLayout>
           <Dashboard />

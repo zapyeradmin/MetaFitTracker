@@ -10,7 +10,6 @@ import {
   Shield,
   Utensils,
   BarChart3,
-  Bell,
   Menu,
   X
 } from "lucide-react";
@@ -18,7 +17,7 @@ import { motion } from "framer-motion";
 import logoExpanded from "@assets/logo-metafit-ai_1750995020911.png";
 import logoCollapsed from "@assets/logo-recolhida_1750995020912.png";
 import adminIcon from "@assets/admin_1751003650047.png";
-import NotificationLink from "./NotificationLink";
+
 
 interface DashboardLayoutProps {
   children: React.ReactNode;
@@ -54,11 +53,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
       href: "/nutrition",
       icon: <Utensils className="h-6 w-6 flex-shrink-0" />,
     },
-    {
-      label: "Lembretes",
-      href: "/reminders",
-      icon: <Bell className="h-6 w-6 flex-shrink-0" />,
-    },
+
     {
       label: "Relatórios",
       href: "/reports",
@@ -136,10 +131,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
               </div>
             )}
             
-            {/* Notifications */}
-            <div className="mb-4">
-              <NotificationLink open={open} />
-            </div>
+
             
             <button
               onClick={handleLogout}
