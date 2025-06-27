@@ -93,12 +93,7 @@ export default function RemindersNew() {
       isEnabled: true,
     };
 
-    createReminderMutation.mutate(reminderData, {
-      onSuccess: () => {
-        setIsModalOpen(false);
-        resetForm();
-      }
-    });
+    createSettings(reminderData);
   };
 
   const resetForm = () => {
@@ -121,14 +116,14 @@ export default function RemindersNew() {
   };
 
   const handleToggleReminder = (settingsId: string, enabled: boolean) => {
-    updateReminderMutation.mutate({
-      settingsId,
-      updates: { isEnabled: enabled }
+    updateSettings({
+      id: settingsId,
+      isEnabled: enabled
     });
   };
 
   const handleDeleteReminder = (settingsId: string) => {
-    deleteReminderMutation.mutate(settingsId);
+    deleteSettings(settingsId);
   };
 
   const formatTime = (timeString: string) => {
@@ -398,10 +393,10 @@ export default function RemindersNew() {
                         </Button>
                         <Button
                           onClick={handleCreateReminder}
-                          disabled={newTimes.length === 0 || createReminderMutation.isPending}
+                          disabled={newTimes.length === 0 || isCreating}
                           className="flex-1 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white"
                         >
-                          {createReminderMutation.isPending ? 'Salvando...' : 'Salvar Lembrete'}
+                          {isCreating ? 'Salvando...' : 'Salvar Lembrete'}
                         </Button>
                       </div>
                     </TabsContent>

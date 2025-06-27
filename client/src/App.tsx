@@ -14,7 +14,7 @@ import Dashboard from "@/pages/Dashboard";
 import AdminPanel from "@/pages/AdminPanel";
 import Profile from "@/pages/Profile";
 import MetaDados from "@/pages/MetaDados";
-import RemindersNew from "@/pages/RemindersNew";
+import Reminders from "@/pages/Reminders";
 import NotFound from "@/pages/not-found";
 import DashboardLayout from "@/components/DashboardLayout";
 
@@ -58,7 +58,7 @@ function AuthenticatedRouter() {
           <MetaDados />
         </DashboardLayout>
       </Route>
-      <Route path="/reminders" component={RemindersNew} />
+      <Route path="/reminders" component={Reminders} />
       <Route path="/">
         <DashboardLayout>
           <Dashboard />
