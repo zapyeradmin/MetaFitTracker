@@ -229,7 +229,7 @@ export default function MetaDados() {
                             <span>Gênero</span>
                           </div>
                           <div className="text-white text-sm">
-                            {anamnesis.gender}
+                            {(anamnesis as any)?.gender}
                           </div>
                         </div>
                         
@@ -239,7 +239,7 @@ export default function MetaDados() {
                             <span>Altura</span>
                           </div>
                           <div className="text-white text-sm">
-                            {anamnesis.height} cm
+                            {(anamnesis as any)?.height} cm
                           </div>
                         </div>
                       </div>
@@ -305,7 +305,7 @@ export default function MetaDados() {
                             <span>País</span>
                           </div>
                           <div className="text-white text-sm">
-                            {anamnesis.country}
+                            {(anamnesis as any)?.country}
                           </div>
                         </div>
                         
@@ -329,14 +329,14 @@ export default function MetaDados() {
                             <span>Cidade</span>
                           </div>
                           <div className="text-white text-sm">
-                            {anamnesis.city}
+                            {(anamnesis as any)?.city}
                           </div>
                         </div>
                       </div>
                     </div>
 
                     {/* Macronutrientes Personalizados */}
-                    {anamnesis.customMacros && (
+                    {(anamnesis as any)?.customMacros && (
                       <div className="col-span-full space-y-4 mt-6 pt-6 border-t border-emerald-500/20">
                         <h4 className="text-emerald-400 font-medium text-sm uppercase tracking-wider">Macronutrientes Personalizados</h4>
                         
@@ -350,7 +350,7 @@ export default function MetaDados() {
                               <span>Proteínas</span>
                             </div>
                             <div className="text-white text-sm">
-                              {typeof anamnesis.customMacros === 'object' && (anamnesis.customMacros as any)?.protein ? `${(anamnesis.customMacros as any).protein}%` : 'Não definido'}
+                              {typeof (anamnesis as any)?.customMacros === 'object' && ((anamnesis as any).customMacros as any)?.protein ? `${((anamnesis as any).customMacros as any).protein}%` : 'Não definido'}
                             </div>
                           </div>
                           
@@ -363,7 +363,7 @@ export default function MetaDados() {
                               <span>Carboidratos</span>
                             </div>
                             <div className="text-white text-sm">
-                              {typeof anamnesis.customMacros === 'object' && (anamnesis.customMacros as any)?.carbs ? `${(anamnesis.customMacros as any).carbs}%` : 'Não definido'}
+                              {typeof (anamnesis as any)?.customMacros === 'object' && ((anamnesis as any).customMacros as any)?.carbs ? `${((anamnesis as any).customMacros as any).carbs}%` : 'Não definido'}
                             </div>
                           </div>
                           
@@ -376,7 +376,7 @@ export default function MetaDados() {
                               <span>Gorduras</span>
                             </div>
                             <div className="text-white text-sm">
-                              {typeof anamnesis.customMacros === 'object' && (anamnesis.customMacros as any)?.fats ? `${(anamnesis.customMacros as any).fats}%` : 'Não definido'}
+                              {typeof (anamnesis as any)?.customMacros === 'object' && ((anamnesis as any).customMacros as any)?.fats ? `${((anamnesis as any).customMacros as any).fats}%` : 'Não definido'}
                             </div>
                           </div>
                         </div>
