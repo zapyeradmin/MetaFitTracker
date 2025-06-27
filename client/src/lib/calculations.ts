@@ -1,4 +1,4 @@
-import type { UserProfile } from "@shared/schema";
+import type { UserProfile, Anamnesis } from "@shared/schema";
 
 export interface MetabolicCalculations {
   tmb: number;
@@ -86,11 +86,11 @@ export function calculateAge(birthDate: string): number {
   return age;
 }
 
-export function calculateMetabolics(profile: UserProfile, age: number): MetabolicCalculations {
-  const tmb = calculateTMB(profile.currentWeight, profile.height, age, profile.gender);
-  const get = calculateGET(tmb, profile.activityFactor);
-  const dailyCalories = calculateDailyCalories(get, profile.objective, profile.intensity);
-  const waterIntake = calculateWaterIntake(profile.currentWeight);
+export function calculateMetabolics(data: UserProfile | Anamnesis, age: number): MetabolicCalculations {
+  const tmb = calculateTMB(data.currentWeight, data.height, age, data.gender);
+  const get = calculateGET(tmb, data.activityFactor);
+  const dailyCalories = calculateDailyCalories(get, data.objective, data.intensity);
+  const waterIntake = calculateWaterIntake(data.currentWeight);
 
   return {
     tmb: Math.round(tmb),
@@ -118,9 +118,9 @@ export function validateMacroCalculation(macros: MacronutrientData, expectedCalo
 }
 
 // Calculate macronutrients distribution with absolute precision
-export function calculateMacronutrients(dailyCalories: number, profile: UserProfile): MacronutrientData {
+export function calculateMacronutrients(dailyCalories: number, data: UserProfile | Anamnesis): MacronutrientData {
   // Use custom macros if available, otherwise use defaults
-  const macroPercentages = profile.customMacros || getDefaultMacroPercentages(profile.objective);
+  const macroPercentages = data.customMacros || getDefaultMacroPercentages(data.objective);
 
   // Step 1: Calculate target calories for each macro (preserve one decimal)
   const exactProteinCalories = (dailyCalories * macroPercentages.protein) / 100;

@@ -280,8 +280,8 @@ export default function Dashboard() {
                     ></div>
                   </div>
                   <p className="text-emerald-200 text-sm">
-                    {profile.objective === 'emagrecimento' ? `Déficit calórico para ${profile.intensity} emagrecimento` :
-                     profile.objective === 'hipertrofia' ? `Superávit calórico para ${profile.intensity} hipertrofia` :
+                    {activeAnamnesis.objective === 'perder_peso' ? `Déficit calórico para ${activeAnamnesis.intensity} emagrecimento` :
+                     activeAnamnesis.objective === 'ganhar_massa' ? `Superávit calórico para ${activeAnamnesis.intensity} hipertrofia` :
                      'Manutenção do peso atual'}
                   </p>
                 </CardContent>
@@ -292,7 +292,7 @@ export default function Dashboard() {
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between mb-6">
                     <h3 className="font-semibold font-[Poppins] text-lg text-white">Macronutrientes</h3>
-                    <MacroEditor profile={profile} calculations={calculations} />
+                    <MacroEditor profile={activeAnamnesis} calculations={calculations} />
                   </div>
 
                   <div className="grid md:grid-cols-3 gap-6">
@@ -384,7 +384,7 @@ export default function Dashboard() {
                 <CardContent className="p-6">
                   <h3 className="font-semibold font-[Poppins] text-lg mb-4 text-white">Progresso Semanal</h3>
                   <div className="h-[300px] bg-slate-800/20 rounded-lg p-4">
-                    <ProgressChart currentWeight={profile.currentWeight} goalWeight={profile.goalWeight} />
+                    <ProgressChart currentWeight={activeAnamnesis.currentWeight} goalWeight={activeAnamnesis.goalWeight} />
                   </div>
                 </CardContent>
               </Card>
