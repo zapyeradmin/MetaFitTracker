@@ -130,34 +130,34 @@ export default function SavedMealPlans() {
           <div class="macros">
             <div class="macro-card">
               <h3>Calorias</h3>
-              <p>${plan.totalCalories.toFixed(0)} kcal</p>
+              <p>${(plan.totalCalories || 0).toFixed(0)} kcal</p>
             </div>
             <div class="macro-card">
               <h3>Proteínas</h3>
-              <p>${plan.totalProtein.toFixed(1)}g</p>
+              <p>${(plan.totalProtein || 0).toFixed(1)}g</p>
             </div>
             <div class="macro-card">
               <h3>Carboidratos</h3>
-              <p>${plan.totalCarbs.toFixed(1)}g</p>
+              <p>${(plan.totalCarbs || 0).toFixed(1)}g</p>
             </div>
             <div class="macro-card">
               <h3>Gorduras</h3>
-              <p>${plan.totalFats.toFixed(1)}g</p>
+              <p>${(plan.totalFats || 0).toFixed(1)}g</p>
             </div>
           </div>
           
           <div class="meals">
-            ${plan.meals.map((meal: any, index: number) => `
+            ${(plan.meals || []).map((meal: any, index: number) => `
               <div class="meal">
                 <div class="meal-title">Refeição ${index + 1}</div>
-                ${meal.foods.map((food: any) => `
+                ${(meal.foods || []).map((food: any) => `
                   <div class="food-item">
-                    <strong>${food.name}</strong> - ${food.portion || "100g"}
+                    <strong>${food.name || 'Alimento'}</strong> - ${food.portion || "100g"}
                     <br>
-                    Calorias: ${food.calories}kcal | 
-                    Proteínas: ${food.proteins}g | 
-                    Carbs: ${food.carbohydrates}g | 
-                    Gorduras: ${food.fats}g
+                    Calorias: ${food.calories || 0}kcal | 
+                    Proteínas: ${food.proteins || 0}g | 
+                    Carbs: ${food.carbohydrates || 0}g | 
+                    Gorduras: ${food.fats || 0}g
                   </div>
                 `).join("")}
               </div>
