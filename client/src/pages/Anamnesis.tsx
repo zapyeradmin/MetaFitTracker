@@ -208,7 +208,7 @@ export default function Anamnesis() {
       <div className="relative z-10 min-h-screen flex flex-col">
         {/* Header with Gradient */}
         <div className="bg-gradient-to-r from-emerald-600/20 to-teal-600/20 backdrop-blur-sm border-b border-emerald-400/20">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+          <div className="w-full px-4 sm:px-6 py-6 sm:py-8">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-4 sm:mb-6">
               <div className="mb-4 sm:mb-0">
                 <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold font-[Poppins] bg-gradient-to-r from-white to-emerald-200 bg-clip-text text-transparent">
@@ -247,7 +247,7 @@ export default function Anamnesis() {
 
         {/* Main Content */}
         <div className="flex-1 p-4 sm:p-6">
-          <div className="w-full max-w-4xl mx-auto">
+          <div className="w-full">
             <Card className="glass-card border-emerald-400/20 backdrop-blur-xl bg-slate-900/40">
               <CardHeader className="pb-4 sm:pb-6">
                 <CardTitle className="text-xl sm:text-2xl font-[Poppins] text-center text-white">
