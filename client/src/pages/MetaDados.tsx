@@ -94,38 +94,39 @@ export default function MetaDados() {
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(16,185,129,0.1),transparent_50%)]" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,rgba(16,185,129,0.05),transparent_50%)]" />
         
-        <div className="relative z-10 p-4 sm:p-6">
-          <div className="w-full space-y-6 sm:space-y-8">
+        <div className="relative z-10 p-6 lg:p-8">
+          <div className="w-full max-w-none space-y-8">
             {/* Header */}
-            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pt-2 sm:pt-4">
-              <div>
-                <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold font-[Poppins] bg-gradient-to-r from-white to-emerald-200 bg-clip-text text-transparent">
+            <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 py-4">
+              <div className="flex-1">
+                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-[Poppins] bg-gradient-to-r from-white to-emerald-200 bg-clip-text text-transparent mb-3">
                   Meta Dados
                 </h1>
-                <p className="text-slate-300 mt-2 text-base sm:text-lg">
+                <p className="text-slate-300 text-lg sm:text-xl lg:text-2xl font-light">
                   Histórico completo das suas anamnesis
                 </p>
               </div>
               
               <Button 
                 onClick={() => setLocation('/anamnesis')}
-                className="w-full sm:w-auto bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white font-medium px-4 sm:px-6 py-2 rounded-xl backdrop-blur-sm border border-emerald-500/20 transition-all duration-200 hover:scale-105"
+                className="w-full lg:w-auto bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white font-semibold px-8 py-4 text-lg rounded-xl backdrop-blur-sm border border-emerald-500/20 transition-all duration-200 hover:scale-105 shadow-lg shadow-emerald-500/25"
+                size="lg"
               >
-                <Plus className="w-4 h-4 mr-2" />
+                <Plus className="w-5 h-5 mr-3" />
                 Nova Anamnesis
               </Button>
             </div>
 
             {/* Anamneses List */}
             {isLoading ? (
-              <div className="space-y-4">
+              <div className="space-y-6">
                 {[...Array(3)].map((_, i) => (
                   <Card key={i} className="backdrop-blur-sm bg-slate-900/40 border-emerald-500/20 hover:border-emerald-500/40 transition-all duration-300">
-                    <CardContent className="p-6">
+                    <CardContent className="p-8">
                       <div className="animate-pulse">
-                        <div className="h-6 bg-emerald-700/30 rounded mb-4"></div>
-                        <div className="h-4 bg-emerald-700/20 rounded w-3/4 mb-2"></div>
-                        <div className="h-3 bg-emerald-700/20 rounded w-1/2"></div>
+                        <div className="h-8 bg-emerald-700/30 rounded mb-6"></div>
+                        <div className="h-6 bg-emerald-700/20 rounded w-3/4 mb-4"></div>
+                        <div className="h-4 bg-emerald-700/20 rounded w-1/2"></div>
                       </div>
                     </CardContent>
                   </Card>
@@ -133,41 +134,42 @@ export default function MetaDados() {
               </div>
             ) : anamneses.length === 0 ? (
               <Card className="backdrop-blur-sm bg-slate-900/40 border-emerald-500/20 hover:border-emerald-500/40 transition-all duration-300">
-                <CardContent className="p-8 text-center">
-                  <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-emerald-500/10 flex items-center justify-center">
-                    <User className="w-8 h-8 text-emerald-400" />
+                <CardContent className="p-12 text-center">
+                  <div className="w-24 h-24 mx-auto mb-8 rounded-full bg-emerald-500/10 flex items-center justify-center">
+                    <User className="w-12 h-12 text-emerald-400" />
                   </div>
-                  <h3 className="text-xl font-semibold text-white mb-2">
+                  <h3 className="text-2xl lg:text-3xl font-bold text-white mb-4">
                     Nenhuma anamnesis encontrada
                   </h3>
-                  <p className="text-slate-300 mb-6 text-lg">
+                  <p className="text-slate-300 mb-8 text-xl lg:text-2xl font-light max-w-2xl mx-auto">
                     Crie sua primeira anamnesis para começar a acompanhar seus dados de saúde
                   </p>
                   <Button 
                     onClick={() => setLocation('/anamnesis')}
-                    className="bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white font-medium px-6 py-2 rounded-xl"
+                    className="bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white font-semibold px-8 py-4 text-lg rounded-xl shadow-lg shadow-emerald-500/25"
+                    size="lg"
                   >
-                    <Plus className="w-4 h-4 mr-2" />
+                    <Plus className="w-5 h-5 mr-3" />
                     Criar primeira anamnesis
                   </Button>
                 </CardContent>
               </Card>
             ) : (
-              <div className="space-y-4">
+              <div className="space-y-8">
                 {anamneses.map((anamnesis: Anamnesis) => (
-                  <Card key={anamnesis.id} className="backdrop-blur-sm bg-slate-900/40 border-emerald-500/20 hover:border-emerald-400/40 transition-all duration-200 hover:shadow-emerald-500/10">
-                    <CardHeader className="pb-4">
-                      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-                        <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-full bg-emerald-500/10 flex items-center justify-center">
-                            <User className="w-5 h-5 text-emerald-400" />
+                  <Card key={anamnesis.id} className="backdrop-blur-sm bg-slate-900/40 border-emerald-500/20 hover:border-emerald-400/40 transition-all duration-200 hover:shadow-emerald-500/10 shadow-lg">
+                    <CardHeader className="pb-6 px-8 pt-8">
+                      <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
+                        <div className="flex items-center gap-4">
+                          <div className="w-14 h-14 rounded-full bg-emerald-500/10 flex items-center justify-center">
+                            <User className="w-7 h-7 text-emerald-400" />
                           </div>
                           <div>
-                            <CardTitle className="text-white text-lg font-semibold">
+                            <CardTitle className="text-white text-xl lg:text-2xl font-bold">
                               {(anamnesis as any)?.fullName}
                             </CardTitle>
-                            <div className="flex items-center gap-2 text-sm text-slate-300 mt-1">
-                              <Calendar className="w-4 h-4" />
+                            <div className="flex items-center gap-2 text-base text-slate-300 mt-2">
+                              <Calendar className="w-5 h-5" />
                               <span>
                                 Criada em {format(new Date((anamnesis as any)?.createdAt!), "dd 'de' MMM 'de' yyyy", { locale: ptBR })}
                               </span>
