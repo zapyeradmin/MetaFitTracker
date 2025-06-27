@@ -40,6 +40,7 @@ export interface IStorage {
   getUserProfile(userId: string): Promise<UserProfile | undefined>;
   createUserProfile(profile: InsertUserProfile): Promise<UserProfile>;
   updateUserProfile(userId: string, profile: Partial<InsertUserProfile>): Promise<UserProfile>;
+  syncAnamnesisToProfile(userId: string, anamnesisData: Anamnesis): Promise<UserProfile>;
   
   // Anamnesis operations
   getUserAnamneses(userId: string): Promise<Anamnesis[]>;
@@ -159,6 +160,41 @@ export class DatabaseStorage implements IStorage {
     return updatedProfile;
   }
 
+  async syncAnamnesisToProfile(userId: string, anamnesisData: Anamnesis): Promise<UserProfile> {
+    // Check if profile exists
+    const existingProfile = await this.getUserProfile(userId);
+    
+    const profileData = {
+      userId,
+      fullName: anamnesisData.fullName,
+      birthDate: anamnesisData.birthDate,
+      height: parseInt(anamnesisData.height.toString()),
+      gender: anamnesisData.gender,
+      currentWeight: anamnesisData.currentWeight,
+      goalWeight: anamnesisData.goalWeight,
+      objective: anamnesisData.objective,
+      intensity: anamnesisData.intensity,
+      activityFactor: anamnesisData.activityFactor,
+      country: anamnesisData.country,
+      state: anamnesisData.state,
+      city: anamnesisData.city,
+      phone: anamnesisData.phone,
+      mealsPerDay: anamnesisData.mealsPerDay,
+      dietaryRestrictions: anamnesisData.dietaryRestrictions,
+      allergies: anamnesisData.allergies,
+      foodAversions: anamnesisData.foodAversions,
+      medicalConditions: anamnesisData.medicalConditions,
+    };
+
+    if (existingProfile) {
+      // Update existing profile
+      return await this.updateUserProfile(userId, profileData);
+    } else {
+      // Create new profile
+      return await this.createUserProfile(profileData);
+    }
+  }
+
   // Anamnesis operations
   async getUserAnamneses(userId: string): Promise<Anamnesis[]> {
     const anamneses = await db
@@ -197,6 +233,9 @@ export class DatabaseStorage implements IStorage {
         isActive: true,
       })
       .returning();
+    
+    // Automatically sync anamnesis data to user profile
+    await this.syncAnamnesisToProfile(anamnesisData.userId, newAnamnesis);
     
     return newAnamnesis;
   }

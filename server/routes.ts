@@ -3,7 +3,9 @@ import { createServer, type Server } from "http";
 import express from "express";
 import { storage } from "./storage";
 import { setupAuth, isAuthenticated, requireAdmin, requireSuperAdmin } from "./auth";
-import { insertUserProfileSchema, insertAnamnesisSchema } from "@shared/schema";
+import { insertUserProfileSchema, insertAnamnesisSchema, anamnesis } from "@shared/schema";
+import { db } from "./db";
+import { eq, and } from "drizzle-orm";
 import { z } from "zod";
 import multer from "multer";
 import path from "path";
@@ -363,12 +365,66 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  app.put('/api/anamneses/:id', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.session.userId;
+      const { id } = req.params;
+      
+      // Validate request body with schema
+      const validatedData = insertAnamnesisSchema.parse({
+        ...req.body,
+        userId
+      });
+
+      // Update anamnesis and get the updated data
+      const [updatedAnamnesis] = await db
+        .update(anamnesis)
+        .set({
+          ...validatedData,
+          updatedAt: new Date(),
+        })
+        .where(and(
+          eq(anamnesis.id, id),
+          eq(anamnesis.userId, userId)
+        ))
+        .returning();
+
+      if (!updatedAnamnesis) {
+        return res.status(404).json({ message: "Anamnesis not found" });
+      }
+
+      // Sync updated anamnesis to profile if it's the active one
+      if (updatedAnamnesis.isActive) {
+        await storage.syncAnamnesisToProfile(userId, updatedAnamnesis);
+      }
+
+      res.json(updatedAnamnesis);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ 
+          message: "Validation error", 
+          errors: error.errors 
+        });
+      }
+      
+      console.error("Error updating anamnesis:", error);
+      res.status(500).json({ message: "Failed to update anamnesis" });
+    }
+  });
+
   app.put('/api/anamneses/:id/activate', isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.session.userId;
       const { id } = req.params;
       
       await storage.setActiveAnamnesis(userId, id);
+      
+      // Get the newly activated anamnesis and sync to profile
+      const activeAnamnesis = await storage.getActiveAnamnesis(userId);
+      if (activeAnamnesis) {
+        await storage.syncAnamnesisToProfile(userId, activeAnamnesis);
+      }
+      
       res.json({ message: "Anamnesis activated successfully" });
     } catch (error) {
       console.error("Error activating anamnesis:", error);

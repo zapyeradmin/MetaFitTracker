@@ -38,7 +38,7 @@ export const users = pgTable("users", {
   updatedAt: timestamp("updated_at").defaultNow(),
 });
 
-// User profiles with basic data (not changing frequently)
+// User profiles with complete health and personal data
 export const userProfiles = pgTable("user_profiles", {
   id: varchar("id").primaryKey().notNull(),
   userId: varchar("user_id").notNull().references(() => users.id),
@@ -46,9 +46,20 @@ export const userProfiles = pgTable("user_profiles", {
   birthDate: date("birth_date").notNull(),
   height: integer("height").notNull(), // cm
   gender: varchar("gender").notNull(), // masculino/feminino
+  currentWeight: real("current_weight"),
+  goalWeight: real("goal_weight"),
+  objective: varchar("objective"), // emagrecimento/hipertrofia/manutencao
+  intensity: varchar("intensity"),
+  activityFactor: real("activity_factor"),
   country: varchar("country").notNull(),
   state: varchar("state").notNull(),
   city: varchar("city").notNull(),
+  phone: varchar("phone"),
+  mealsPerDay: integer("meals_per_day"),
+  dietaryRestrictions: text("dietary_restrictions"),
+  allergies: text("allergies"),
+  foodAversions: text("food_aversions"),
+  medicalConditions: text("medical_conditions"),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
