@@ -4,7 +4,7 @@ import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { apiRequest, queryClient } from "@/lib/queryClient";
-import { Plus, Clock, Trash2, GripVertical, Search, CheckCircle2, Check, X } from "lucide-react";
+import { Plus, Clock, Trash2, GripVertical, Search, CheckCircle2 } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -374,7 +374,7 @@ export default function MealPlans() {
                       onClick={saveMealName}
                       className="bg-emerald-600 hover:bg-emerald-700 px-2 py-1 h-8"
                     >
-                      <Check className="h-4 w-4" />
+                      ✓
                     </Button>
                     <Button
                       size="sm"
@@ -382,7 +382,7 @@ export default function MealPlans() {
                       variant="outline"
                       className="border-gray-400 hover:bg-white/10 px-2 py-1 h-8"
                     >
-                      <X className="h-4 w-4" />
+                      ✕
                     </Button>
                   </div>
                 ) : (

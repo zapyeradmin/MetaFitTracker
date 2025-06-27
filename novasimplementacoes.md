@@ -799,3 +799,129 @@ curl -X GET "http://localhost:5000/api/foods" | jq '.[] | {id, name, calories}' 
 O sistema MetaFit agora possui uma base científica sólida de alimentos brasileiros, com dados nutricionais validados pela TABELA BRASILEIRA DE COMPOSIÇÃO DE ALIMENTOS. A integração entre PostgreSQL, API Node.js e frontend React está funcional, permitindo aos usuários acessar informações precisas para seus planos alimentares personalizados.
 
 **Status Final**: ✅ Sistema operacional com 517 alimentos científicos integrados
+
+---
+
+## 7. Implementação de Edição de Títulos de Refeições (27 de Junho, 2025)
+
+### 7.1 Objetivo da Implementação
+
+**Solicitação**: Permitir que usuários editem os títulos das refeições nos containers do "Meu Plano Alimentar".
+
+**Solução**: Implementação de interface interativa que permite clique no título para ativação do modo de edição com confirmação/cancelamento.
+
+### 7.2 Estados e Funções Implementadas
+
+#### Estados para Controle de Edição
+```typescript
+const [editingMealIndex, setEditingMealIndex] = useState<number | null>(null);
+const [editingMealName, setEditingMealName] = useState("");
+```
+
+#### Funções de Gerenciamento
+```typescript
+// Iniciar edição do nome da refeição
+const startEditingMealName = (mealIndex: number, currentName: string) => {
+  setEditingMealIndex(mealIndex);
+  setEditingMealName(currentName);
+};
+
+// Salvar novo nome da refeição
+const saveMealName = () => {
+  if (editingMealIndex !== null && editingMealName.trim()) {
+    const updatedPlan = [...mealPlan];
+    updatedPlan[editingMealIndex].name = editingMealName.trim();
+    savePlan(updatedPlan);
+  }
+  setEditingMealIndex(null);
+  setEditingMealName("");
+};
+
+// Cancelar edição
+const cancelEditingMealName = () => {
+  setEditingMealIndex(null);
+  setEditingMealName("");
+};
+```
+
+### 7.3 Interface de Edição Implementada
+
+#### Modo Visualização (Padrão)
+```jsx
+<h3 
+  className="text-xl font-semibold text-white cursor-pointer hover:text-emerald-300 transition-colors"
+  onClick={() => startEditingMealName(mealIndex, meal.name)}
+  title="Clique para editar o nome da refeição"
+>
+  {meal.name}
+</h3>
+```
+
+#### Modo Edição (Ativo)
+```jsx
+<div className="flex items-center gap-2">
+  <Input
+    value={editingMealName}
+    onChange={(e) => setEditingMealName(e.target.value)}
+    onKeyDown={(e) => {
+      if (e.key === 'Enter') saveMealName();
+      if (e.key === 'Escape') cancelEditingMealName();
+    }}
+    className="text-xl font-semibold bg-white/10 border-emerald-500 text-white focus:border-emerald-400 focus:ring-emerald-400"
+    autoFocus
+  />
+  <Button
+    size="sm"
+    onClick={saveMealName}
+    className="bg-emerald-600 hover:bg-emerald-700 px-2 py-1 h-8"
+  >
+    ✓
+  </Button>
+  <Button
+    size="sm"
+    onClick={cancelEditingMealName}
+    variant="outline"
+    className="border-gray-400 hover:bg-white/10 px-2 py-1 h-8"
+  >
+    ✕
+  </Button>
+</div>
+```
+
+### 7.4 Funcionalidades da Interface
+
+#### Interações Suportadas
+- **Clique no Título**: Ativa modo de edição com input field
+- **Enter**: Confirma e salva as alterações
+- **Escape**: Cancela edição e restaura nome original
+- **Botão ✓**: Confirma e salva as alterações
+- **Botão ✕**: Cancela edição sem salvar
+- **AutoFocus**: Input recebe foco automaticamente ao ativar edição
+
+#### Validações Implementadas
+- **Texto Vazio**: Não permite salvar nomes vazios ou apenas espaços
+- **Trim Automático**: Remove espaços desnecessários antes de salvar
+- **Estado Persistente**: Alterações são salvas no localStorage automaticamente
+
+### 7.5 Integração com Sistema de Botões
+
+#### Padronização de Bordas
+```typescript
+// Atualização aplicada para consistência visual
+className="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 rounded-lg"
+```
+
+**Alteração**: Todos os botões foram padronizados de `rounded-full` para `rounded-lg` para bordas moderadamente arredondadas.
+
+### 7.6 Status da Implementação
+
+**✅ Funcionalidades Completadas**:
+- Interface de edição inline para títulos de refeições
+- Validação de entrada com trim automático
+- Suporte para teclas Enter/Escape
+- Botões de confirmação/cancelamento
+- Integração com sistema de persistência existente
+- Hover effects e visual feedback
+- Padronização de bordas de botões
+
+**✅ Resultado**: Usuários podem agora clicar em qualquer título de refeição para editá-lo diretamente na interface, com confirmação visual e persistência automática das alterações.
