@@ -13,6 +13,7 @@ import Anamnesis from "@/pages/Anamnesis";
 import Dashboard from "@/pages/Dashboard";
 import AdminPanel from "@/pages/AdminPanel";
 import Profile from "@/pages/Profile";
+import MealPlans from "@/pages/MealPlans";
 
 
 import NotFound from "@/pages/not-found";
@@ -53,8 +54,7 @@ function AuthenticatedRouter() {
           <AdminPanel />
         </DashboardLayout>
       </Route>
-
-
+      <Route path="/nutrição" component={MealPlans} />
       <Route path="/">
         <DashboardLayout>
           <Dashboard />

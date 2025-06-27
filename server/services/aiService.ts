@@ -1,5 +1,5 @@
 import { storage } from "../storage";
-import { calculateAge, calculateMetabolics } from "../../shared/calculations";
+import { calculateAge, calculateMetabolics } from "../../client/src/lib/calculations";
 
 const AI_API_BASE = process.env.AI_API_URL || 'http://localhost:8000';
 
@@ -45,9 +45,9 @@ export class AIService {
         user_id: userId,
         target_calories: calculations.dailyCalories,
         macro_distribution: activeAnamnesis.customMacros ? {
-          protein: activeAnamnesis.customMacros.protein?.percentage || 30,
-          carbs: activeAnamnesis.customMacros.carbs?.percentage || 40,
-          fats: activeAnamnesis.customMacros.fats?.percentage || 30
+          protein: (activeAnamnesis.customMacros as any)?.protein?.percentage || 30,
+          carbs: (activeAnamnesis.customMacros as any)?.carbs?.percentage || 40,
+          fats: (activeAnamnesis.customMacros as any)?.fats?.percentage || 30
         } : {
           protein: 30,
           carbs: 40,
@@ -55,8 +55,8 @@ export class AIService {
         },
         meals_per_day: activeAnamnesis.mealsPerDay || 6,
         duration_days: planType === 'monthly' ? 30 : 1,
-        dietary_restrictions: this.parseDietaryRestrictions(activeAnamnesis.dietaryRestrictions),
-        excluded_foods: this.parseExcludedFoods(activeAnamnesis.foodAversions),
+        dietary_restrictions: this.parseDietaryRestrictions(activeAnamnesis.dietaryRestrictions || undefined),
+        excluded_foods: this.parseExcludedFoods(activeAnamnesis.foodAversions || undefined),
         budget_level: "medio" // Pode ser configurável no futuro
       };
 

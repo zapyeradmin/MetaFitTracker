@@ -572,6 +572,128 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // AI Meal Plan Integration Routes
+  app.get('/api/meal-plans/current', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.session.userId;
+      const planType = req.query.plan_type as string;
+      
+      const currentPlan = await AIService.getCurrentMealPlan(userId, planType);
+      
+      if (!currentPlan) {
+        return res.status(404).json({ message: "No active meal plan found" });
+      }
+      
+      res.json(currentPlan);
+    } catch (error) {
+      console.error("Error fetching current meal plan:", error);
+      res.status(500).json({ message: "Failed to fetch meal plan" });
+    }
+  });
+
+  app.post('/api/meal-plans/generate', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.session.userId;
+      const { type } = req.body; // 'daily' ou 'monthly'
+      
+      if (!type || !['daily', 'monthly'].includes(type)) {
+        return res.status(400).json({ message: "Invalid plan type. Use 'daily' or 'monthly'" });
+      }
+      
+      const mealPlan = await AIService.generateMealPlan(userId, type);
+      res.json(mealPlan);
+    } catch (error) {
+      console.error("Error generating meal plan:", error);
+      res.status(500).json({ 
+        message: "Failed to generate meal plan",
+        error: error instanceof Error ? error.message : "Unknown error"
+      });
+    }
+  });
+
+  app.get('/api/foods/search', isAuthenticated, async (req: any, res) => {
+    try {
+      const query = req.query.q as string;
+      const limit = parseInt(req.query.limit as string) || 20;
+      
+      if (!query || query.length < 2) {
+        return res.status(400).json({ message: "Query must be at least 2 characters" });
+      }
+      
+      const foods = await AIService.searchFoods(query, limit);
+      res.json(foods);
+    } catch (error) {
+      console.error("Error searching foods:", error);
+      res.status(500).json({ message: "Failed to search foods" });
+    }
+  });
+
+  app.get('/api/foods/categories', isAuthenticated, async (req: any, res) => {
+    try {
+      const categories = await AIService.getFoodCategories();
+      res.json({ categories });
+    } catch (error) {
+      console.error("Error fetching food categories:", error);
+      res.status(500).json({ message: "Failed to fetch categories" });
+    }
+  });
+
+  app.get('/api/foods/stats', isAuthenticated, async (req: any, res) => {
+    try {
+      const stats = await AIService.getFoodStats();
+      res.json(stats);
+    } catch (error) {
+      console.error("Error fetching food stats:", error);
+      res.status(500).json({ message: "Failed to fetch food statistics" });
+    }
+  });
+
+  app.put('/api/meal-plans/:planId/adjust', isAuthenticated, async (req: any, res) => {
+    try {
+      const { planId } = req.params;
+      const adjustments = req.body;
+      
+      const updatedPlan = await AIService.adjustMealPlan(planId, adjustments);
+      res.json(updatedPlan);
+    } catch (error) {
+      console.error("Error adjusting meal plan:", error);
+      res.status(500).json({ message: "Failed to adjust meal plan" });
+    }
+  });
+
+  // Admin-only: Bulk import foods
+  app.post('/api/foods/bulk-import', requireSuperAdmin, async (req: any, res) => {
+    try {
+      const { foods } = req.body;
+      
+      if (!Array.isArray(foods) || foods.length === 0) {
+        return res.status(400).json({ message: "Foods array is required" });
+      }
+      
+      const result = await AIService.bulkImportFoods(foods);
+      res.json(result);
+    } catch (error) {
+      console.error("Error importing foods:", error);
+      res.status(500).json({ message: "Failed to import foods" });
+    }
+  });
+
+  // Health check for AI service
+  app.get('/api/ai/health', async (req: any, res) => {
+    try {
+      const isHealthy = await AIService.checkAIServiceHealth();
+      res.json({ 
+        ai_service: isHealthy ? 'healthy' : 'unhealthy',
+        timestamp: new Date().toISOString()
+      });
+    } catch (error) {
+      res.status(500).json({ 
+        ai_service: 'error',
+        error: error instanceof Error ? error.message : "Unknown error"
+      });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }

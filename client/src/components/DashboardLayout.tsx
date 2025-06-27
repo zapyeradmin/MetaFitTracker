@@ -50,7 +50,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
 
     {
       label: "Nutrição",
-      href: "/nutrition",
+      href: "/nutrição",
       icon: <Utensils className="h-6 w-6 flex-shrink-0" />,
     },
 
