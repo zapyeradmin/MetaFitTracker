@@ -57,6 +57,8 @@ export default function MealPlans() {
   const [mealToAddTo, setMealToAddTo] = useState<number | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [draggedItem, setDraggedItem] = useState<number | null>(null);
+  const [selectedFood, setSelectedFood] = useState<Food | null>(null);
+  const [quantity, setQuantity] = useState("100");
 
 
 
@@ -361,49 +363,137 @@ export default function MealPlans() {
                       Adicionar
                     </Button>
                   </DialogTrigger>
-                  <DialogContent className="bg-gray-800/90 backdrop-blur-xl border-emerald-500/20 max-w-lg">
+                  <DialogContent className="bg-gray-800/90 backdrop-blur-xl border-emerald-500/20 max-w-2xl">
                     <DialogHeader>
                       <DialogTitle className="text-2xl font-bold text-white">
                         Adicionar Alimento
                       </DialogTitle>
                     </DialogHeader>
                     <div className="space-y-4">
-                      <div className="relative">
-                        <Search className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
-                        <Input
-                          placeholder="Pesquisar alimento..."
-                          value={searchTerm}
-                          onChange={(e) => setSearchTerm(e.target.value)}
-                          className="pl-10 bg-gray-700/50 border-gray-600 text-white placeholder-gray-400"
-                        />
-                      </div>
-                      <ScrollArea className="h-60">
-                        <div className="space-y-2 pr-4">
-                          {filteredFoods.map((food) => (
-                            <div
-                              key={food.id}
-                              className="p-3 bg-gray-700/50 rounded-lg hover:bg-emerald-800/50 cursor-pointer transition-colors"
-                              onClick={() => {
-                                const quantity = prompt(`Quantidade de "${food.name}" em gramas:`, '100');
-                                const qty = parseInt(quantity || '100');
-                                if (qty > 0) {
-                                  addFoodToMeal(food.id, qty);
-                                }
-                              }}
+                      {!selectedFood ? (
+                        // Lista de alimentos
+                        <>
+                          <div className="relative">
+                            <Search className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
+                            <Input
+                              placeholder="Pesquisar alimento..."
+                              value={searchTerm}
+                              onChange={(e) => setSearchTerm(e.target.value)}
+                              className="pl-10 bg-gray-700/50 border-gray-600 text-white placeholder-gray-400"
+                            />
+                          </div>
+                          <ScrollArea className="h-60">
+                            <div className="space-y-2 pr-4">
+                              {filteredFoods.map((food) => (
+                                <div
+                                  key={food.id}
+                                  className="p-3 bg-gray-700/50 rounded-lg hover:bg-emerald-800/50 cursor-pointer transition-colors"
+                                  onClick={() => setSelectedFood(food)}
+                                >
+                                  <p className="font-semibold text-white">{food.name}</p>
+                                  <p className="text-xs text-gray-400">
+                                    {food.calories} kcal | P:{food.protein}g C:{food.carbs}g G:{food.fats}g (por 100g)
+                                  </p>
+                                  <div className="flex gap-1 mt-1">
+                                    {food.is_vegan && <Badge variant="secondary" className="text-xs">Vegano</Badge>}
+                                    {food.is_vegetarian && <Badge variant="secondary" className="text-xs">Vegetariano</Badge>}
+                                    {food.is_gluten_free && <Badge variant="secondary" className="text-xs">Sem Glúten</Badge>}
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </ScrollArea>
+                        </>
+                      ) : (
+                        // Detalhes do alimento selecionado e entrada de quantidade
+                        <div className="space-y-4">
+                          <div className="flex items-center justify-between">
+                            <h3 className="text-lg font-semibold text-white">{selectedFood.name}</h3>
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => setSelectedFood(null)}
+                              className="text-gray-400 hover:text-white"
                             >
-                              <p className="font-semibold text-white">{food.name}</p>
-                              <p className="text-xs text-gray-400">
-                                {food.calories} kcal | P:{food.protein}g C:{food.carbs}g G:{food.fats}g (por 100g)
-                              </p>
-                              <div className="flex gap-1 mt-1">
-                                {food.is_vegan && <Badge variant="secondary" className="text-xs">Vegano</Badge>}
-                                {food.is_vegetarian && <Badge variant="secondary" className="text-xs">Vegetariano</Badge>}
-                                {food.is_gluten_free && <Badge variant="secondary" className="text-xs">Sem Glúten</Badge>}
+                              ← Voltar
+                            </Button>
+                          </div>
+                          
+                          <div className="bg-gray-700/50 rounded-lg p-4">
+                            <p className="text-sm text-emerald-400 mb-2">Informações nutricionais (por 100g):</p>
+                            <div className="grid grid-cols-2 gap-4 text-sm text-gray-300">
+                              <div>Calorias: <span className="text-white font-semibold">{selectedFood.calories} kcal</span></div>
+                              <div>Proteínas: <span className="text-white font-semibold">{selectedFood.protein}g</span></div>
+                              <div>Carboidratos: <span className="text-white font-semibold">{selectedFood.carbs}g</span></div>
+                              <div>Gorduras: <span className="text-white font-semibold">{selectedFood.fats}g</span></div>
+                            </div>
+                            <div className="flex gap-1 mt-3">
+                              {selectedFood.is_vegan && <Badge variant="secondary" className="text-xs">Vegano</Badge>}
+                              {selectedFood.is_vegetarian && <Badge variant="secondary" className="text-xs">Vegetariano</Badge>}
+                              {selectedFood.is_gluten_free && <Badge variant="secondary" className="text-xs">Sem Glúten</Badge>}
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <label className="text-sm font-medium text-emerald-400">Quantidade (gramas):</label>
+                            <Input
+                              type="number"
+                              value={quantity}
+                              onChange={(e) => setQuantity(e.target.value)}
+                              placeholder="100"
+                              min="1"
+                              className="bg-gray-700/50 border-gray-600 text-white"
+                            />
+                          </div>
+
+                          {quantity && parseInt(quantity) > 0 && (
+                            <div className="bg-emerald-900/30 border border-emerald-500/30 rounded-lg p-4">
+                              <p className="text-sm text-emerald-400 mb-2">Valores nutricionais para {quantity}g:</p>
+                              <div className="grid grid-cols-2 gap-4 text-sm text-gray-300">
+                                <div>Calorias: <span className="text-white font-semibold">
+                                  {Math.round(selectedFood.calories * parseInt(quantity) / 100)} kcal
+                                </span></div>
+                                <div>Proteínas: <span className="text-white font-semibold">
+                                  {Math.round(selectedFood.protein * parseInt(quantity) / 100 * 10) / 10}g
+                                </span></div>
+                                <div>Carboidratos: <span className="text-white font-semibold">
+                                  {Math.round(selectedFood.carbs * parseInt(quantity) / 100 * 10) / 10}g
+                                </span></div>
+                                <div>Gorduras: <span className="text-white font-semibold">
+                                  {Math.round(selectedFood.fats * parseInt(quantity) / 100 * 10) / 10}g
+                                </span></div>
                               </div>
                             </div>
-                          ))}
+                          )}
+
+                          <div className="flex gap-3 pt-4">
+                            <Button
+                              onClick={() => setSelectedFood(null)}
+                              variant="outline"
+                              className="flex-1 border-gray-600 text-gray-300 hover:bg-gray-700"
+                            >
+                              Cancelar
+                            </Button>
+                            <Button
+                              onClick={() => {
+                                const qty = parseInt(quantity);
+                                if (qty > 0) {
+                                  addFoodToMeal(selectedFood.id, qty);
+                                  setSelectedFood(null);
+                                  setQuantity("100");
+                                  setIsModalOpen(false);
+                                  setMealToAddTo(null);
+                                  setSearchTerm("");
+                                }
+                              }}
+                              disabled={!quantity || parseInt(quantity) <= 0}
+                              className="flex-1 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700"
+                            >
+                              Adicionar à Refeição
+                            </Button>
+                          </div>
                         </div>
-                      </ScrollArea>
+                      )}
                     </div>
                   </DialogContent>
                 </Dialog>
