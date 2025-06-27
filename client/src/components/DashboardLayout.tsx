@@ -87,7 +87,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
               </div>
               <button
                 onClick={() => setOpen(!open)}
-                className="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/20 hover:border-emerald-500/40 transition-all duration-200 text-emerald-400 hover:text-emerald-300"
+                className="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/20 hover:border-emerald-500/40 transition-all duration-200 text-emerald-400 hover:text-emerald-300 ml-[-1px] mr-[-1px]"
               >
                 {open ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
               </button>
@@ -156,7 +156,6 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
           </div>
         </SidebarBody>
       </Sidebar>
-      
       {/* Main Content with dynamic margin for fixed sidebar */}
       <div 
         className={`min-h-screen transition-all duration-300 ml-0 pt-16 md:pt-0 ${
