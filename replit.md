@@ -196,6 +196,9 @@ MetaFit is a comprehensive fitness and nutrition application that provides perso
 - June 27, 2025 - Enhanced sidebar visual hierarchy: increased icon sizes from h-5 w-5 to h-6 w-6
 - June 27, 2025 - Improved sidebar typography: upgraded text from text-sm to text-base with font-semibold
 - June 27, 2025 - Enhanced profile image size in sidebar from h-7 w-7 to h-8 w-8 for better visibility
+- June 27, 2025 - Modified sidebar to be fixed open by default with manual toggle button (X/Menu icons)
+- June 27, 2025 - Removed hover behavior from sidebar - now controlled only by toggle button
+- June 27, 2025 - Logo only shows when sidebar is expanded, hidden when collapsed for cleaner appearance
 
 ## User Preferences
 

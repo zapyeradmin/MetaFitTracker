@@ -83,7 +83,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
             {/* Header with Logo and Toggle Button */}
             <div className="flex items-center justify-between mb-8">
               <div className="flex-1">
-                {open ? <Logo /> : <LogoIcon />}
+                {open && <Logo />}
               </div>
               <button
                 onClick={() => setOpen(!open)}
