@@ -11,6 +11,12 @@ export interface AnamnesisData {
   country: string;
   state: string;
   city: string;
+  phone?: string;
+  mealsPerDay?: number;
+  dietaryRestrictions?: string;
+  allergies?: string;
+  foodAversions?: string;
+  medicalConditions?: string;
 }
 
 export interface UserData {

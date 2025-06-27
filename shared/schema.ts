@@ -69,6 +69,12 @@ export const anamnesis = pgTable("anamnesis", {
   country: varchar("country").notNull(),
   state: varchar("state").notNull(),
   city: varchar("city").notNull(),
+  phone: varchar("phone"),
+  mealsPerDay: integer("meals_per_day"),
+  dietaryRestrictions: text("dietary_restrictions"),
+  allergies: text("allergies"),
+  foodAversions: text("food_aversions"),
+  medicalConditions: text("medical_conditions"),
   customMacros: jsonb("custom_macros"), // {protein: number, carbs: number, fats: number}
   isActive: boolean("is_active").default(false).notNull(), // Current active anamnesis
   createdAt: timestamp("created_at").defaultNow(),

@@ -15,9 +15,10 @@ import Objectives from "@/components/AnamnesisSteps/Objectives";
 import Intensity from "@/components/AnamnesisSteps/Intensity";
 import Activity from "@/components/AnamnesisSteps/Activity";
 import Location from "@/components/AnamnesisSteps/Location";
+import ComplementaryData from "@/components/AnamnesisSteps/ComplementaryData";
 import type { AnamnesisData } from "@/types/user";
 
-const TOTAL_STEPS = 6;
+const TOTAL_STEPS = 7;
 
 export default function Anamnesis() {
   const [, setLocation] = useLocation();
@@ -37,6 +38,12 @@ export default function Anamnesis() {
     country: "",
     state: "",
     city: "",
+    phone: "",
+    mealsPerDay: 0,
+    dietaryRestrictions: "",
+    allergies: "",
+    foodAversions: "",
+    medicalConditions: "",
   });
 
   // Redirect to home if not authenticated
