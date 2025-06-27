@@ -11,6 +11,7 @@ import AuthPage from "@/pages/AuthPage";
 import Anamnesis from "@/pages/Anamnesis";
 import Dashboard from "@/pages/Dashboard";
 import AdminPanel from "@/pages/AdminPanel";
+import Profile from "@/pages/Profile";
 import NotFound from "@/pages/not-found";
 import DashboardLayout from "@/components/DashboardLayout";
 
@@ -40,6 +41,7 @@ function AuthenticatedRouter() {
         <DashboardLayout>
           <Switch>
             <Route path="/" component={Dashboard} />
+            <Route path="/profile" component={Profile} />
             <Route path="/admin" component={AdminPanel} />
             <Route component={NotFound} />
           </Switch>
