@@ -611,6 +611,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // List all foods
+  app.get('/api/foods', isAuthenticated, async (req: any, res) => {
+    try {
+      const foods = await AIService.getAllFoods();
+      res.json(foods);
+    } catch (error) {
+      console.error("Error fetching foods:", error);
+      res.status(500).json({ message: "Failed to fetch foods" });
+    }
+  });
+
   app.get('/api/foods/search', isAuthenticated, async (req: any, res) => {
     try {
       const query = req.query.q as string;
