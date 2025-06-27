@@ -61,6 +61,15 @@ export interface IStorage {
   createReminderSettings(settings: InsertReminderSettings): Promise<ReminderSettings>;
   updateReminderSettings(settingsId: string, settings: Partial<InsertReminderSettings>): Promise<ReminderSettings | undefined>;
   deleteReminderSettings(settingsId: string): Promise<void>;
+  
+  // Food operations  
+  getAllFoods(): Promise<Food[]>;
+  getFoodById(id: number): Promise<Food | undefined>;
+  searchFoods(query: string): Promise<Food[]>;
+  getFoodsByCategory(category: string): Promise<Food[]>;
+  createFood(food: InsertFood): Promise<Food>;
+  updateFood(id: number, food: Partial<InsertFood>): Promise<Food | undefined>;
+  deleteFood(id: number): Promise<void>;
 }
 
 export class DatabaseStorage implements IStorage {
