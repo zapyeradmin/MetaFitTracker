@@ -79,8 +79,8 @@ export default function Dashboard() {
 
   if (isLoading || profileLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-dark-bg">
-        <div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950">
+        <div className="w-12 h-12 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin"></div>
       </div>
     );
   }
@@ -106,121 +106,128 @@ export default function Dashboard() {
   const gramsCalculationValid = totalCalFromGrams === calculations.dailyCalories;
 
   return (
-    <div className="min-h-screen p-6 bg-dark-bg">
-      <div className="max-w-7xl mx-auto">
-        
-        {/* Header */}
-        <div className="flex items-center justify-between mb-8">
-          <div>
-            <h1 className="text-3xl font-bold font-[Poppins]">Dashboard MetaFit</h1>
-            <p className="text-text-secondary mt-1">Seu plano nutricional personalizado</p>
-          </div>
-          <div className="flex items-center space-x-4">
-            {user?.role === "superadmin" && (
+    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 relative overflow-hidden">
+      {/* Background Effects */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(16,185,129,0.1),transparent_50%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,rgba(16,185,129,0.05),transparent_50%)]" />
+      
+      <div className="relative z-10 p-6">
+        <div className="max-w-7xl mx-auto">
+          
+          {/* Header */}
+          <div className="flex items-center justify-between mb-8">
+            <div>
+              <h1 className="text-4xl font-bold font-[Poppins] bg-gradient-to-r from-white to-emerald-200 bg-clip-text text-transparent">
+                Dashboard MetaFit
+              </h1>
+              <p className="text-slate-300 mt-2 text-lg">Seu plano nutricional personalizado</p>
+            </div>
+            <div className="flex items-center space-x-4">
+              {user?.role === "superadmin" && (
+                <Button
+                  onClick={() => setLocation("/admin")}
+                  variant="outline"
+                  size="icon"
+                  className="glass-card border-emerald-400/30 hover:bg-emerald-400/10 text-emerald-400 backdrop-blur-sm"
+                  title="Painel Administrativo"
+                >
+                  <Shield className="h-4 w-4" />
+                </Button>
+              )}
               <Button
-                onClick={() => setLocation("/admin")}
+                onClick={() => setLocation("/anamnesis")}
                 variant="outline"
                 size="icon"
-                className="glass-card border-emerald-400/30 hover:bg-emerald-400/10 text-emerald-400"
-                title="Painel Administrativo"
+                className="glass-card border-emerald-400/30 hover:bg-emerald-400/10 text-white hover:text-emerald-300 backdrop-blur-sm"
               >
-                <Shield className="h-4 w-4" />
+                <Edit className="h-4 w-4" />
               </Button>
-            )}
-            <Button
-              onClick={() => setLocation("/anamnesis")}
-              variant="outline"
-              size="icon"
-              className="glass-card border-white/10 hover:bg-white/10"
-            >
-              <Edit className="h-4 w-4" />
-            </Button>
-            <Button
-              onClick={handleLogout}
-              variant="outline"
-              size="icon"
-              className="glass-card border-white/10 hover:bg-white/10"
-            >
-              <LogOut className="h-4 w-4" />
-            </Button>
+              <Button
+                onClick={handleLogout}
+                variant="outline"
+                size="icon"
+                className="glass-card border-emerald-400/30 hover:bg-emerald-400/10 text-white hover:text-emerald-300 backdrop-blur-sm"
+              >
+                <LogOut className="h-4 w-4" />
+              </Button>
+            </div>
           </div>
-        </div>
         
-        {/* User Info Section */}
-        <Card className="glass-card rounded-2xl border-white/10 mb-8">
-          <CardContent className="p-6">
-            <div className="flex items-center space-x-6">
-              <div className="w-20 h-20 gradient-primary rounded-full flex items-center justify-center">
-                <User className="text-white text-2xl" />
-              </div>
-              <div className="flex-1">
-                <h2 className="text-2xl font-semibold font-[Poppins]">{profile.fullName}</h2>
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4">
-                  <div>
-                    <p className="text-text-secondary text-sm">Idade</p>
-                    <p className="font-semibold">{age} anos</p>
-                  </div>
-                  <div>
-                    <p className="text-text-secondary text-sm">Altura</p>
-                    <p className="font-semibold">{profile.height} cm</p>
-                  </div>
-                  <div>
-                    <p className="text-text-secondary text-sm">Peso Atual</p>
-                    <p className="font-semibold">{profile.currentWeight} kg</p>
-                  </div>
-                  <div>
-                    <p className="text-text-secondary text-sm">Objetivo</p>
-                    <Badge variant="secondary" className="bg-secondary/20 text-secondary">
-                      {profile.objective === 'emagrecimento' ? 'Emagrecimento' :
-                       profile.objective === 'hipertrofia' ? 'Hipertrofia' : 'Manutenção'}
-                    </Badge>
+          {/* User Info Section */}
+          <Card className="glass-card border-emerald-400/20 backdrop-blur-xl bg-slate-900/40 mb-8">
+            <CardContent className="p-8">
+              <div className="flex items-center space-x-6">
+                <div className="w-24 h-24 bg-gradient-to-br from-emerald-500 to-teal-500 rounded-full flex items-center justify-center shadow-lg">
+                  <User className="text-white text-3xl" />
+                </div>
+                <div className="flex-1">
+                  <h2 className="text-3xl font-bold font-[Poppins] text-white mb-4">{profile.fullName}</h2>
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    <div className="text-center">
+                      <p className="text-emerald-300 text-sm font-medium mb-1">Idade</p>
+                      <p className="text-white text-xl font-bold">{age} anos</p>
+                    </div>
+                    <div className="text-center">
+                      <p className="text-emerald-300 text-sm font-medium mb-1">Altura</p>
+                      <p className="text-white text-xl font-bold">{profile.height} cm</p>
+                    </div>
+                    <div className="text-center">
+                      <p className="text-emerald-300 text-sm font-medium mb-1">Peso Atual</p>
+                      <p className="text-white text-xl font-bold">{profile.currentWeight} kg</p>
+                    </div>
+                    <div className="text-center">
+                      <p className="text-emerald-300 text-sm font-medium mb-1">Objetivo</p>
+                      <Badge className="bg-emerald-600/30 text-emerald-300 border-emerald-400/50 hover:bg-emerald-600/40">
+                        {profile.objective === 'emagrecimento' ? 'Emagrecimento' :
+                         profile.objective === 'hipertrofia' ? 'Hipertrofia' : 'Manutenção'}
+                      </Badge>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-          </CardContent>
-        </Card>
+            </CardContent>
+          </Card>
         
-        {/* Calculations Grid */}
-        <div className="grid lg:grid-cols-3 gap-8 mb-8">
-          
-          {/* Metabolic Calculations */}
-          <div className="lg:col-span-2 space-y-6">
+          {/* Calculations Grid */}
+          <div className="grid lg:grid-cols-3 gap-8 mb-8">
             
-            {/* TMB and GET Cards */}
-            <div className="grid md:grid-cols-2 gap-6">
-              <Card className="glass-card rounded-2xl border-white/10">
-                <CardContent className="p-6">
-                  <div className="flex items-center justify-between mb-4">
-                    <h3 className="font-semibold font-[Poppins] text-lg">TMB</h3>
-                    <div className="w-10 h-10 bg-primary/20 rounded-lg flex items-center justify-center">
-                      <Flame className="text-primary" />
-                    </div>
-                  </div>
-                  <div className="mb-2">
-                    <span className="text-3xl font-bold">{calculations.tmb.toLocaleString()}</span>
-                    <span className="text-text-secondary ml-2">kcal/dia</span>
-                  </div>
-                  <p className="text-text-secondary text-sm">Taxa Metabólica Basal</p>
-                </CardContent>
-              </Card>
+            {/* Metabolic Calculations */}
+            <div className="lg:col-span-2 space-y-6">
               
-              <Card className="glass-card rounded-2xl border-white/10">
-                <CardContent className="p-6">
-                  <div className="flex items-center justify-between mb-4">
-                    <h3 className="font-semibold font-[Poppins] text-lg">GET</h3>
-                    <div className="w-10 h-10 bg-secondary/20 rounded-lg flex items-center justify-center">
-                      <Activity className="text-secondary" />
+              {/* TMB and GET Cards */}
+              <div className="grid md:grid-cols-2 gap-6">
+                <Card className="glass-card border-emerald-400/20 backdrop-blur-xl bg-slate-900/40 hover:bg-slate-900/60 transition-all duration-300">
+                  <CardContent className="p-6">
+                    <div className="flex items-center justify-between mb-4">
+                      <h3 className="font-semibold font-[Poppins] text-lg text-white">TMB</h3>
+                      <div className="w-12 h-12 bg-gradient-to-br from-emerald-500 to-teal-500 rounded-lg flex items-center justify-center shadow-lg">
+                        <Flame className="text-white text-xl" />
+                      </div>
                     </div>
-                  </div>
-                  <div className="mb-2">
-                    <span className="text-3xl font-bold">{calculations.get.toLocaleString()}</span>
-                    <span className="text-text-secondary ml-2">kcal/dia</span>
-                  </div>
-                  <p className="text-text-secondary text-sm">Gasto Energético Total</p>
-                </CardContent>
-              </Card>
-            </div>
+                    <div className="mb-2">
+                      <span className="text-3xl font-bold text-white">{calculations.tmb.toLocaleString()}</span>
+                      <span className="text-emerald-300 ml-2 text-sm">kcal/dia</span>
+                    </div>
+                    <p className="text-slate-300 text-sm">Taxa Metabólica Basal</p>
+                  </CardContent>
+                </Card>
+                
+                <Card className="glass-card border-emerald-400/20 backdrop-blur-xl bg-slate-900/40 hover:bg-slate-900/60 transition-all duration-300">
+                  <CardContent className="p-6">
+                    <div className="flex items-center justify-between mb-4">
+                      <h3 className="font-semibold font-[Poppins] text-lg text-white">GET</h3>
+                      <div className="w-12 h-12 bg-gradient-to-br from-emerald-600 to-green-500 rounded-lg flex items-center justify-center shadow-lg">
+                        <Activity className="text-white text-xl" />
+                      </div>
+                    </div>
+                    <div className="mb-2">
+                      <span className="text-3xl font-bold text-white">{calculations.get.toLocaleString()}</span>
+                      <span className="text-emerald-300 ml-2 text-sm">kcal/dia</span>
+                    </div>
+                    <p className="text-slate-300 text-sm">Gasto Energético Total</p>
+                  </CardContent>
+                </Card>
+              </div>
             
             {/* Daily Calories */}
             <Card className="glass-card rounded-2xl border-white/10">
@@ -370,7 +377,6 @@ export default function Dashboard() {
             
           </div>
         </div>
-        
       </div>
     </div>
   );
