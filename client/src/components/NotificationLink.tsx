@@ -40,7 +40,7 @@ export default function NotificationLink({ open = true }: NotificationLinkProps)
               }}
               className="relative"
             >
-              <BellRing className="h-5 w-5 flex-shrink-0 text-emerald-400 group-hover/sidebar:text-emerald-300 transition-colors drop-shadow-lg" />
+              <BellRing className="h-6 w-6 flex-shrink-0 text-emerald-400 group-hover/sidebar:text-emerald-300 transition-colors drop-shadow-lg" />
               {/* Pulse effect */}
               <motion.div
                 animate={{ 

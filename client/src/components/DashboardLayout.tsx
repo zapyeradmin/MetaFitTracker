@@ -44,32 +44,32 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
     {
       label: "Dashboard",
       href: "/",
-      icon: <LayoutDashboard className="h-5 w-5 flex-shrink-0" />,
+      icon: <LayoutDashboard className="h-6 w-6 flex-shrink-0" />,
     },
     {
       label: "Meta Dados",
       href: "/meta-dados",
-      icon: <Database className="h-5 w-5 flex-shrink-0" />,
+      icon: <Database className="h-6 w-6 flex-shrink-0" />,
     },
     {
       label: "Nutrição",
       href: "/nutrition",
-      icon: <Utensils className="h-5 w-5 flex-shrink-0" />,
+      icon: <Utensils className="h-6 w-6 flex-shrink-0" />,
     },
     {
       label: "Lembretes",
       href: "/reminders",
-      icon: <Bell className="h-5 w-5 flex-shrink-0" />,
+      icon: <Bell className="h-6 w-6 flex-shrink-0" />,
     },
     {
       label: "Relatórios",
       href: "/reports",
-      icon: <BarChart3 className="h-5 w-5 flex-shrink-0" />,
+      icon: <BarChart3 className="h-6 w-6 flex-shrink-0" />,
     },
     {
       label: "Configurações",
       href: "/settings",
-      icon: <Settings className="h-5 w-5 flex-shrink-0" />,
+      icon: <Settings className="h-6 w-6 flex-shrink-0" />,
     },
   ];
 
@@ -94,12 +94,12 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
                   icon: user?.profileImageUrl ? (
                     <img
                       src={user.profileImageUrl}
-                      className="h-7 w-7 min-w-[28px] min-h-[28px] flex-shrink-0 rounded-full object-cover border-2 border-emerald-400"
+                      className="h-8 w-8 min-w-[32px] min-h-[32px] flex-shrink-0 rounded-full object-cover border-2 border-emerald-400"
                       alt="Profile"
                     />
                   ) : (
-                    <div className="h-7 w-7 min-w-[28px] min-h-[28px] flex-shrink-0 rounded-full bg-gradient-to-br from-emerald-500 to-teal-500 flex items-center justify-center">
-                      <User className="h-4 w-4 text-white" />
+                    <div className="h-8 w-8 min-w-[32px] min-h-[32px] flex-shrink-0 rounded-full bg-gradient-to-br from-emerald-500 to-teal-500 flex items-center justify-center">
+                      <User className="h-5 w-5 text-white" />
                     </div>
                   ),
                 }}
@@ -113,7 +113,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
                   link={{
                     label: "Admin Panel",
                     href: "/admin",
-                    icon: <Shield className="h-5 w-5 flex-shrink-0 text-orange-400" />,
+                    icon: <Shield className="h-6 w-6 flex-shrink-0 text-orange-400" />,
                   }}
                 />
               </div>
@@ -128,13 +128,13 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
               onClick={handleLogout}
               className="flex items-center gap-3 group/sidebar py-3 px-3 rounded-lg hover:bg-red-500/10 transition-all duration-200 cursor-pointer border border-transparent hover:border-red-500/20 w-full"
             >
-              <LogOut className="h-5 w-5 flex-shrink-0 text-red-400 group-hover/sidebar:text-red-300 transition-colors" />
+              <LogOut className="h-6 w-6 flex-shrink-0 text-red-400 group-hover/sidebar:text-red-300 transition-colors" />
               <motion.span
                 animate={{
                   display: open ? "inline-block" : "none",
                   opacity: open ? 1 : 0,
                 }}
-                className="text-slate-200 group-hover/sidebar:text-red-300 text-sm group-hover/sidebar:translate-x-1 transition duration-200 whitespace-pre inline-block !p-0 !m-0 font-medium"
+                className="text-slate-200 group-hover/sidebar:text-red-300 text-base group-hover/sidebar:translate-x-1 transition duration-200 whitespace-pre inline-block !p-0 !m-0 font-semibold"
               >
                 Sair
               </motion.span>

@@ -172,7 +172,7 @@ export const SidebarLink = ({
       )}
       {...props}
     >
-      <div className="text-emerald-400 group-hover/sidebar:text-emerald-300 transition-colors">
+      <div className="text-emerald-400 group-hover/sidebar:text-emerald-300 transition-colors scale-110">
         {link.icon}
       </div>
       <motion.span
@@ -180,7 +180,7 @@ export const SidebarLink = ({
           display: animate ? (open ? "inline-block" : "none") : "inline-block",
           opacity: animate ? (open ? 1 : 0) : 1,
         }}
-        className="text-slate-200 group-hover/sidebar:text-emerald-300 text-sm group-hover/sidebar:translate-x-1 transition duration-200 whitespace-pre inline-block !p-0 !m-0 font-medium"
+        className="text-slate-200 group-hover/sidebar:text-emerald-300 text-base group-hover/sidebar:translate-x-1 transition duration-200 whitespace-pre inline-block !p-0 !m-0 font-semibold"
       >
         {link.label}
       </motion.span>
