@@ -1071,12 +1071,12 @@ const exportToPDF = async (plan: SavedMealPlan) => {
 #### Logo MetaFit AI no PDF:
 - **Arquivo**: `logo_para_pdf.png` copiado para `client/public/logo-pdf.png`
 - **Substituição**: Texto "MetaFit - Plano Alimentar" → Logo oficial MetaFit AI
-- **Dimensões**: Height 60px, centralizada no header
-- **Posicionamento**: Superior centralizado com margem inferior de 15px
+- **Dimensões**: Height 72px (aumento de 20%), centralizada no header
+- **Posicionamento**: Superior centralizado com margem inferior de 8px (aproximada do título)
 
 #### Código da Logo:
 ```html
-<img src="/logo-pdf.png" alt="MetaFit AI" style="height: 60px; margin: 0 0 15px 0;" />
+<img src="/logo-pdf.png" alt="MetaFit AI" style="height: 72px; margin: 0 auto 8px auto; display: block;" />
 ```
 
 #### Estrutura Final do Header:
