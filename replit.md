@@ -192,6 +192,10 @@ MetaFit is a comprehensive fitness and nutrition application that provides perso
 - June 27, 2025 - Connected reminder system to notification database - lembretes now automatically create notifications
 - June 27, 2025 - Updated notification scheduler with async methods and real-time cache invalidation
 - June 27, 2025 - Aligned Reminders page layout with Dashboard design patterns for visual consistency
+- June 27, 2025 - Fixed notification creation date error - now uses proper Date object instead of ISO string
+- June 27, 2025 - Enhanced sidebar visual hierarchy: increased icon sizes from h-5 w-5 to h-6 w-6
+- June 27, 2025 - Improved sidebar typography: upgraded text from text-sm to text-base with font-semibold
+- June 27, 2025 - Enhanced profile image size in sidebar from h-7 w-7 to h-8 w-8 for better visibility
 
 ## User Preferences
 

@@ -56,7 +56,7 @@ export default function NotificationLink({ open = true }: NotificationLinkProps)
               />
             </motion.div>
           ) : (
-            <Bell className="h-5 w-5 flex-shrink-0 text-slate-400 group-hover/sidebar:text-emerald-400 transition-colors" />
+            <Bell className="h-6 w-6 flex-shrink-0 text-slate-400 group-hover/sidebar:text-emerald-400 transition-colors" />
           )}
           
           {unreadCount > 0 && (
@@ -99,7 +99,7 @@ export default function NotificationLink({ open = true }: NotificationLinkProps)
             display: open ? "inline-block" : "none",
             opacity: open ? 1 : 0,
           }}
-          className="text-slate-200 group-hover/sidebar:text-emerald-300 text-sm group-hover/sidebar:translate-x-1 transition duration-200 whitespace-pre inline-block !p-0 !m-0 font-medium"
+          className="text-slate-200 group-hover/sidebar:text-emerald-300 text-base group-hover/sidebar:translate-x-1 transition duration-200 whitespace-pre inline-block !p-0 !m-0 font-semibold"
         >
           Notificações
         </motion.span>
