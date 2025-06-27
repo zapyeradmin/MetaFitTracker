@@ -4,7 +4,7 @@ import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { apiRequest, queryClient } from "@/lib/queryClient";
-import { Plus, Clock, Trash2, GripVertical, Search, CheckCircle2 } from "lucide-react";
+import { Plus, Clock, Trash2, GripVertical, Search, CheckCircle2, Check, X } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -59,6 +59,8 @@ export default function MealPlans() {
   const [draggedItem, setDraggedItem] = useState<number | null>(null);
   const [selectedFood, setSelectedFood] = useState<Food | null>(null);
   const [quantity, setQuantity] = useState("100");
+  const [editingMealIndex, setEditingMealIndex] = useState<number | null>(null);
+  const [editingMealName, setEditingMealName] = useState("");
 
 
 
@@ -219,6 +221,27 @@ export default function MealPlans() {
     savePlan(updatedPlan);
   };
 
+  // Funções para editar nome da refeição
+  const startEditingMealName = (mealIndex: number, currentName: string) => {
+    setEditingMealIndex(mealIndex);
+    setEditingMealName(currentName);
+  };
+
+  const saveMealName = () => {
+    if (editingMealIndex !== null && editingMealName.trim()) {
+      const updatedPlan = [...mealPlan];
+      updatedPlan[editingMealIndex].name = editingMealName.trim();
+      savePlan(updatedPlan);
+    }
+    setEditingMealIndex(null);
+    setEditingMealName("");
+  };
+
+  const cancelEditingMealName = () => {
+    setEditingMealIndex(null);
+    setEditingMealName("");
+  };
+
   const dailyTotals = calculateDailyTotals();
   const targets = getDailyTargets();
   const filteredFoods = foods?.filter(food =>
@@ -334,7 +357,43 @@ export default function MealPlans() {
                 {meal.isCompleted && (
                   <CheckCircle2 className="h-6 w-6 text-emerald-400" />
                 )}
-                <h3 className="text-xl font-semibold text-white">{meal.name}</h3>
+                {editingMealIndex === mealIndex ? (
+                  <div className="flex items-center gap-2">
+                    <Input
+                      value={editingMealName}
+                      onChange={(e) => setEditingMealName(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter') saveMealName();
+                        if (e.key === 'Escape') cancelEditingMealName();
+                      }}
+                      className="text-xl font-semibold bg-white/10 border-emerald-500 text-white focus:border-emerald-400 focus:ring-emerald-400"
+                      autoFocus
+                    />
+                    <Button
+                      size="sm"
+                      onClick={saveMealName}
+                      className="bg-emerald-600 hover:bg-emerald-700 px-2 py-1 h-8"
+                    >
+                      <Check className="h-4 w-4" />
+                    </Button>
+                    <Button
+                      size="sm"
+                      onClick={cancelEditingMealName}
+                      variant="outline"
+                      className="border-gray-400 hover:bg-white/10 px-2 py-1 h-8"
+                    >
+                      <X className="h-4 w-4" />
+                    </Button>
+                  </div>
+                ) : (
+                  <h3 
+                    className="text-xl font-semibold text-white cursor-pointer hover:text-emerald-300 transition-colors"
+                    onClick={() => startEditingMealName(mealIndex, meal.name)}
+                    title="Clique para editar o nome da refeição"
+                  >
+                    {meal.name}
+                  </h3>
+                )}
                 <Input
                   type="time"
                   value={meal.time}
