@@ -6326,7 +6326,7 @@
     },
     {
       "id": 373,
-      "nome_do_alimento": "Cereais, variedade 1",
+      "nome_do_alimento": "Quinoa, grão, cozida",
       "categoria": "Laticínios",
       "porcao": "100g",
       "calorias": 422,
@@ -6343,7 +6343,7 @@
     },
     {
       "id": 374,
-      "nome_do_alimento": "Hortaliças, variedade 1",
+      "nome_do_alimento": "Amaranto, grão, cozido",
       "categoria": "Cereais",
       "porcao": "100g",
       "calorias": 423,
@@ -6360,7 +6360,7 @@
     },
     {
       "id": 375,
-      "nome_do_alimento": "Frutas, variedade 1",
+      "nome_do_alimento": "Chia, semente",
       "categoria": "Oleaginosas",
       "porcao": "100g",
       "calorias": 424,
@@ -6377,7 +6377,7 @@
     },
     {
       "id": 376,
-      "nome_do_alimento": "Óleos, variedade 1",
+      "nome_do_alimento": "Linhaça, semente dourada",
       "categoria": "Leguminosas",
       "porcao": "100g",
       "calorias": 425,
@@ -6394,7 +6394,7 @@
     },
     {
       "id": 377,
-      "nome_do_alimento": "Pescados, variedade 1",
+      "nome_do_alimento": "Gergelim, semente",
       "categoria": "Carboidratos",
       "porcao": "100g",
       "calorias": 426,
@@ -6411,7 +6411,7 @@
     },
     {
       "id": 378,
-      "nome_do_alimento": "Carnes, variedade 1",
+      "nome_do_alimento": "Girassol, semente",
       "categoria": "Proteínas",
       "porcao": "100g",
       "calorias": 427,
@@ -6428,7 +6428,7 @@
     },
     {
       "id": 379,
-      "nome_do_alimento": "Laticínios, variedade 1",
+      "nome_do_alimento": "Abóbora, semente",
       "categoria": "Vegetais",
       "porcao": "100g",
       "calorias": 428,
@@ -6445,7 +6445,7 @@
     },
     {
       "id": 380,
-      "nome_do_alimento": "Leguminosas, variedade 1",
+      "nome_do_alimento": "Centeio, grão",
       "categoria": "Frutas",
       "porcao": "100g",
       "calorias": 429,
@@ -6462,7 +6462,7 @@
     },
     {
       "id": 381,
-      "nome_do_alimento": "Diversos, variedade 1",
+      "nome_do_alimento": "Cevada, grão",
       "categoria": "Laticínios",
       "porcao": "100g",
       "calorias": 430,
@@ -6479,7 +6479,7 @@
     },
     {
       "id": 382,
-      "nome_do_alimento": "Cereais, variedade 2",
+      "nome_do_alimento": "Trigo, grão integral",
       "categoria": "Cereais",
       "porcao": "100g",
       "calorias": 431,
@@ -6496,7 +6496,7 @@
     },
     {
       "id": 383,
-      "nome_do_alimento": "Hortaliças, variedade 2",
+      "nome_do_alimento": "Sorgo, grão",
       "categoria": "Oleaginosas",
       "porcao": "100g",
       "calorias": 432,
@@ -6513,7 +6513,7 @@
     },
     {
       "id": 384,
-      "nome_do_alimento": "Frutas, variedade 2",
+      "nome_do_alimento": "Milheto, grão",
       "categoria": "Leguminosas",
       "porcao": "100g",
       "calorias": 433,
@@ -6530,7 +6530,7 @@
     },
     {
       "id": 385,
-      "nome_do_alimento": "Óleos, variedade 2",
+      "nome_do_alimento": "Arroz, vermelho, cozido",
       "categoria": "Carboidratos",
       "porcao": "100g",
       "calorias": 434,
@@ -6547,7 +6547,7 @@
     },
     {
       "id": 386,
-      "nome_do_alimento": "Pescados, variedade 2",
+      "nome_do_alimento": "Arroz, negro, cozido",
       "categoria": "Proteínas",
       "porcao": "100g",
       "calorias": 435,
@@ -6564,7 +6564,7 @@
     },
     {
       "id": 387,
-      "nome_do_alimento": "Carnes, variedade 2",
+      "nome_do_alimento": "Farelo, de arroz",
       "categoria": "Vegetais",
       "porcao": "100g",
       "calorias": 436,
@@ -6581,7 +6581,7 @@
     },
     {
       "id": 388,
-      "nome_do_alimento": "Laticínios, variedade 2",
+      "nome_do_alimento": "Gérmen, de trigo",
       "categoria": "Frutas",
       "porcao": "100g",
       "calorias": 437,
@@ -6598,7 +6598,7 @@
     },
     {
       "id": 389,
-      "nome_do_alimento": "Leguminosas, variedade 2",
+      "nome_do_alimento": "Farelo, de aveia",
       "categoria": "Laticínios",
       "porcao": "100g",
       "calorias": 438,
@@ -6615,7 +6615,7 @@
     },
     {
       "id": 390,
-      "nome_do_alimento": "Diversos, variedade 2",
+      "nome_do_alimento": "Tapioca, granulada",
       "categoria": "Cereais",
       "porcao": "100g",
       "calorias": 439,
@@ -6632,7 +6632,7 @@
     },
     {
       "id": 391,
-      "nome_do_alimento": "Cereais, variedade 3",
+      "nome_do_alimento": "Inhame, cru",
       "categoria": "Oleaginosas",
       "porcao": "100g",
       "calorias": 440,
@@ -6649,7 +6649,7 @@
     },
     {
       "id": 392,
-      "nome_do_alimento": "Hortaliças, variedade 3",
+      "nome_do_alimento": "Cará, cru",
       "categoria": "Leguminosas",
       "porcao": "100g",
       "calorias": 441,
@@ -6666,7 +6666,7 @@
     },
     {
       "id": 393,
-      "nome_do_alimento": "Frutas, variedade 3",
+      "nome_do_alimento": "Taioba, folha, crua",
       "categoria": "Carboidratos",
       "porcao": "100g",
       "calorias": 442,
@@ -6683,7 +6683,7 @@
     },
     {
       "id": 394,
-      "nome_do_alimento": "Óleos, variedade 3",
+      "nome_do_alimento": "Ora-pro-nóbis, folha, crua",
       "categoria": "Proteínas",
       "porcao": "100g",
       "calorias": 443,
@@ -6700,7 +6700,7 @@
     },
     {
       "id": 395,
-      "nome_do_alimento": "Pescados, variedade 3",
+      "nome_do_alimento": "Vinagreira, folha, crua",
       "categoria": "Vegetais",
       "porcao": "100g",
       "calorias": 444,
@@ -6717,7 +6717,7 @@
     },
     {
       "id": 396,
-      "nome_do_alimento": "Carnes, variedade 3",
+      "nome_do_alimento": "Serralha, folha, crua",
       "categoria": "Frutas",
       "porcao": "100g",
       "calorias": 445,
@@ -6734,7 +6734,7 @@
     },
     {
       "id": 397,
-      "nome_do_alimento": "Laticínios, variedade 3",
+      "nome_do_alimento": "Caruru, folha, crua",
       "categoria": "Laticínios",
       "porcao": "100g",
       "calorias": 446,
@@ -6751,7 +6751,7 @@
     },
     {
       "id": 398,
-      "nome_do_alimento": "Leguminosas, variedade 3",
+      "nome_do_alimento": "Beldroega, crua",
       "categoria": "Cereais",
       "porcao": "100g",
       "calorias": 447,
@@ -6768,7 +6768,7 @@
     },
     {
       "id": 399,
-      "nome_do_alimento": "Diversos, variedade 3",
+      "nome_do_alimento": "Mostarda, folha, crua",
       "categoria": "Oleaginosas",
       "porcao": "100g",
       "calorias": 448,
@@ -6785,7 +6785,7 @@
     },
     {
       "id": 400,
-      "nome_do_alimento": "Cereais, variedade 4",
+      "nome_do_alimento": "Nabo, folha, crua",
       "categoria": "Leguminosas",
       "porcao": "100g",
       "calorias": 449,
@@ -6802,7 +6802,7 @@
     },
     {
       "id": 401,
-      "nome_do_alimento": "Hortaliças, variedade 4",
+      "nome_do_alimento": "Rabanete, folha, crua",
       "categoria": "Carboidratos",
       "porcao": "100g",
       "calorias": 50,
@@ -6819,7 +6819,7 @@
     },
     {
       "id": 402,
-      "nome_do_alimento": "Frutas, variedade 4",
+      "nome_do_alimento": "Cebola, roxa, crua",
       "categoria": "Proteínas",
       "porcao": "100g",
       "calorias": 51,
@@ -6836,7 +6836,7 @@
     },
     {
       "id": 403,
-      "nome_do_alimento": "Óleos, variedade 4",
+      "nome_do_alimento": "Cebolinha, francesa, crua",
       "categoria": "Vegetais",
       "porcao": "100g",
       "calorias": 52,
@@ -6853,7 +6853,7 @@
     },
     {
       "id": 404,
-      "nome_do_alimento": "Pescados, variedade 4",
+      "nome_do_alimento": "Alho, nacional, cru",
       "categoria": "Frutas",
       "porcao": "100g",
       "calorias": 53,
@@ -6870,7 +6870,7 @@
     },
     {
       "id": 405,
-      "nome_do_alimento": "Carnes, variedade 4",
+      "nome_do_alimento": "Gengibre, raiz, crua",
       "categoria": "Laticínios",
       "porcao": "100g",
       "calorias": 54,
@@ -6887,7 +6887,7 @@
     },
     {
       "id": 406,
-      "nome_do_alimento": "Laticínios, variedade 4",
+      "nome_do_alimento": "Cúrcuma, raiz, crua",
       "categoria": "Cereais",
       "porcao": "100g",
       "calorias": 55,
@@ -6904,7 +6904,7 @@
     },
     {
       "id": 407,
-      "nome_do_alimento": "Leguminosas, variedade 4",
+      "nome_do_alimento": "Pimenta, dedo-de-moça, crua",
       "categoria": "Oleaginosas",
       "porcao": "100g",
       "calorias": 56,
@@ -6921,7 +6921,7 @@
     },
     {
       "id": 408,
-      "nome_do_alimento": "Diversos, variedade 4",
+      "nome_do_alimento": "Pimenta, malagueta, crua",
       "categoria": "Leguminosas",
       "porcao": "100g",
       "calorias": 57,
@@ -6938,7 +6938,7 @@
     },
     {
       "id": 409,
-      "nome_do_alimento": "Cereais, variedade 5",
+      "nome_do_alimento": "Açaí, fruto, fresco",
       "categoria": "Carboidratos",
       "porcao": "100g",
       "calorias": 58,
@@ -6955,7 +6955,7 @@
     },
     {
       "id": 410,
-      "nome_do_alimento": "Hortaliças, variedade 5",
+      "nome_do_alimento": "Buriti, fruto, cru",
       "categoria": "Proteínas",
       "porcao": "100g",
       "calorias": 59,
@@ -6972,7 +6972,7 @@
     },
     {
       "id": 411,
-      "nome_do_alimento": "Frutas, variedade 5",
+      "nome_do_alimento": "Pequi, fruto, cru",
       "categoria": "Vegetais",
       "porcao": "100g",
       "calorias": 60,
@@ -6989,7 +6989,7 @@
     },
     {
       "id": 412,
-      "nome_do_alimento": "Óleos, variedade 5",
+      "nome_do_alimento": "Murici, fruto, cru",
       "categoria": "Frutas",
       "porcao": "100g",
       "calorias": 61,
@@ -7006,7 +7006,7 @@
     },
     {
       "id": 413,
-      "nome_do_alimento": "Pescados, variedade 5",
+      "nome_do_alimento": "Bacuri, polpa, crua",
       "categoria": "Laticínios",
       "porcao": "100g",
       "calorias": 62,
@@ -7023,7 +7023,7 @@
     },
     {
       "id": 414,
-      "nome_do_alimento": "Carnes, variedade 5",
+      "nome_do_alimento": "Cagaita, fruto, cru",
       "categoria": "Cereais",
       "porcao": "100g",
       "calorias": 63,
@@ -7040,7 +7040,7 @@
     },
     {
       "id": 415,
-      "nome_do_alimento": "Laticínios, variedade 5",
+      "nome_do_alimento": "Araticum, polpa, crua",
       "categoria": "Oleaginosas",
       "porcao": "100g",
       "calorias": 64,
@@ -7057,7 +7057,7 @@
     },
     {
       "id": 416,
-      "nome_do_alimento": "Leguminosas, variedade 5",
+      "nome_do_alimento": "Jenipapo, fruto, cru",
       "categoria": "Leguminosas",
       "porcao": "100g",
       "calorias": 65,
@@ -7074,7 +7074,7 @@
     },
     {
       "id": 417,
-      "nome_do_alimento": "Diversos, variedade 5",
+      "nome_do_alimento": "Umbu-cajá, fruto, cru",
       "categoria": "Carboidratos",
       "porcao": "100g",
       "calorias": 66,
@@ -7091,7 +7091,7 @@
     },
     {
       "id": 418,
-      "nome_do_alimento": "Cereais, variedade 6",
+      "nome_do_alimento": "Cajá, fruto, cru",
       "categoria": "Proteínas",
       "porcao": "100g",
       "calorias": 67,
@@ -7108,7 +7108,7 @@
     },
     {
       "id": 419,
-      "nome_do_alimento": "Hortaliças, variedade 6",
+      "nome_do_alimento": "Ciriguela, fruto, cru",
       "categoria": "Vegetais",
       "porcao": "100g",
       "calorias": 68,
@@ -7125,7 +7125,7 @@
     },
     {
       "id": 420,
-      "nome_do_alimento": "Frutas, variedade 6",
+      "nome_do_alimento": "Juá, fruto, cru",
       "categoria": "Frutas",
       "porcao": "100g",
       "calorias": 69,
@@ -7142,7 +7142,7 @@
     },
     {
       "id": 421,
-      "nome_do_alimento": "Óleos, variedade 6",
+      "nome_do_alimento": "Mandacaru, fruto, cru",
       "categoria": "Laticínios",
       "porcao": "100g",
       "calorias": 70,
@@ -7159,7 +7159,7 @@
     },
     {
       "id": 422,
-      "nome_do_alimento": "Pescados, variedade 6",
+      "nome_do_alimento": "Xique-xique, fruto, cru",
       "categoria": "Cereais",
       "porcao": "100g",
       "calorias": 71,
@@ -7176,7 +7176,7 @@
     },
     {
       "id": 423,
-      "nome_do_alimento": "Carnes, variedade 6",
+      "nome_do_alimento": "Cambuci, fruto, cru",
       "categoria": "Oleaginosas",
       "porcao": "100g",
       "calorias": 72,
@@ -7193,7 +7193,7 @@
     },
     {
       "id": 424,
-      "nome_do_alimento": "Laticínios, variedade 6",
+      "nome_do_alimento": "Jamelão, fruto, cru",
       "categoria": "Leguminosas",
       "porcao": "100g",
       "calorias": 73,
@@ -7210,7 +7210,7 @@
     },
     {
       "id": 425,
-      "nome_do_alimento": "Leguminosas, variedade 6",
+      "nome_do_alimento": "Uvaia, fruto, cru",
       "categoria": "Carboidratos",
       "porcao": "100g",
       "calorias": 74,
@@ -7227,7 +7227,7 @@
     },
     {
       "id": 426,
-      "nome_do_alimento": "Diversos, variedade 6",
+      "nome_do_alimento": "Grumixama, fruto, cru",
       "categoria": "Proteínas",
       "porcao": "100g",
       "calorias": 75,
@@ -7244,7 +7244,7 @@
     },
     {
       "id": 427,
-      "nome_do_alimento": "Cereais, variedade 7",
+      "nome_do_alimento": "Óleo, de linhaça",
       "categoria": "Vegetais",
       "porcao": "100g",
       "calorias": 76,
@@ -7261,7 +7261,7 @@
     },
     {
       "id": 428,
-      "nome_do_alimento": "Hortaliças, variedade 7",
+      "nome_do_alimento": "Óleo, de gergelim",
       "categoria": "Frutas",
       "porcao": "100g",
       "calorias": 77,
@@ -7278,7 +7278,7 @@
     },
     {
       "id": 429,
-      "nome_do_alimento": "Frutas, variedade 7",
+      "nome_do_alimento": "Óleo, de abacate",
       "categoria": "Laticínios",
       "porcao": "100g",
       "calorias": 78,
@@ -7295,7 +7295,7 @@
     },
     {
       "id": 430,
-      "nome_do_alimento": "Óleos, variedade 7",
+      "nome_do_alimento": "Óleo, de coco, extravirgem",
       "categoria": "Cereais",
       "porcao": "100g",
       "calorias": 79,
@@ -7312,7 +7312,7 @@
     },
     {
       "id": 431,
-      "nome_do_alimento": "Pescados, variedade 7",
+      "nome_do_alimento": "Azeite, extravirgem",
       "categoria": "Oleaginosas",
       "porcao": "100g",
       "calorias": 80,
@@ -7329,7 +7329,7 @@
     },
     {
       "id": 432,
-      "nome_do_alimento": "Carnes, variedade 7",
+      "nome_do_alimento": "Manteiga, de garrafa",
       "categoria": "Leguminosas",
       "porcao": "100g",
       "calorias": 81,
@@ -7346,7 +7346,7 @@
     },
     {
       "id": 433,
-      "nome_do_alimento": "Laticínios, variedade 7",
+      "nome_do_alimento": "Manteiga, clarificada",
       "categoria": "Carboidratos",
       "porcao": "100g",
       "calorias": 82,
@@ -7363,7 +7363,7 @@
     },
     {
       "id": 434,
-      "nome_do_alimento": "Leguminosas, variedade 7",
+      "nome_do_alimento": "Gordura, de porco",
       "categoria": "Proteínas",
       "porcao": "100g",
       "calorias": 83,
@@ -7380,7 +7380,7 @@
     },
     {
       "id": 435,
-      "nome_do_alimento": "Diversos, variedade 7",
+      "nome_do_alimento": "Óleo, de amendoim",
       "categoria": "Vegetais",
       "porcao": "100g",
       "calorias": 84,
@@ -7397,7 +7397,7 @@
     },
     {
       "id": 436,
-      "nome_do_alimento": "Cereais, variedade 8",
+      "nome_do_alimento": "Curimã, cru",
       "categoria": "Frutas",
       "porcao": "100g",
       "calorias": 85,
@@ -7414,7 +7414,7 @@
     },
     {
       "id": 437,
-      "nome_do_alimento": "Hortaliças, variedade 8",
+      "nome_do_alimento": "Pintado, cru",
       "categoria": "Laticínios",
       "porcao": "100g",
       "calorias": 86,
@@ -7431,7 +7431,7 @@
     },
     {
       "id": 438,
-      "nome_do_alimento": "Frutas, variedade 8",
+      "nome_do_alimento": "Surubim, cru",
       "categoria": "Cereais",
       "porcao": "100g",
       "calorias": 87,
@@ -7448,7 +7448,7 @@
     },
     {
       "id": 439,
-      "nome_do_alimento": "Óleos, variedade 8",
+      "nome_do_alimento": "Dourado, cru",
       "categoria": "Oleaginosas",
       "porcao": "100g",
       "calorias": 88,
@@ -7465,7 +7465,7 @@
     },
     {
       "id": 440,
-      "nome_do_alimento": "Pescados, variedade 8",
+      "nome_do_alimento": "Tucunaré, cru",
       "categoria": "Leguminosas",
       "porcao": "100g",
       "calorias": 89,
@@ -7482,7 +7482,7 @@
     },
     {
       "id": 441,
-      "nome_do_alimento": "Carnes, variedade 8",
+      "nome_do_alimento": "Piraputanga, cru",
       "categoria": "Carboidratos",
       "porcao": "100g",
       "calorias": 90,
@@ -7499,7 +7499,7 @@
     },
     {
       "id": 442,
-      "nome_do_alimento": "Laticínios, variedade 8",
+      "nome_do_alimento": "Cachara, cru",
       "categoria": "Proteínas",
       "porcao": "100g",
       "calorias": 91,
@@ -7516,7 +7516,7 @@
     },
     {
       "id": 443,
-      "nome_do_alimento": "Leguminosas, variedade 8",
+      "nome_do_alimento": "Jaú, cru",
       "categoria": "Vegetais",
       "porcao": "100g",
       "calorias": 92,
@@ -7533,7 +7533,7 @@
     },
     {
       "id": 444,
-      "nome_do_alimento": "Diversos, variedade 8",
+      "nome_do_alimento": "Pirarara, cru",
       "categoria": "Frutas",
       "porcao": "100g",
       "calorias": 93,
@@ -7550,7 +7550,7 @@
     },
     {
       "id": 445,
-      "nome_do_alimento": "Cereais, variedade 9",
+      "nome_do_alimento": "Piranha, crua",
       "categoria": "Laticínios",
       "porcao": "100g",
       "calorias": 94,
@@ -7567,7 +7567,7 @@
     },
     {
       "id": 446,
-      "nome_do_alimento": "Hortaliças, variedade 9",
+      "nome_do_alimento": "Traíra, crua",
       "categoria": "Cereais",
       "porcao": "100g",
       "calorias": 95,
@@ -7584,7 +7584,7 @@
     },
     {
       "id": 447,
-      "nome_do_alimento": "Frutas, variedade 9",
+      "nome_do_alimento": "Matrinxã, cru",
       "categoria": "Oleaginosas",
       "porcao": "100g",
       "calorias": 96,
@@ -7601,7 +7601,7 @@
     },
     {
       "id": 448,
-      "nome_do_alimento": "Óleos, variedade 9",
+      "nome_do_alimento": "Lambari, cru",
       "categoria": "Leguminosas",
       "porcao": "100g",
       "calorias": 97,
@@ -7618,7 +7618,7 @@
     },
     {
       "id": 449,
-      "nome_do_alimento": "Pescados, variedade 9",
+      "nome_do_alimento": "Cascudo, cru",
       "categoria": "Carboidratos",
       "porcao": "100g",
       "calorias": 98,
@@ -7635,7 +7635,7 @@
     },
     {
       "id": 450,
-      "nome_do_alimento": "Carnes, variedade 9",
+      "nome_do_alimento": "Pirápitinga, crua",
       "categoria": "Proteínas",
       "porcao": "100g",
       "calorias": 99,
@@ -7652,7 +7652,7 @@
     },
     {
       "id": 451,
-      "nome_do_alimento": "Laticínios, variedade 9",
+      "nome_do_alimento": "Curimatã, cru",
       "categoria": "Vegetais",
       "porcao": "100g",
       "calorias": 100,
@@ -7669,7 +7669,7 @@
     },
     {
       "id": 452,
-      "nome_do_alimento": "Leguminosas, variedade 9",
+      "nome_do_alimento": "Piau, cru",
       "categoria": "Frutas",
       "porcao": "100g",
       "calorias": 101,
@@ -7686,7 +7686,7 @@
     },
     {
       "id": 453,
-      "nome_do_alimento": "Diversos, variedade 9",
+      "nome_do_alimento": "Mandí, cru",
       "categoria": "Laticínios",
       "porcao": "100g",
       "calorias": 102,
@@ -7703,7 +7703,7 @@
     },
     {
       "id": 454,
-      "nome_do_alimento": "Cereais, variedade 10",
+      "nome_do_alimento": "Capybara, carne, crua",
       "categoria": "Cereais",
       "porcao": "100g",
       "calorias": 103,
@@ -7720,7 +7720,7 @@
     },
     {
       "id": 455,
-      "nome_do_alimento": "Hortaliças, variedade 10",
+      "nome_do_alimento": "Paca, carne, crua",
       "categoria": "Oleaginosas",
       "porcao": "100g",
       "calorias": 104,
@@ -7737,7 +7737,7 @@
     },
     {
       "id": 456,
-      "nome_do_alimento": "Frutas, variedade 10",
+      "nome_do_alimento": "Cotia, carne, crua",
       "categoria": "Leguminosas",
       "porcao": "100g",
       "calorias": 105,
@@ -7754,7 +7754,7 @@
     },
     {
       "id": 457,
-      "nome_do_alimento": "Óleos, variedade 10",
+      "nome_do_alimento": "Tatu, carne, crua",
       "categoria": "Carboidratos",
       "porcao": "100g",
       "calorias": 106,
@@ -7771,7 +7771,7 @@
     },
     {
       "id": 458,
-      "nome_do_alimento": "Pescados, variedade 10",
+      "nome_do_alimento": "Veado, carne, crua",
       "categoria": "Proteínas",
       "porcao": "100g",
       "calorias": 107,
@@ -7788,7 +7788,7 @@
     },
     {
       "id": 459,
-      "nome_do_alimento": "Carnes, variedade 10",
+      "nome_do_alimento": "Javali, carne, crua",
       "categoria": "Vegetais",
       "porcao": "100g",
       "calorias": 108,
@@ -7805,7 +7805,7 @@
     },
     {
       "id": 460,
-      "nome_do_alimento": "Laticínios, variedade 10",
+      "nome_do_alimento": "Codorna, carne, crua",
       "categoria": "Frutas",
       "porcao": "100g",
       "calorias": 109,
@@ -7822,7 +7822,7 @@
     },
     {
       "id": 461,
-      "nome_do_alimento": "Leguminosas, variedade 10",
+      "nome_do_alimento": "Galinha, d'angola, crua",
       "categoria": "Laticínios",
       "porcao": "100g",
       "calorias": 110,
@@ -7839,7 +7839,7 @@
     },
     {
       "id": 462,
-      "nome_do_alimento": "Diversos, variedade 10",
+      "nome_do_alimento": "Marreco, carne, crua",
       "categoria": "Cereais",
       "porcao": "100g",
       "calorias": 111,
@@ -7856,7 +7856,7 @@
     },
     {
       "id": 463,
-      "nome_do_alimento": "Cereais, variedade 11",
+      "nome_do_alimento": "Ganso, carne, crua",
       "categoria": "Oleaginosas",
       "porcao": "100g",
       "calorias": 112,
@@ -7873,7 +7873,7 @@
     },
     {
       "id": 464,
-      "nome_do_alimento": "Hortaliças, variedade 11",
+      "nome_do_alimento": "Pombo, carne, crua",
       "categoria": "Leguminosas",
       "porcao": "100g",
       "calorias": 113,
@@ -7890,7 +7890,7 @@
     },
     {
       "id": 465,
-      "nome_do_alimento": "Frutas, variedade 11",
+      "nome_do_alimento": "Ema, carne, crua",
       "categoria": "Carboidratos",
       "porcao": "100g",
       "calorias": 114,
@@ -7907,7 +7907,7 @@
     },
     {
       "id": 466,
-      "nome_do_alimento": "Óleos, variedade 11",
+      "nome_do_alimento": "Jacaré, carne, crua",
       "categoria": "Proteínas",
       "porcao": "100g",
       "calorias": 115,
@@ -7924,7 +7924,7 @@
     },
     {
       "id": 467,
-      "nome_do_alimento": "Pescados, variedade 11",
+      "nome_do_alimento": "Rã, carne, crua",
       "categoria": "Vegetais",
       "porcao": "100g",
       "calorias": 116,
@@ -7941,7 +7941,7 @@
     },
     {
       "id": 468,
-      "nome_do_alimento": "Carnes, variedade 11",
+      "nome_do_alimento": "Iguana, carne, crua",
       "categoria": "Frutas",
       "porcao": "100g",
       "calorias": 117,
@@ -7958,7 +7958,7 @@
     },
     {
       "id": 469,
-      "nome_do_alimento": "Laticínios, variedade 11",
+      "nome_do_alimento": "Capivara, linguiça",
       "categoria": "Laticínios",
       "porcao": "100g",
       "calorias": 118,
@@ -7975,7 +7975,7 @@
     },
     {
       "id": 470,
-      "nome_do_alimento": "Leguminosas, variedade 11",
+      "nome_do_alimento": "Javali, defumado",
       "categoria": "Cereais",
       "porcao": "100g",
       "calorias": 119,
@@ -7992,7 +7992,7 @@
     },
     {
       "id": 471,
-      "nome_do_alimento": "Diversos, variedade 11",
+      "nome_do_alimento": "Avestruz, carne, crua",
       "categoria": "Oleaginosas",
       "porcao": "100g",
       "calorias": 120,
@@ -8009,7 +8009,7 @@
     },
     {
       "id": 472,
-      "nome_do_alimento": "Cereais, variedade 12",
+      "nome_do_alimento": "Queijo, coalho",
       "categoria": "Leguminosas",
       "porcao": "100g",
       "calorias": 121,
@@ -8026,7 +8026,7 @@
     },
     {
       "id": 473,
-      "nome_do_alimento": "Hortaliças, variedade 12",
+      "nome_do_alimento": "Queijo, de cabra",
       "categoria": "Carboidratos",
       "porcao": "100g",
       "calorias": 122,
@@ -8043,7 +8043,7 @@
     },
     {
       "id": 474,
-      "nome_do_alimento": "Frutas, variedade 12",
+      "nome_do_alimento": "Queijo, de búfala",
       "categoria": "Proteínas",
       "porcao": "100g",
       "calorias": 123,
@@ -8060,7 +8060,7 @@
     },
     {
       "id": 475,
-      "nome_do_alimento": "Óleos, variedade 12",
+      "nome_do_alimento": "Queijo, canastra",
       "categoria": "Vegetais",
       "porcao": "100g",
       "calorias": 124,
@@ -8077,7 +8077,7 @@
     },
     {
       "id": 476,
-      "nome_do_alimento": "Pescados, variedade 12",
+      "nome_do_alimento": "Queijo, serra da canastra",
       "categoria": "Frutas",
       "porcao": "100g",
       "calorias": 125,
@@ -8094,7 +8094,7 @@
     },
     {
       "id": 477,
-      "nome_do_alimento": "Carnes, variedade 12",
+      "nome_do_alimento": "Queijo, do serro",
       "categoria": "Laticínios",
       "porcao": "100g",
       "calorias": 126,
@@ -8111,7 +8111,7 @@
     },
     {
       "id": 478,
-      "nome_do_alimento": "Laticínios, variedade 12",
+      "nome_do_alimento": "Queijo, minas padrão",
       "categoria": "Cereais",
       "porcao": "100g",
       "calorias": 127,
@@ -8128,7 +8128,7 @@
     },
     {
       "id": 479,
-      "nome_do_alimento": "Leguminosas, variedade 12",
+      "nome_do_alimento": "Queijo, reino",
       "categoria": "Oleaginosas",
       "porcao": "100g",
       "calorias": 128,
@@ -8145,7 +8145,7 @@
     },
     {
       "id": 480,
-      "nome_do_alimento": "Diversos, variedade 12",
+      "nome_do_alimento": "Queijo, roquefort",
       "categoria": "Leguminosas",
       "porcao": "100g",
       "calorias": 129,
@@ -8162,7 +8162,7 @@
     },
     {
       "id": 481,
-      "nome_do_alimento": "Cereais, variedade 13",
+      "nome_do_alimento": "Queijo, gorgonzola",
       "categoria": "Carboidratos",
       "porcao": "100g",
       "calorias": 130,
@@ -8179,7 +8179,7 @@
     },
     {
       "id": 482,
-      "nome_do_alimento": "Hortaliças, variedade 13",
+      "nome_do_alimento": "Queijo, camembert",
       "categoria": "Proteínas",
       "porcao": "100g",
       "calorias": 131,
@@ -8196,7 +8196,7 @@
     },
     {
       "id": 483,
-      "nome_do_alimento": "Frutas, variedade 13",
+      "nome_do_alimento": "Queijo, brie",
       "categoria": "Vegetais",
       "porcao": "100g",
       "calorias": 132,
@@ -8213,7 +8213,7 @@
     },
     {
       "id": 484,
-      "nome_do_alimento": "Óleos, variedade 13",
+      "nome_do_alimento": "Queijo, emental",
       "categoria": "Frutas",
       "porcao": "100g",
       "calorias": 133,
@@ -8230,7 +8230,7 @@
     },
     {
       "id": 485,
-      "nome_do_alimento": "Pescados, variedade 13",
+      "nome_do_alimento": "Queijo, gruyère",
       "categoria": "Laticínios",
       "porcao": "100g",
       "calorias": 134,
@@ -8247,7 +8247,7 @@
     },
     {
       "id": 486,
-      "nome_do_alimento": "Carnes, variedade 13",
+      "nome_do_alimento": "Queijo, cheddar inglês",
       "categoria": "Cereais",
       "porcao": "100g",
       "calorias": 135,
@@ -8264,7 +8264,7 @@
     },
     {
       "id": 487,
-      "nome_do_alimento": "Laticínios, variedade 13",
+      "nome_do_alimento": "Requeijão, de corte",
       "categoria": "Oleaginosas",
       "porcao": "100g",
       "calorias": 136,
@@ -8281,7 +8281,7 @@
     },
     {
       "id": 488,
-      "nome_do_alimento": "Leguminosas, variedade 13",
+      "nome_do_alimento": "Manteiga, de garrafa nordestina",
       "categoria": "Leguminosas",
       "porcao": "100g",
       "calorias": 137,
@@ -8298,7 +8298,7 @@
     },
     {
       "id": 489,
-      "nome_do_alimento": "Diversos, variedade 13",
+      "nome_do_alimento": "Nata, fresca",
       "categoria": "Carboidratos",
       "porcao": "100g",
       "calorias": 138,
@@ -8315,7 +8315,7 @@
     },
     {
       "id": 490,
-      "nome_do_alimento": "Cereais, variedade 14",
+      "nome_do_alimento": "Feijão, andu, cru",
       "categoria": "Proteínas",
       "porcao": "100g",
       "calorias": 139,
@@ -8332,7 +8332,7 @@
     },
     {
       "id": 491,
-      "nome_do_alimento": "Hortaliças, variedade 14",
+      "nome_do_alimento": "Feijão, de lima, cru",
       "categoria": "Vegetais",
       "porcao": "100g",
       "calorias": 140,
@@ -8349,7 +8349,7 @@
     },
     {
       "id": 492,
-      "nome_do_alimento": "Frutas, variedade 14",
+      "nome_do_alimento": "Feijão, verde, cru",
       "categoria": "Frutas",
       "porcao": "100g",
       "calorias": 141,
@@ -8366,7 +8366,7 @@
     },
     {
       "id": 493,
-      "nome_do_alimento": "Óleos, variedade 14",
+      "nome_do_alimento": "Feijão, jalo, cru",
       "categoria": "Laticínios",
       "porcao": "100g",
       "calorias": 142,
@@ -8383,7 +8383,7 @@
     },
     {
       "id": 494,
-      "nome_do_alimento": "Pescados, variedade 14",
+      "nome_do_alimento": "Feijão, roxinho, cru",
       "categoria": "Cereais",
       "porcao": "100g",
       "calorias": 143,
@@ -8400,7 +8400,7 @@
     },
     {
       "id": 495,
-      "nome_do_alimento": "Carnes, variedade 14",
+      "nome_do_alimento": "Feijão, rosinha, cru",
       "categoria": "Oleaginosas",
       "porcao": "100g",
       "calorias": 144,
@@ -8417,7 +8417,7 @@
     },
     {
       "id": 496,
-      "nome_do_alimento": "Laticínios, variedade 14",
+      "nome_do_alimento": "Feijão, mulatinho, cru",
       "categoria": "Leguminosas",
       "porcao": "100g",
       "calorias": 145,
@@ -8434,7 +8434,7 @@
     },
     {
       "id": 497,
-      "nome_do_alimento": "Leguminosas, variedade 14",
+      "nome_do_alimento": "Caupi, grão, cru",
       "categoria": "Carboidratos",
       "porcao": "100g",
       "calorias": 146,
@@ -8451,7 +8451,7 @@
     },
     {
       "id": 498,
-      "nome_do_alimento": "Diversos, variedade 14",
+      "nome_do_alimento": "Vigna, grão, cru",
       "categoria": "Proteínas",
       "porcao": "100g",
       "calorias": 147,
@@ -8468,7 +8468,7 @@
     },
     {
       "id": 499,
-      "nome_do_alimento": "Cereais, variedade 15",
+      "nome_do_alimento": "Mucuna, grão, cru",
       "categoria": "Vegetais",
       "porcao": "100g",
       "calorias": 148,
@@ -8485,7 +8485,7 @@
     },
     {
       "id": 500,
-      "nome_do_alimento": "Hortaliças, variedade 15",
+      "nome_do_alimento": "Guandu, grão, cru",
       "categoria": "Frutas",
       "porcao": "100g",
       "calorias": 149,
@@ -8502,7 +8502,7 @@
     },
     {
       "id": 501,
-      "nome_do_alimento": "Frutas, variedade 15",
+      "nome_do_alimento": "Lab-lab, grão, cru",
       "categoria": "Laticínios",
       "porcao": "100g",
       "calorias": 150,
@@ -8519,7 +8519,7 @@
     },
     {
       "id": 502,
-      "nome_do_alimento": "Óleos, variedade 15",
+      "nome_do_alimento": "Ervilha, torta, vagem",
       "categoria": "Cereais",
       "porcao": "100g",
       "calorias": 151,
@@ -8536,7 +8536,7 @@
     },
     {
       "id": 503,
-      "nome_do_alimento": "Pescados, variedade 15",
+      "nome_do_alimento": "Fava, grão, cru",
       "categoria": "Oleaginosas",
       "porcao": "100g",
       "calorias": 152,
@@ -8553,7 +8553,7 @@
     },
     {
       "id": 504,
-      "nome_do_alimento": "Carnes, variedade 15",
+      "nome_do_alimento": "Tremoço, grão, cru",
       "categoria": "Leguminosas",
       "porcao": "100g",
       "calorias": 153,
@@ -8570,7 +8570,7 @@
     },
     {
       "id": 505,
-      "nome_do_alimento": "Laticínios, variedade 15",
+      "nome_do_alimento": "Alfafa, grão, cru",
       "categoria": "Carboidratos",
       "porcao": "100g",
       "calorias": 154,
@@ -8587,7 +8587,7 @@
     },
     {
       "id": 506,
-      "nome_do_alimento": "Leguminosas, variedade 15",
+      "nome_do_alimento": "Amendoim, brava, cru",
       "categoria": "Proteínas",
       "porcao": "100g",
       "calorias": 155,
@@ -8604,7 +8604,7 @@
     },
     {
       "id": 507,
-      "nome_do_alimento": "Diversos, variedade 15",
+      "nome_do_alimento": "Amendoim, valencia, cru",
       "categoria": "Vegetais",
       "porcao": "100g",
       "calorias": 156,
@@ -8621,7 +8621,7 @@
     },
     {
       "id": 508,
-      "nome_do_alimento": "Cereais, variedade 16",
+      "nome_do_alimento": "Guaraná, pó",
       "categoria": "Frutas",
       "porcao": "100g",
       "calorias": 157,
@@ -8638,7 +8638,7 @@
     },
     {
       "id": 509,
-      "nome_do_alimento": "Hortaliças, variedade 16",
+      "nome_do_alimento": "Açaí, pó",
       "categoria": "Laticínios",
       "porcao": "100g",
       "calorias": 158,
@@ -8655,7 +8655,7 @@
     },
     {
       "id": 510,
-      "nome_do_alimento": "Frutas, variedade 16",
+      "nome_do_alimento": "Cupuaçu, pó",
       "categoria": "Cereais",
       "porcao": "100g",
       "calorias": 159,
@@ -8672,7 +8672,7 @@
     },
     {
       "id": 511,
-      "nome_do_alimento": "Óleos, variedade 16",
+      "nome_do_alimento": "Caju, castanha, crua",
       "categoria": "Oleaginosas",
       "porcao": "100g",
       "calorias": 160,
@@ -8689,7 +8689,7 @@
     },
     {
       "id": 512,
-      "nome_do_alimento": "Pescados, variedade 16",
+      "nome_do_alimento": "Macaúba, amêndoa, crua",
       "categoria": "Leguminosas",
       "porcao": "100g",
       "calorias": 161,
@@ -8706,7 +8706,7 @@
     },
     {
       "id": 513,
-      "nome_do_alimento": "Carnes, variedade 16",
+      "nome_do_alimento": "Babaçu, amêndoa, crua",
       "categoria": "Carboidratos",
       "porcao": "100g",
       "calorias": 162,
@@ -8723,7 +8723,7 @@
     },
     {
       "id": 514,
-      "nome_do_alimento": "Laticínios, variedade 16",
+      "nome_do_alimento": "Pequi, amêndoa, crua",
       "categoria": "Proteínas",
       "porcao": "100g",
       "calorias": 163,
@@ -8740,7 +8740,7 @@
     },
     {
       "id": 515,
-      "nome_do_alimento": "Leguminosas, variedade 16",
+      "nome_do_alimento": "Baru, amêndoa, crua",
       "categoria": "Vegetais",
       "porcao": "100g",
       "calorias": 164,
@@ -8757,7 +8757,7 @@
     },
     {
       "id": 516,
-      "nome_do_alimento": "Diversos, variedade 16",
+      "nome_do_alimento": "Sapucaia, castanha, crua",
       "categoria": "Frutas",
       "porcao": "100g",
       "calorias": 165,
@@ -8774,7 +8774,7 @@
     },
     {
       "id": 517,
-      "nome_do_alimento": "Cereais, variedade 17",
+      "nome_do_alimento": "Pinha, semente, crua",
       "categoria": "Laticínios",
       "porcao": "100g",
       "calorias": 166,
@@ -8791,7 +8791,7 @@
     },
     {
       "id": 518,
-      "nome_do_alimento": "Hortaliças, variedade 17",
+      "nome_do_alimento": "Jaca, semente, cozida",
       "categoria": "Cereais",
       "porcao": "100g",
       "calorias": 167,
@@ -8808,7 +8808,7 @@
     },
     {
       "id": 519,
-      "nome_do_alimento": "Frutas, variedade 17",
+      "nome_do_alimento": "Abacate, caroço, cru",
       "categoria": "Oleaginosas",
       "porcao": "100g",
       "calorias": 168,
@@ -8825,7 +8825,7 @@
     },
     {
       "id": 520,
-      "nome_do_alimento": "Óleos, variedade 17",
+      "nome_do_alimento": "Manga, caroço, cru",
       "categoria": "Leguminosas",
       "porcao": "100g",
       "calorias": 169,
@@ -8842,7 +8842,7 @@
     },
     {
       "id": 521,
-      "nome_do_alimento": "Pescados, variedade 17",
+      "nome_do_alimento": "Tamarindo, polpa, crua",
       "categoria": "Carboidratos",
       "porcao": "100g",
       "calorias": 170,
@@ -8859,7 +8859,7 @@
     },
     {
       "id": 522,
-      "nome_do_alimento": "Carnes, variedade 17",
+      "nome_do_alimento": "Jambu, folha, crua",
       "categoria": "Proteínas",
       "porcao": "100g",
       "calorias": 171,
@@ -8876,7 +8876,7 @@
     },
     {
       "id": 523,
-      "nome_do_alimento": "Laticínios, variedade 17",
+      "nome_do_alimento": "Chicória, folha, crua",
       "categoria": "Vegetais",
       "porcao": "100g",
       "calorias": 172,
@@ -8893,7 +8893,7 @@
     },
     {
       "id": 524,
-      "nome_do_alimento": "Leguminosas, variedade 17",
+      "nome_do_alimento": "Dente-de-leão, folha, crua",
       "categoria": "Frutas",
       "porcao": "100g",
       "calorias": 173,
@@ -8910,7 +8910,7 @@
     },
     {
       "id": 525,
-      "nome_do_alimento": "Diversos, variedade 17",
+      "nome_do_alimento": "Capuchinha, folha, crua",
       "categoria": "Laticínios",
       "porcao": "100g",
       "calorias": 174,
@@ -8927,7 +8927,7 @@
     },
     {
       "id": 526,
-      "nome_do_alimento": "Cereais, variedade 18",
+      "nome_do_alimento": "Farofa, de mandioca",
       "categoria": "Cereais",
       "porcao": "100g",
       "calorias": 175,
@@ -8944,7 +8944,7 @@
     },
     {
       "id": 527,
-      "nome_do_alimento": "Hortaliças, variedade 18",
+      "nome_do_alimento": "Pirão, de peixe",
       "categoria": "Oleaginosas",
       "porcao": "100g",
       "calorias": 176,
@@ -8961,7 +8961,7 @@
     },
     {
       "id": 528,
-      "nome_do_alimento": "Frutas, variedade 18",
+      "nome_do_alimento": "Maniçoba, prato",
       "categoria": "Leguminosas",
       "porcao": "100g",
       "calorias": 177,
@@ -8978,7 +8978,7 @@
     },
     {
       "id": 529,
-      "nome_do_alimento": "Óleos, variedade 18",
+      "nome_do_alimento": "Tacacá, caldo",
       "categoria": "Carboidratos",
       "porcao": "100g",
       "calorias": 178,
@@ -8995,7 +8995,7 @@
     },
     {
       "id": 530,
-      "nome_do_alimento": "Pescados, variedade 18",
+      "nome_do_alimento": "Vatapá, prato",
       "categoria": "Proteínas",
       "porcao": "100g",
       "calorias": 179,
@@ -9012,7 +9012,7 @@
     },
     {
       "id": 531,
-      "nome_do_alimento": "Carnes, variedade 18",
+      "nome_do_alimento": "Caruru, prato baiano",
       "categoria": "Vegetais",
       "porcao": "100g",
       "calorias": 180,
@@ -9029,7 +9029,7 @@
     },
     {
       "id": 532,
-      "nome_do_alimento": "Laticínios, variedade 18",
+      "nome_do_alimento": "Acarajé, bolinho",
       "categoria": "Frutas",
       "porcao": "100g",
       "calorias": 181,
@@ -9046,7 +9046,7 @@
     },
     {
       "id": 533,
-      "nome_do_alimento": "Leguminosas, variedade 18",
+      "nome_do_alimento": "Abará, bolinho",
       "categoria": "Laticínios",
       "porcao": "100g",
       "calorias": 182,
@@ -9063,7 +9063,7 @@
     },
     {
       "id": 534,
-      "nome_do_alimento": "Diversos, variedade 18",
+      "nome_do_alimento": "Pamonha, doce",
       "categoria": "Cereais",
       "porcao": "100g",
       "calorias": 183,
@@ -9080,7 +9080,7 @@
     },
     {
       "id": 535,
-      "nome_do_alimento": "Cereais, variedade 19",
+      "nome_do_alimento": "Curau, de milho doce",
       "categoria": "Oleaginosas",
       "porcao": "100g",
       "calorias": 184,
@@ -9097,7 +9097,7 @@
     },
     {
       "id": 536,
-      "nome_do_alimento": "Hortaliças, variedade 19",
+      "nome_do_alimento": "Canjica, doce",
       "categoria": "Leguminosas",
       "porcao": "100g",
       "calorias": 185,
@@ -9114,7 +9114,7 @@
     },
     {
       "id": 537,
-      "nome_do_alimento": "Frutas, variedade 19",
+      "nome_do_alimento": "Mungunzá, doce",
       "categoria": "Carboidratos",
       "porcao": "100g",
       "calorias": 186,
@@ -9131,7 +9131,7 @@
     },
     {
       "id": 538,
-      "nome_do_alimento": "Óleos, variedade 19",
+      "nome_do_alimento": "Cocada, doce",
       "categoria": "Proteínas",
       "porcao": "100g",
       "calorias": 187,
@@ -9148,7 +9148,7 @@
     },
     {
       "id": 539,
-      "nome_do_alimento": "Pescados, variedade 19",
+      "nome_do_alimento": "Rapadura, de cana",
       "categoria": "Vegetais",
       "porcao": "100g",
       "calorias": 188,
@@ -9165,7 +9165,7 @@
     },
     {
       "id": 540,
-      "nome_do_alimento": "Carnes, variedade 19",
+      "nome_do_alimento": "Melado, de cana",
       "categoria": "Frutas",
       "porcao": "100g",
       "calorias": 189,
@@ -9182,7 +9182,7 @@
     },
     {
       "id": 541,
-      "nome_do_alimento": "Laticínios, variedade 19",
+      "nome_do_alimento": "Açúcar, de coco",
       "categoria": "Laticínios",
       "porcao": "100g",
       "calorias": 190,
@@ -9199,7 +9199,7 @@
     },
     {
       "id": 542,
-      "nome_do_alimento": "Leguminosas, variedade 19",
+      "nome_do_alimento": "Farinha, de banana",
       "categoria": "Cereais",
       "porcao": "100g",
       "calorias": 191,
@@ -9216,7 +9216,7 @@
     },
     {
       "id": 543,
-      "nome_do_alimento": "Diversos, variedade 19",
+      "nome_do_alimento": "Polvilho, azedo",
       "categoria": "Oleaginosas",
       "porcao": "100g",
       "calorias": 192,
@@ -9233,7 +9233,7 @@
     },
     {
       "id": 544,
-      "nome_do_alimento": "Cereais, variedade 20",
+      "nome_do_alimento": "Açaí, na tigela",
       "categoria": "Leguminosas",
       "porcao": "100g",
       "calorias": 193,
@@ -9250,7 +9250,7 @@
     },
     {
       "id": 545,
-      "nome_do_alimento": "Hortaliças, variedade 20",
+      "nome_do_alimento": "Cupuaçu, vitamina",
       "categoria": "Carboidratos",
       "porcao": "100g",
       "calorias": 194,
@@ -9267,7 +9267,7 @@
     },
     {
       "id": 546,
-      "nome_do_alimento": "Frutas, variedade 20",
+      "nome_do_alimento": "Bacuri, vitamina",
       "categoria": "Proteínas",
       "porcao": "100g",
       "calorias": 195,
@@ -9284,7 +9284,7 @@
     },
     {
       "id": 547,
-      "nome_do_alimento": "Óleos, variedade 20",
+      "nome_do_alimento": "Caju, cajuína",
       "categoria": "Vegetais",
       "porcao": "100g",
       "calorias": 196,
@@ -9301,7 +9301,7 @@
     },
     {
       "id": 548,
-      "nome_do_alimento": "Pescados, variedade 20",
+      "nome_do_alimento": "Guaraná, natural da Amazônia",
       "categoria": "Frutas",
       "porcao": "100g",
       "calorias": 197,
@@ -9318,7 +9318,7 @@
     },
     {
       "id": 549,
-      "nome_do_alimento": "Carnes, variedade 20",
+      "nome_do_alimento": "Tereré, erva-mate",
       "categoria": "Laticínios",
       "porcao": "100g",
       "calorias": 198,
@@ -9335,7 +9335,7 @@
     },
     {
       "id": 550,
-      "nome_do_alimento": "Laticínios, variedade 20",
+      "nome_do_alimento": "Chimarrão, erva-mate",
       "categoria": "Cereais",
       "porcao": "100g",
       "calorias": 199,
@@ -9352,7 +9352,7 @@
     },
     {
       "id": 551,
-      "nome_do_alimento": "Leguminosas, variedade 20",
+      "nome_do_alimento": "Mate, gelado",
       "categoria": "Oleaginosas",
       "porcao": "100g",
       "calorias": 200,
@@ -9369,7 +9369,7 @@
     },
     {
       "id": 552,
-      "nome_do_alimento": "Diversos, variedade 20",
+      "nome_do_alimento": "Jurubeba, licor",
       "categoria": "Leguminosas",
       "porcao": "100g",
       "calorias": 201,
@@ -9386,7 +9386,7 @@
     },
     {
       "id": 553,
-      "nome_do_alimento": "Cereais, variedade 21",
+      "nome_do_alimento": "Pequi, licor",
       "categoria": "Carboidratos",
       "porcao": "100g",
       "calorias": 202,
@@ -9403,7 +9403,7 @@
     },
     {
       "id": 554,
-      "nome_do_alimento": "Hortaliças, variedade 21",
+      "nome_do_alimento": "Jenipapo, licor",
       "categoria": "Proteínas",
       "porcao": "100g",
       "calorias": 203,
@@ -9420,7 +9420,7 @@
     },
     {
       "id": 555,
-      "nome_do_alimento": "Frutas, variedade 21",
+      "nome_do_alimento": "Umbu, licor",
       "categoria": "Vegetais",
       "porcao": "100g",
       "calorias": 204,
@@ -9437,7 +9437,7 @@
     },
     {
       "id": 556,
-      "nome_do_alimento": "Óleos, variedade 21",
+      "nome_do_alimento": "Cajuína, cristalina",
       "categoria": "Frutas",
       "porcao": "100g",
       "calorias": 205,
@@ -9454,7 +9454,7 @@
     },
     {
       "id": 557,
-      "nome_do_alimento": "Pescados, variedade 21",
+      "nome_do_alimento": "Refrigerante, de groselha",
       "categoria": "Laticínios",
       "porcao": "100g",
       "calorias": 206,
@@ -9471,7 +9471,7 @@
     },
     {
       "id": 558,
-      "nome_do_alimento": "Carnes, variedade 21",
+      "nome_do_alimento": "Groselha, xarope",
       "categoria": "Cereais",
       "porcao": "100g",
       "calorias": 207,
@@ -9488,7 +9488,7 @@
     },
     {
       "id": 559,
-      "nome_do_alimento": "Laticínios, variedade 21",
+      "nome_do_alimento": "Guaraná, Jesus",
       "categoria": "Oleaginosas",
       "porcao": "100g",
       "calorias": 208,
@@ -9505,7 +9505,7 @@
     },
     {
       "id": 560,
-      "nome_do_alimento": "Leguminosas, variedade 21",
+      "nome_do_alimento": "Tutu, de feijão",
       "categoria": "Leguminosas",
       "porcao": "100g",
       "calorias": 209,
@@ -9522,7 +9522,7 @@
     },
     {
       "id": 561,
-      "nome_do_alimento": "Diversos, variedade 21",
+      "nome_do_alimento": "Paoca, de carne seca",
       "categoria": "Carboidratos",
       "porcao": "100g",
       "calorias": 210,
@@ -9539,7 +9539,7 @@
     },
     {
       "id": 562,
-      "nome_do_alimento": "Cereais, variedade 22",
+      "nome_do_alimento": "Tempero, baiano",
       "categoria": "Proteínas",
       "porcao": "100g",
       "calorias": 211,
@@ -9556,7 +9556,7 @@
     },
     {
       "id": 563,
-      "nome_do_alimento": "Hortaliças, variedade 22",
+      "nome_do_alimento": "Tempero, mineiro",
       "categoria": "Vegetais",
       "porcao": "100g",
       "calorias": 212,
@@ -9573,7 +9573,7 @@
     },
     {
       "id": 564,
-      "nome_do_alimento": "Frutas, variedade 22",
+      "nome_do_alimento": "Dendê, azeite puro",
       "categoria": "Frutas",
       "porcao": "100g",
       "calorias": 213,
@@ -9590,7 +9590,7 @@
     },
     {
       "id": 565,
-      "nome_do_alimento": "Óleos, variedade 22",
+      "nome_do_alimento": "Leite, de coco caseiro",
       "categoria": "Laticínios",
       "porcao": "100g",
       "calorias": 214,
@@ -9607,7 +9607,7 @@
     },
     {
       "id": 566,
-      "nome_do_alimento": "Pescados, variedade 22",
+      "nome_do_alimento": "Farinha, de mandioca torrada",
       "categoria": "Cereais",
       "porcao": "100g",
       "calorias": 215,
@@ -9624,7 +9624,7 @@
     },
     {
       "id": 567,
-      "nome_do_alimento": "Carnes, variedade 22",
+      "nome_do_alimento": "Goma, de tapioca",
       "categoria": "Oleaginosas",
       "porcao": "100g",
       "calorias": 216,
@@ -9641,7 +9641,7 @@
     },
     {
       "id": 568,
-      "nome_do_alimento": "Laticínios, variedade 22",
+      "nome_do_alimento": "Polvilho, doce",
       "categoria": "Leguminosas",
       "porcao": "100g",
       "calorias": 217,
@@ -9658,7 +9658,7 @@
     },
     {
       "id": 569,
-      "nome_do_alimento": "Leguminosas, variedade 22",
+      "nome_do_alimento": "Araruta, fécula",
       "categoria": "Carboidratos",
       "porcao": "100g",
       "calorias": 218,
@@ -9675,7 +9675,7 @@
     },
     {
       "id": 570,
-      "nome_do_alimento": "Diversos, variedade 22",
+      "nome_do_alimento": "Sagú, pérolas",
       "categoria": "Proteínas",
       "porcao": "100g",
       "calorias": 219,
@@ -9692,7 +9692,7 @@
     },
     {
       "id": 571,
-      "nome_do_alimento": "Cereais, variedade 23",
+      "nome_do_alimento": "Amido, de batata",
       "categoria": "Vegetais",
       "porcao": "100g",
       "calorias": 220,
@@ -9709,7 +9709,7 @@
     },
     {
       "id": 572,
-      "nome_do_alimento": "Hortaliças, variedade 23",
+      "nome_do_alimento": "Fécula, de mandioca",
       "categoria": "Frutas",
       "porcao": "100g",
       "calorias": 221,
@@ -9726,7 +9726,7 @@
     },
     {
       "id": 573,
-      "nome_do_alimento": "Frutas, variedade 23",
+      "nome_do_alimento": "Farinha, de banana verde",
       "categoria": "Laticínios",
       "porcao": "100g",
       "calorias": 222,
@@ -9743,7 +9743,7 @@
     },
     {
       "id": 574,
-      "nome_do_alimento": "Óleos, variedade 23",
+      "nome_do_alimento": "Farinha, de coco",
       "categoria": "Cereais",
       "porcao": "100g",
       "calorias": 223,
@@ -9760,7 +9760,7 @@
     },
     {
       "id": 575,
-      "nome_do_alimento": "Pescados, variedade 23",
+      "nome_do_alimento": "Farinha, de castanha",
       "categoria": "Oleaginosas",
       "porcao": "100g",
       "calorias": 224,
@@ -9777,7 +9777,7 @@
     },
     {
       "id": 576,
-      "nome_do_alimento": "Carnes, variedade 23",
+      "nome_do_alimento": "Granola, caseira",
       "categoria": "Leguminosas",
       "porcao": "100g",
       "calorias": 225,
@@ -9794,7 +9794,7 @@
     },
     {
       "id": 577,
-      "nome_do_alimento": "Laticínios, variedade 23",
+      "nome_do_alimento": "Müsli, brasileiro",
       "categoria": "Carboidratos",
       "porcao": "100g",
       "calorias": 226,
