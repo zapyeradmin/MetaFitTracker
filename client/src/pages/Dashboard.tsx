@@ -92,17 +92,17 @@ export default function Dashboard() {
   const age = calculateAge(profile.birthDate);
   const calculations = calculateMetabolics(profile, age);
   const macronutrients = calculateMacronutrients(calculations.dailyCalories, profile);
-  
+
   // Validate that macros sum to exact daily calories
   const isValidMacroCalc = validateMacroCalculation(macronutrients, calculations.dailyCalories);
   const totalMacroCalories = macronutrients.protein.calories + macronutrients.carbs.calories + macronutrients.fats.calories;
-  
+
   // Additional validation for gram calculations
   const proteinCalFromGrams = Math.round(macronutrients.protein.grams * 4);
   const carbsCalFromGrams = Math.round(macronutrients.carbs.grams * 4);
   const fatsCalFromGrams = Math.round(macronutrients.fats.grams * 9);
   const totalCalFromGrams = proteinCalFromGrams + carbsCalFromGrams + fatsCalFromGrams;
-  
+
   const gramsCalculationValid = totalCalFromGrams === calculations.dailyCalories;
 
   return (
@@ -110,10 +110,10 @@ export default function Dashboard() {
       {/* Background Effects */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(16,185,129,0.1),transparent_50%)]" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,rgba(16,185,129,0.05),transparent_50%)]" />
-      
+
       <div className="relative z-10 p-6">
         <div className="max-w-7xl mx-auto">
-          
+
           {/* Header */}
           <div className="flex items-center justify-between mb-8">
             <div>
@@ -152,7 +152,7 @@ export default function Dashboard() {
               </Button>
             </div>
           </div>
-        
+
           {/* User Info Section */}
           <Card className="glass-card border-emerald-400/20 backdrop-blur-xl bg-slate-900/40 mb-8">
             <CardContent className="p-8">
@@ -187,13 +187,13 @@ export default function Dashboard() {
               </div>
             </CardContent>
           </Card>
-        
+
           {/* Calculations Grid */}
           <div className="grid lg:grid-cols-3 gap-8 mb-8">
-            
+
             {/* Metabolic Calculations */}
             <div className="lg:col-span-2 space-y-6">
-              
+
               {/* TMB and GET Cards */}
               <div className="grid md:grid-cols-2 gap-6">
                 <Card className="glass-card border-emerald-400/20 backdrop-blur-xl bg-slate-900/40 hover:bg-slate-900/60 transition-all duration-300">
@@ -211,7 +211,7 @@ export default function Dashboard() {
                     <p className="text-slate-300 text-sm">Taxa Metabólica Basal</p>
                   </CardContent>
                 </Card>
-                
+
                 <Card className="glass-card border-emerald-400/20 backdrop-blur-xl bg-slate-900/40 hover:bg-slate-900/60 transition-all duration-300">
                   <CardContent className="p-6">
                     <div className="flex items-center justify-between mb-4">
@@ -228,7 +228,7 @@ export default function Dashboard() {
                   </CardContent>
                 </Card>
               </div>
-            
+
               {/* Daily Calories */}
               <Card className="glass-card border-emerald-400/20 backdrop-blur-xl bg-slate-900/40 hover:bg-slate-900/60 transition-all duration-300">
                 <CardContent className="p-6">
@@ -270,9 +270,9 @@ export default function Dashboard() {
                      profile.objective === 'hipertrofia' ? `Superávit calórico para ${profile.intensity} hipertrofia` :
                      'Manutenção do peso atual'}
                   </p>
-              </CardContent>
-            </Card>
-            
+                </CardContent>
+              </Card>
+
               {/* Macronutrients */}
               <Card className="glass-card border-emerald-400/20 backdrop-blur-xl bg-slate-900/40 hover:bg-slate-900/60 transition-all duration-300">
                 <CardContent className="p-6">
@@ -280,7 +280,7 @@ export default function Dashboard() {
                     <h3 className="font-semibold font-[Poppins] text-lg text-white">Macronutrientes</h3>
                     <MacroEditor profile={profile} calculations={calculations} />
                   </div>
-                  
+
                   <div className="grid md:grid-cols-3 gap-6">
                     <div className="text-center p-4 rounded-xl bg-slate-800/30 hover:bg-slate-800/50 transition-all duration-300">
                       <div className="w-16 h-16 bg-gradient-to-br from-red-500 to-pink-500 rounded-full flex items-center justify-center mx-auto mb-3 shadow-lg">
@@ -294,7 +294,7 @@ export default function Dashboard() {
                       <div className="text-red-400 font-semibold text-lg">{macronutrients.protein.percentage}%</div>
                       <p className="text-slate-300 text-sm mt-1">Proteínas</p>
                     </div>
-                    
+
                     <div className="text-center p-4 rounded-xl bg-slate-800/30 hover:bg-slate-800/50 transition-all duration-300">
                       <div className="w-16 h-16 bg-gradient-to-br from-yellow-500 to-orange-500 rounded-full flex items-center justify-center mx-auto mb-3 shadow-lg">
                         <Wheat className="text-white text-xl" />
@@ -307,7 +307,7 @@ export default function Dashboard() {
                       <div className="text-yellow-400 font-semibold text-lg">{macronutrients.carbs.percentage}%</div>
                       <p className="text-slate-300 text-sm mt-1">Carboidratos</p>
                     </div>
-                    
+
                     <div className="text-center p-4 rounded-xl bg-slate-800/30 hover:bg-slate-800/50 transition-all duration-300">
                       <div className="w-16 h-16 bg-gradient-to-br from-purple-500 to-indigo-500 rounded-full flex items-center justify-center mx-auto mb-3 shadow-lg">
                         <Cookie className="text-white text-xl" />
@@ -323,7 +323,7 @@ export default function Dashboard() {
                   </div>
                 </CardContent>
               </Card>
-            
+
               {/* Hydration */}
               <Card className="glass-card border-emerald-400/20 backdrop-blur-xl bg-slate-900/40 hover:bg-slate-900/60 transition-all duration-300">
                 <CardContent className="p-6">
@@ -350,11 +350,11 @@ export default function Dashboard() {
                   <p className="text-emerald-200 text-sm">Recomendação: 50ml × peso corporal</p>
                 </CardContent>
               </Card>
-          </div>
-          
+            </div>
+
             {/* Charts Section */}
             <div className="space-y-6">
-              
+
               {/* Macro Distribution Chart */}
               <Card className="glass-card border-emerald-400/20 backdrop-blur-xl bg-slate-900/40 hover:bg-slate-900/60 transition-all duration-300">
                 <CardContent className="p-6">
@@ -364,7 +364,7 @@ export default function Dashboard() {
                   </div>
                 </CardContent>
               </Card>
-              
+
               {/* Progress Chart */}
               <Card className="glass-card border-emerald-400/20 backdrop-blur-xl bg-slate-900/40 hover:bg-slate-900/60 transition-all duration-300">
                 <CardContent className="p-6">
@@ -374,10 +374,9 @@ export default function Dashboard() {
                   </div>
                 </CardContent>
               </Card>
-              
+
             </div>
           </div>
-        </div>
         </div>
       </div>
     </div>
