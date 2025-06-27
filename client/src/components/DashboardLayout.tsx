@@ -167,7 +167,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
       {/* Main Content with dynamic margin for fixed sidebar */}
       <div 
         className={`min-h-screen transition-all duration-300 ml-0 pt-16 md:pt-0 ${
-          open ? 'md:ml-[280px]' : 'md:ml-[70px]'
+          open ? 'md:ml-[284px]' : 'md:ml-[74px]'
         }`}
       >
         <div className="w-full h-full overflow-y-auto">
