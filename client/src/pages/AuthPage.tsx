@@ -69,7 +69,7 @@ export default function AuthPage() {
           });
         } else {
           // Usuário não tem perfil - redirecionar para anamnese
-          setLocation("/anamnesis");
+          setLocation("/anamnese");
           toast({
             title: "Complete seu perfil",
             description: "Vamos finalizar seu cadastro com algumas informações importantes.",
@@ -77,7 +77,7 @@ export default function AuthPage() {
         }
       } catch (error) {
         // Erro ao buscar perfil - redirecionar para anamnese por segurança
-        setLocation("/anamnesis");
+        setLocation("/anamnese");
         toast({
           title: "Login realizado com sucesso",
           description: `Bem-vindo, ${user.firstName}! Vamos completar seu perfil.`,
@@ -101,7 +101,7 @@ export default function AuthPage() {
     onSuccess: (user) => {
       queryClient.setQueryData(["/api/auth/user"], user);
       // Novos usuários sempre devem completar a anamnese
-      setLocation("/anamnesis");
+      setLocation("/anamnese");
       toast({
         title: "Cadastro realizado com sucesso",
         description: `Bem-vindo ao MetaFit, ${user.firstName}! Vamos completar seu perfil.`,

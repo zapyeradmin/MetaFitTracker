@@ -155,6 +155,10 @@ MetaFit is a comprehensive fitness and nutrition application that provides perso
 - June 27, 2025 - Updated sidebar Admin Panel visibility - only shows for admin/superadmin users with orange accent
 - June 27, 2025 - Authentication flow fully tested and validated by user - working as expected
 - June 27, 2025 - Anamnese successfully enforced as mandatory on first access for all new users
+- June 27, 2025 - Completely separated data architecture: Dashboard now uses active anamnesis data instead of profile data
+- June 27, 2025 - Updated anamnesis schema to include fullName, birthDate, height, gender, location fields for comprehensive health tracking
+- June 27, 2025 - Applied database migration and updated calculation functions to work with anamnesis data structure
+- June 27, 2025 - Fixed all authentication redirects to use correct route "/anamnese" instead of "/anamnesis"
 
 ## User Preferences
 

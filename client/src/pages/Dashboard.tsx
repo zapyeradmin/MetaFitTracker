@@ -76,7 +76,7 @@ export default function Dashboard() {
   // Redirect to anamnesis if no active anamnesis
   useEffect(() => {
     if (!anamnesisLoading && !activeAnamnesis && !error) {
-      setLocation("/anamnesis");
+      setLocation("/anamnese");
     }
   }, [activeAnamnesis, anamnesisLoading, error, setLocation]);
 
