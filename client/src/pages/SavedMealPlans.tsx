@@ -234,7 +234,7 @@ export default function SavedMealPlans() {
         </div>
 
         {/* Lista de planos */}
-        <div className="space-y-4">
+        <div className="space-y-4 pl-[0px] pr-[0px] ml-[-79px] mr-[-79px]">
           {filteredPlans.length === 0 ? (
             <div className="text-center py-12">
               <BookOpen className="h-16 w-16 text-slate-400 mx-auto mb-4" />
