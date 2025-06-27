@@ -158,7 +158,7 @@ MetaFit is a comprehensive fitness and nutrition application that provides perso
 - June 27, 2025 - Completely separated data architecture: Dashboard now uses active anamnesis data instead of profile data
 - June 27, 2025 - Updated anamnesis schema to include fullName, birthDate, height, gender, location fields for comprehensive health tracking
 - June 27, 2025 - Applied database migration and updated calculation functions to work with anamnesis data structure
-- June 27, 2025 - Fixed all authentication redirects to use correct route "/anamnese" instead of "/anamnesis"
+- June 27, 2025 - Fixed all authentication redirects to use correct route "/anamnesis"
 
 ## User Preferences
 
