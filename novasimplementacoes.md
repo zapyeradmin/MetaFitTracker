@@ -886,6 +886,61 @@ O sistema MetaFit agora possui uma base científica sólida de alimentos brasile
 
 ---
 
+## 27/06/2025 - Correção Definitiva dos Fundos Verdes em Gorduras
+
+### ❌ **Problema Identificado**
+- Valores de gorduras (fats) apresentavam tarjas verdes em vez de manter a cor laranja
+- Investigação mostrou que uma regra CSS global estava sobrescrevendo elementos com "orange"
+
+### 🔍 **Análise Técnica**
+Arquivo `client/src/index.css` continha regra problemática nas linhas 244-249:
+```css
+/* Override any orange accents with emerald */
+.accent-orange, 
+[class*="orange"], 
+[style*="orange"] {
+  color: hsl(166, 100%, 42%) !important;
+  background-color: rgba(16, 185, 129, 0.2) !important;
+}
+```
+**Esta regra estava capturando TODOS os elementos com "orange" na classe, incluindo `.text-orange-400`**
+- Causava conflito: texto laranja + fundo verde = aparência inconsistente
+
+### ✅ **Solução Implementada**
+
+#### 1. CSS Inline Específico em `SavedMealPlans.tsx`:
+```typescript
+<div className="text-orange-400 font-semibold" 
+     style={{backgroundColor: 'transparent', background: 'none'}}>
+  {plan.totalFats?.toFixed(1) || 0}g
+</div>
+```
+
+#### 2. Correção CSS Global DEFINITIVA em `client/src/index.css`:
+```css
+/* Override any orange accents with emerald - exclude text colors */
+.accent-orange:not(.text-orange-400), 
+[class*="orange"]:not(.text-orange-400), 
+[style*="orange"]:not(.text-orange-400) {
+  color: hsl(166, 100%, 42%) !important;
+  background-color: rgba(16, 185, 129, 0.2) !important;
+}
+
+/* Keep orange text colors for specific elements */
+.text-orange-400 {
+  color: rgb(251 146 60) !important;
+  background-color: transparent !important;
+}
+```
+
+### 🏆 **Resultado Final**
+- ✅ **PROBLEMA RESOLVIDO**: Valores de gorduras agora mantêm cor laranja sem fundo verde
+- ✅ Sistema emerald preservado em outros elementos
+- ✅ Consistência visual restaurada nos cards de macronutrientes
+- ✅ Regra CSS global corrigida para evitar conflitos futuros
+
+---
+
 ## 7.1. Otimizações de Layout Responsivo (27 de Junho, 2025)
 
 ### 🎯 **Objetivo**

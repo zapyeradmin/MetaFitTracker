@@ -240,12 +240,18 @@
   color: white !important;
 }
 
-/* Override any orange accents with emerald */
-.accent-orange, 
-[class*="orange"], 
-[style*="orange"] {
+/* Override any orange accents with emerald - exclude text colors */
+.accent-orange:not(.text-orange-400), 
+[class*="orange"]:not(.text-orange-400), 
+[style*="orange"]:not(.text-orange-400) {
   color: hsl(166, 100%, 42%) !important;
   background-color: rgba(16, 185, 129, 0.2) !important;
+}
+
+/* Keep orange text colors for specific elements */
+.text-orange-400 {
+  color: rgb(251 146 60) !important;
+  background-color: transparent !important;
 }
 
 /* Custom date input styling with green calendar icon */
