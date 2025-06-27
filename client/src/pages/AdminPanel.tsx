@@ -206,9 +206,7 @@ export default function AdminPanel() {
               </h1>
               <p className="text-slate-300 mt-2">Gerencie usuários e visualize estatísticas do sistema</p>
             </div>
-            <div className="p-3 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-500">
-              <Shield className="w-8 h-8 text-white" />
-            </div>
+            
           </div>
 
           {/* Stats Cards */}

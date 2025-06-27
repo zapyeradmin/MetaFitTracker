@@ -1,350 +1,496 @@
-# MetaFit - Relatório de Produção e Correções
+# MetaFit - Relatório de Desenvolvimento e Produção
 
 ## Visão Geral do Projeto
 
-O MetaFit é uma aplicação web moderna de fitness e nutrição que calcula métricas metabólicas personalizadas com precisão científica. O projeto utiliza React + TypeScript no frontend, Express.js no backend, PostgreSQL como banco de dados e Replit Auth para autenticação.
+O **MetaFit** é uma aplicação web completa de saúde e fitness que oferece cálculos metabólicos personalizados, gestão de perfil de usuário e sistema de anamnese abrangente. A aplicação foi desenvolvida com foco na experiência do usuário e precisão científica dos cálculos nutricionais.
 
-## Arquitetura Implementada
-
-### Frontend (React + TypeScript)
-- **Framework**: React 18 com TypeScript
-- **Build Tool**: Vite para desenvolvimento rápido
-- **Roteamento**: Wouter para navegação client-side
-- **Estado**: TanStack Query para gerenciamento de estado do servidor
-- **UI**: Shadcn/ui com Radix UI primitives
-- **Estilização**: Tailwind CSS com variáveis CSS customizadas
-- **Gráficos**: Recharts para visualização de dados
-
-### Backend (Node.js + Express)
-- **Runtime**: Node.js com Express.js
-- **Linguagem**: TypeScript com módulos ES
-- **Autenticação**: Replit Auth com OpenID Connect
-- **Sessões**: Express sessions com armazenamento PostgreSQL
-- **Banco de Dados**: PostgreSQL com Drizzle ORM
-
-## Principais Correções Realizadas
-
-### 1. Correção do Fluxo de Autenticação
-
-**Problema Identificado:**
-```typescript
-// PROBLEMA: Hooks condicionais causavam tela preta após login
-function App() {
-  const { user, isLoading, isAuthenticated } = useAuth();
-  
-  if (isLoading) return <div>Loading...</div>;
-  
-  // BUG: useProfile só era chamado condicionalmente
-  if (isAuthenticated) {
-    const { profile } = useProfile(); // ERRO: Hook condicional
-    // ...
-  }
-}
-```
-
-**Solução Implementada:**
-```typescript
-// SOLUÇÃO: Separação de componentes para evitar hooks condicionais
-function AuthenticatedRouter() {
-  const { profile, isLoading: profileLoading } = useProfile();
-  
-  if (profileLoading) {
-    return (
-      <div className="min-h-screen bg-gradient-to-br from-background via-background/95 to-primary/5 flex items-center justify-center">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
-      </div>
-    );
-  }
-
-  if (!profile) {
-    return <Navigate to="/anamnesis" replace />;
-  }
-
-  return (
-    <Switch>
-      <Route path="/" component={Dashboard} />
-      <Route component={NotFound} />
-    </Switch>
-  );
-}
-
-function Router() {
-  const { isAuthenticated, isLoading } = useAuth();
-
-  return (
-    <Switch>
-      {isLoading || !isAuthenticated ? (
-        <Route path="/" component={Landing} />
-      ) : (
-        <>
-          <Route path="/anamnesis" component={Anamnesis} />
-          <Route component={AuthenticatedRouter} />
-        </>
-      )}
-      <Route component={NotFound} />
-    </Switch>
-  );
-}
-```
-
-### 2. Correção da Precisão no Cálculo da Idade
-
-**Problema Identificado:**
-```typescript
-// PROBLEMA: Cálculo impreciso da idade
-export function calculateAge(birthDate: string): number {
-  const today = new Date();
-  const birth = new Date(birthDate);
-  const age = today.getFullYear() - birth.getFullYear();
-  return age; // ERRO: Não considera mês e dia
-}
-```
-
-**Solução Implementada:**
-```typescript
-// SOLUÇÃO: Cálculo preciso considerando mês e dia
-export function calculateAge(birthDate: string): number {
-  const today = new Date();
-  const birth = new Date(birthDate);
-  let age = today.getFullYear() - birth.getFullYear();
-  const monthDiff = today.getMonth() - birth.getMonth();
-  
-  // Ajusta se ainda não fez aniversário este ano
-  if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birth.getDate())) {
-    age--;
-  }
-  
-  return age;
-}
-```
-
-### 3. Sistema Completo de Localização Brasileira
-
-**Problema Identificado:**
-Sistema de localização incompleto ou inexistente.
-
-**Solução Implementada:**
-```typescript
-// IMPLEMENTAÇÃO: Sistema completo com todos os estados e municípios
-export const brazilianStates = [
-  { code: 'AC', name: 'Acre' },
-  { code: 'AL', name: 'Alagoas' },
-  { code: 'AP', name: 'Amapá' },
-  // ... todos os 27 estados
-];
-
-export const brazilianCities: Record<string, string[]> = {
-  'SP': [
-    'São Paulo', 'Guarulhos', 'Campinas', 'São Bernardo do Campo',
-    // ... todas as principais cidades
-  ],
-  'RJ': [
-    'Rio de Janeiro', 'São Gonçalo', 'Duque de Caxias', 'Nova Iguaçu',
-    // ... todas as principais cidades
-  ],
-  // ... todos os estados com suas respectivas cidades
-};
-
-// Componente com seleção dinâmica
-export default function Location({ data, updateData }: LocationProps) {
-  const [selectedState, setSelectedState] = useState(data.state);
-  const availableCities = selectedState ? getCitiesByState(selectedState) : [];
-
-  return (
-    <div className="space-y-6">
-      <Select 
-        value={selectedState} 
-        onValueChange={(value) => {
-          setSelectedState(value);
-          updateData({ state: value, city: '' }); // Limpa cidade ao mudar estado
-        }}
-      >
-        {/* Lista de estados */}
-      </Select>
-      
-      <Select 
-        value={data.city} 
-        onValueChange={(value) => updateData({ city: value })}
-        disabled={!selectedState}
-      >
-        {/* Lista de cidades filtradas pelo estado */}
-      </Select>
-    </div>
-  );
-}
-```
-
-### 4. Correção dos Cálculos Metabólicos
-
-**Problema Identificado:**
-```typescript
-// PROBLEMA: GET calculado incorretamente
-export function calculateGET(tmb: number, activityFactor: number): number {
-  return tmb + activityFactor; // ERRO: Deveria ser multiplicação
-}
-```
-
-**Solução Implementada:**
-```typescript
-// SOLUÇÃO: Fórmula correta para GET
-export function calculateGET(tmb: number, activityFactor: number): number {
-  return tmb * activityFactor; // Multiplicação correta
-}
-
-// Implementação completa dos cálculos metabólicos
-export function calculateMetabolics(profile: UserProfile, age: number): MetabolicCalculations {
-  const tmb = calculateTMB(profile.currentWeight, profile.height, age, profile.gender);
-  const get = calculateGET(tmb, profile.activityFactor);
-  const dailyCalories = calculateDailyCalories(get, profile.objective, profile.intensity);
-  const waterIntake = calculateWaterIntake(profile.currentWeight);
-
-  return { tmb, get, dailyCalories, waterIntake };
-}
-```
-
-### 5. Precisão Absoluta nos Macronutrientes
-
-**Problema Identificado:**
-```typescript
-// PROBLEMA: Arredondamentos causavam imprecisão
-const proteinGrams = Math.round(proteinCalories / 4);
-const carbsGrams = Math.round(carbsCalories / 4);
-const fatsGrams = Math.round(fatsCalories / 9);
-// Soma das calorias não batia com o total esperado
-```
-
-**Solução Final Implementada:**
-```typescript
-// SOLUÇÃO: Algoritmo com precisão absoluta
-export function calculateMacronutrients(dailyCalories: number, profile: UserProfile): MacronutrientData {
-  const macroPercentages = profile.customMacros || getDefaultMacroPercentages(profile.objective);
-
-  // Calcula calorias exatas para cada macro
-  const exactProteinCalories = (dailyCalories * macroPercentages.protein) / 100;
-  const exactCarbsCalories = (dailyCalories * macroPercentages.carbs) / 100;
-  const exactFatsCalories = (dailyCalories * macroPercentages.fats) / 100;
-
-  // Calcula gramas com precisão de 1 casa decimal
-  const preciseProteinGrams = Math.round(exactProteinCalories / 4 * 10) / 10;
-  const preciseCarbsGrams = Math.round(exactCarbsCalories / 4 * 10) / 10;
-  const preciseFatsGrams = Math.round(exactFatsCalories / 9 * 10) / 10;
-
-  // Recalcula calorias a partir dos gramas precisos
-  const calculatedProteinCalories = Math.round(preciseProteinGrams * 4);
-  const calculatedFatsCalories = Math.round(preciseFatsGrams * 9);
-  const calculatedCarbsCalories = dailyCalories - calculatedProteinCalories - calculatedFatsCalories;
-
-  // Ajusta carboidratos para garantir soma exata
-  const finalCarbsGrams = Math.round(calculatedCarbsCalories / 4 * 10) / 10;
-
-  return {
-    protein: { grams: preciseProteinGrams, calories: calculatedProteinCalories, percentage: macroPercentages.protein },
-    carbs: { grams: finalCarbsGrams, calories: calculatedCarbsCalories, percentage: macroPercentages.carbs },
-    fats: { grams: preciseFatsGrams, calories: calculatedFatsCalories, percentage: macroPercentages.fats }
-  };
-}
-```
-
-### 6. Sistema de Validação em Tempo Real
-
-**Implementação:**
-```typescript
-// Dashboard com validação dupla dos cálculos
-const isValidMacroCalc = validateMacroCalculation(macronutrients, calculations.dailyCalories);
-const totalMacroCalories = macronutrients.protein.calories + macronutrients.carbs.calories + macronutrients.fats.calories;
-
-// Validação adicional para gramas
-const proteinCalFromGrams = Math.round(macronutrients.protein.grams * 4);
-const carbsCalFromGrams = Math.round(macronutrients.carbs.grams * 4);
-const fatsCalFromGrams = Math.round(macronutrients.fats.grams * 9);
-const totalCalFromGrams = proteinCalFromGrams + carbsCalFromGrams + fatsCalFromGrams;
-const gramsCalculationValid = totalCalFromGrams === calculations.dailyCalories;
-
-// Indicadores visuais no UI
-<div className="space-y-1 text-xs mb-2">
-  <div className="flex items-center justify-between">
-    <span className="text-text-secondary">Soma dos Macros:</span>
-    <span className={`font-medium ${isValidMacroCalc ? 'text-green-400' : 'text-red-400'}`}>
-      {totalMacroCalories.toLocaleString()} kcal {isValidMacroCalc ? ' ✓' : ' ⚠️'}
-    </span>
-  </div>
-  <div className="flex items-center justify-between">
-    <span className="text-text-secondary">Validação Gramas:</span>
-    <span className={`font-medium ${gramsCalculationValid ? 'text-green-400' : 'text-red-400'}`}>
-      {totalCalFromGrams.toLocaleString()} kcal {gramsCalculationValid ? ' ✓' : ' ⚠️'}
-    </span>
-  </div>
-</div>
-```
-
-## Tecnologias e Bibliotecas Utilizadas
-
-### Frontend
-```json
-{
-  "react": "^18.x",
-  "typescript": "^5.x",
-  "vite": "^5.x",
-  "wouter": "^3.x",
-  "@tanstack/react-query": "^5.x",
-  "tailwindcss": "^3.x",
-  "@radix-ui/react-*": "^1.x",
-  "recharts": "^2.x",
-  "lucide-react": "^0.x",
-  "react-hook-form": "^7.x",
-  "zod": "^3.x"
-}
-```
-
-### Backend
-```json
-{
-  "express": "^4.x",
-  "drizzle-orm": "^0.x",
-  "@neondatabase/serverless": "^0.x",
-  "passport": "^0.x",
-  "openid-client": "^5.x",
-  "express-session": "^1.x",
-  "connect-pg-simple": "^9.x"
-}
-```
-
-## Fluxo de Dados Implementado
-
-1. **Autenticação**: Replit Auth → Express Session → PostgreSQL Storage
-2. **Perfil do Usuário**: Formulário Anamnesis → Validação Zod → Database Storage
-3. **Cálculos Metabólicos**: Dados do Perfil → Fórmulas Científicas → Resultados Precisos
-4. **Macronutrientes**: Percentuais + Calorias Diárias → Algoritmo de Precisão → Gramas e Calorias Exatas
-5. **Visualização**: Dados Calculados → Gráficos Recharts → Dashboard Responsivo
-
-## Principais Desafios Superados
-
-1. **Hooks Condicionais**: Reestruturação da arquitetura de componentes
-2. **Precisão de Cálculos**: Implementação de algoritmos matematicamente exatos
-3. **Localização Brasileira**: Sistema completo com estados e municípios
-4. **Validação em Tempo Real**: Verificação dupla de todos os cálculos
-5. **UX/UI Moderna**: Interface responsiva com feedback visual imediato
-
-## Resultados Alcançados
-
-- ✅ Sistema de autenticação robusto e funcional
-- ✅ Cálculos metabólicos 100% precisos e cientificamente corretos
-- ✅ Interface moderna e responsiva
-- ✅ Validação em tempo real de todos os dados
-- ✅ Sistema completo de localização brasileira
-- ✅ Arquitetura escalável e bem documentada
-
-## Próximos Passos Sugeridos
-
-1. Implementação de histórico de peso/progresso
-2. Sistema de recomendações alimentares
-3. Integração com APIs de alimentos
-4. Notificações e lembretes
-5. Relatórios em PDF exportáveis
-6. Sistema de metas e conquistas
+### Tecnologias Principais
+- **Frontend**: React 18 + TypeScript + Vite
+- **Backend**: Node.js + Express + TypeScript
+- **Database**: PostgreSQL (Neon Serverless)
+- **ORM**: Drizzle ORM
+- **UI/UX**: Tailwind CSS + Shadcn/UI + Radix UI
+- **Autenticação**: Sistema customizado com hash de senhas
+- **Estado**: TanStack Query (React Query)
 
 ---
 
-**Data de Criação**: 25 de junho de 2025  
-**Desenvolvedor**: Replit Agent  
-**Versão**: 1.0.0  
+## Funcionalidades Desenvolvidas
+
+### 1. Sistema de Autenticação Completo
+
+**Implementação:**
+```typescript
+// server/auth.ts
+export async function hashPassword(password: string): Promise<string> {
+  const salt = randomBytes(16).toString("hex");
+  const buf = (await scryptAsync(password, salt, 64)) as Buffer;
+  return `${buf.toString("hex")}.${salt}`;
+}
+
+export async function comparePasswords(supplied: string, stored: string): Promise<boolean> {
+  const [hashed, salt] = stored.split(".");
+  const hashedBuf = Buffer.from(hashed, "hex");
+  const suppliedBuf = (await scryptAsync(supplied, salt, 64)) as Buffer;
+  return timingSafeEqual(hashedBuf, suppliedBuf);
+}
+```
+
+**Funcionalidades:**
+- Sistema de login/registro com validação robusta
+- Hash seguro de senhas usando crypto.scrypt
+- Sessões persistentes no PostgreSQL
+- Controle de acesso baseado em roles (user, admin, superadmin)
+- Middlewares de autenticação e autorização
+
+### 2. Sistema de Anamnese Abrangente (7 Etapas)
+
+**Estrutura do Schema:**
+```typescript
+// shared/schema.ts
+export const anamnesis = pgTable("anamnesis", {
+  id: varchar("id").primaryKey().notNull(),
+  userId: varchar("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  fullName: varchar("full_name").notNull(),
+  birthDate: date("birth_date").notNull(),
+  height: integer("height").notNull(),
+  gender: varchar("gender").notNull(),
+  currentWeight: real("current_weight").notNull(),
+  goalWeight: real("goal_weight").notNull(),
+  objective: varchar("objective").notNull(),
+  intensity: varchar("intensity").notNull(),
+  activityFactor: real("activity_factor").notNull(),
+  country: varchar("country").notNull(),
+  state: varchar("state").notNull(),
+  city: varchar("city").notNull(),
+  phone: varchar("phone"),
+  mealsPerDay: integer("meals_per_day"),
+  dietaryRestrictions: text("dietary_restrictions"),
+  allergies: text("allergies"),
+  foodAversions: text("food_aversions"),
+  medicalConditions: text("medical_conditions"),
+  customMacros: jsonb("custom_macros"),
+  isActive: boolean("is_active").default(false),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+```
+
+**Etapas da Anamnese:**
+1. **Dados Pessoais**: Nome completo, data de nascimento
+2. **Dados Físicos**: Altura, peso atual, peso meta
+3. **Objetivos**: Emagrecimento, hipertrofia ou manutenção
+4. **Intensidade**: Baixa, moderada ou alta
+5. **Atividade Física**: Coeficiente de atividade física (CAF)
+6. **Localização**: País, estado e cidade (sistema brasileiro completo)
+7. **Dados Complementares**: Telefone, refeições/dia, restrições, alergias, aversões, condições médicas
+
+### 3. Cálculos Metabólicos Precisos
+
+**Implementação dos Cálculos:**
+```typescript
+// client/src/lib/calculations.ts
+export function calculateTMB(weight: number, height: number, age: number, gender: string): number {
+  if (gender === 'masculino') {
+    return customRound((10 * weight) + (6.25 * height) - (5 * age) + 5);
+  } else {
+    return customRound((10 * weight) + (6.25 * height) - (5 * age) - 161);
+  }
+}
+
+export function calculateGET(tmb: number, activityFactor: number): number {
+  const result = tmb * activityFactor;
+  // Regra customizada: arredondar para cima apenas se decimal >= 0.5
+  return result % 1 >= 0.5 ? Math.ceil(result) : Math.floor(result);
+}
+
+export function calculateDailyCalories(get: number, objective: string, intensity: string): number {
+  let multiplier = 1;
+  
+  if (objective === 'emagrecimento') {
+    multiplier = intensity === 'baixa' ? 0.85 : intensity === 'moderada' ? 0.77 : 0.69;
+  } else if (objective === 'hipertrofia') {
+    multiplier = intensity === 'baixa' ? 1.05 : intensity === 'moderada' ? 1.13 : 1.21;
+  }
+  
+  return customRound(get * multiplier);
+}
+```
+
+**Funcionalidades:**
+- **TMB**: Equação Mifflin-St Jeor para taxa metabólica basal
+- **GET**: Gasto energético total com fator de atividade
+- **Calorias Diárias**: Ajuste baseado em objetivo e intensidade
+- **Macronutrientes**: Distribuição personalizada de proteínas, carboidratos e gorduras
+- **Hidratação**: Cálculo de ingestão hídrica baseado no peso
+
+### 4. Sistema de Sincronização Anamnese-Perfil
+
+**Problema Identificado:**
+Os dados da anamnese não estavam sendo automaticamente sincronizados com o perfil do usuário, causando inconsistências.
+
+**Solução Implementada:**
+```typescript
+// server/storage.ts
+async syncAnamnesisToProfile(userId: string, anamnesisData: Anamnesis): Promise<UserProfile> {
+  const existingProfile = await this.getUserProfile(userId);
+  
+  const profileData = {
+    userId,
+    fullName: anamnesisData.fullName,
+    birthDate: anamnesisData.birthDate,
+    height: parseInt(anamnesisData.height.toString()),
+    gender: anamnesisData.gender,
+    currentWeight: anamnesisData.currentWeight,
+    goalWeight: anamnesisData.goalWeight,
+    objective: anamnesisData.objective,
+    intensity: anamnesisData.intensity,
+    activityFactor: anamnesisData.activityFactor,
+    country: anamnesisData.country,
+    state: anamnesisData.state,
+    city: anamnesisData.city,
+    phone: anamnesisData.phone,
+    mealsPerDay: anamnesisData.mealsPerDay,
+    dietaryRestrictions: anamnesisData.dietaryRestrictions,
+    allergies: anamnesisData.allergies,
+    foodAversions: anamnesisData.foodAversions,
+    medicalConditions: anamnesisData.medicalConditions,
+  };
+
+  if (existingProfile) {
+    return await this.updateUserProfile(userId, profileData);
+  } else {
+    return await this.createUserProfile(profileData);
+  }
+}
+
+async createAnamnesis(anamnesisData: InsertAnamnesis): Promise<Anamnesis> {
+  // ... código de criação da anamnesis ...
+  
+  // Sincronização automática
+  await this.syncAnamnesisToProfile(anamnesisData.userId, newAnamnesis);
+  
+  return newAnamnesis;
+}
+```
+
+### 5. Interface de Usuário Moderna
+
+**Design System:**
+- **Tema**: Escuro com acentos em verde esmeralda
+- **Efeitos**: Glass morphism, backdrop blur, gradientes
+- **Responsividade**: Mobile-first design
+- **Animações**: Transições suaves e indicadores de progresso
+
+**Componentes Principais:**
+```typescript
+// Exemplo: Card com glass morphism
+<Card className="glass-card border-emerald-400/20 backdrop-blur-xl bg-slate-900/40">
+  <CardHeader>
+    <CardTitle className="text-white flex items-center">
+      <Icon className="h-5 w-5 mr-2 text-emerald-400" />
+      Título
+    </CardTitle>
+  </CardHeader>
+  <CardContent className="p-6">
+    {/* Conteúdo */}
+  </CardContent>
+</Card>
+```
+
+### 6. Sistema Administrativo
+
+**Funcionalidades do Admin Panel:**
+```typescript
+// Endpoints administrativos
+app.get('/api/admin/users', requireAdmin, async (req: any, res) => {
+  const users = await storage.getAllUsers();
+  res.json(users);
+});
+
+app.put('/api/admin/users/:id/role', requireSuperAdmin, async (req: any, res) => {
+  const { id } = req.params;
+  const { role } = req.body;
+  const updatedUser = await storage.updateUserRole(id, role);
+  res.json(updatedUser);
+});
+```
+
+**Recursos:**
+- Gestão completa de usuários
+- Estatísticas do sistema
+- Controle de roles e permissões
+- Visualização de dados agregados
+
+---
+
+## Problemas Identificados e Soluções
+
+### 1. **Problema: Dados da Anamnese Não Apareciam no Perfil**
+
+**Descrição:**
+Usuários completavam a anamnese mas as informações não eram exibidas na página de perfil.
+
+**Causa Raiz:**
+- A página de perfil tentava acessar dados da anamnesis diretamente
+- O perfil do usuário existia mas estava vazio dos dados da anamnesis
+- Não havia sincronização automática entre anamnesis e perfil
+
+**Solução Implementada:**
+
+1. **Sincronização Manual Imediata (Correção de Dados Existentes):**
+```sql
+UPDATE user_profiles 
+SET 
+  current_weight = 115,
+  goal_weight = 100,
+  objective = 'emagrecimento',
+  intensity = 'moderado',
+  activity_factor = 1.2,
+  phone = '5587981633477',
+  meals_per_day = 6,
+  dietary_restrictions = 'Pimenta',
+  allergies = 'Não',
+  food_aversions = 'Pimenta',
+  medical_conditions = 'Nenhuma',
+  updated_at = CURRENT_TIMESTAMP
+WHERE user_id = '784b539d-91dd-4bb1-b94f-04abac3b94c9';
+```
+
+2. **Sincronização Automática (Solução Permanente):**
+```typescript
+// Adicionado ao createAnamnesis
+await this.syncAnamnesisToProfile(anamnesisData.userId, newAnamnesis);
+```
+
+3. **Atualização do Frontend:**
+```typescript
+// Antes (incorreto)
+<p>{(anamnesis as any)?.currentWeight || 'Não definido'} kg</p>
+
+// Depois (correto)
+<p>{profile.currentWeight || 'Não definido'} kg</p>
+```
+
+### 2. **Problema: Inconsistência na Exibição de Cores dos Dropdowns**
+
+**Descrição:**
+Dropdowns mostravam cores laranja em vez do tema verde esmeralda do sistema.
+
+**Solução:**
+```typescript
+// Antes
+<SelectItem value="6" className="data-[state=checked]:bg-orange-500">
+
+// Depois
+<SelectItem 
+  value="6" 
+  className="data-[state=checked]:bg-emerald-500 data-[highlighted]:bg-emerald-500/20 focus:bg-emerald-500/20"
+>
+```
+
+### 3. **Problema: Referências Órfãs no Código**
+
+**Descrição:**
+Página de perfil continha importações e referências a hooks que não existiam mais.
+
+**Solução:**
+```typescript
+// Removido
+import { useAnamnesis } from "@/hooks/useAnamnesis";
+const { activeAnamnesis: anamnesis, isLoading: anamnesisLoading } = useAnamnesis();
+
+// Mantido apenas o necessário
+const { data: profile, isLoading: profileLoading } = useQuery<UserProfile>({
+  queryKey: ["/api/profile"],
+  retry: false,
+});
+```
+
+### 4. **Problema: Falta de Endpoint para Sincronização Manual**
+
+**Descrição:**
+Não havia forma de re-sincronizar dados em casos de inconsistência futura.
+
+**Solução:**
+```typescript
+// Novo endpoint adicionado
+app.post('/api/profile/sync', isAuthenticated, async (req: any, res) => {
+  try {
+    const userId = req.session.userId;
+    const activeAnamnesis = await storage.getActiveAnamnesis(userId);
+    
+    if (!activeAnamnesis) {
+      return res.status(404).json({ message: "No active anamnesis found" });
+    }
+    
+    const syncedProfile = await storage.syncAnamnesisToProfile(userId, activeAnamnesis);
+    
+    res.json({
+      message: "Profile synced successfully",
+      profile: syncedProfile
+    });
+  } catch (error) {
+    console.error("Error syncing profile:", error);
+    res.status(500).json({ message: "Failed to sync profile" });
+  }
+});
+```
+
+---
+
+## Fluxo de Dados Completo
+
+### 1. Registro e Autenticação
+```
+Usuário → Página de Login → Validação → Criação de Sessão → Redirecionamento
+```
+
+### 2. Primeira Configuração (Novo Usuário)
+```
+Login → Verificação de Anamnesis → Redirecionamento para /anamnesis → 7 Etapas → Criação Automática → Sincronização com Perfil → Dashboard
+```
+
+### 3. Usuário Existente
+```
+Login → Verificação de Anamnesis → Dashboard Direto (dados já sincronizados)
+```
+
+### 4. Fluxo de Sincronização
+```typescript
+// Automático na criação
+POST /api/anamneses → storage.createAnamnesis() → syncAnamnesisToProfile() → Profile Updated
+
+// Manual quando necessário
+POST /api/profile/sync → getActiveAnamnesis() → syncAnamnesisToProfile() → Profile Updated
+```
+
+---
+
+## Estrutura de Dados
+
+### Anamnesis Schema
+```typescript
+interface Anamnesis {
+  id: string;
+  userId: string;
+  fullName: string;
+  birthDate: string;
+  height: number;
+  gender: string;
+  currentWeight: number;
+  goalWeight: number;
+  objective: string;
+  intensity: string;
+  activityFactor: number;
+  country: string;
+  state: string;
+  city: string;
+  phone?: string;
+  mealsPerDay?: number;
+  dietaryRestrictions?: string;
+  allergies?: string;
+  foodAversions?: string;
+  medicalConditions?: string;
+  customMacros?: any;
+  isActive: boolean;
+  createdAt: Date;
+  updatedAt: Date;
+}
+```
+
+### UserProfile Schema
+```typescript
+interface UserProfile {
+  id: string;
+  userId: string;
+  fullName?: string;
+  birthDate?: string;
+  height?: number;
+  gender?: string;
+  currentWeight?: number;
+  goalWeight?: number;
+  objective?: string;
+  intensity?: string;
+  activityFactor?: number;
+  country?: string;
+  state?: string;
+  city?: string;
+  phone?: string;
+  mealsPerDay?: number;
+  dietaryRestrictions?: string;
+  allergies?: string;
+  foodAversions?: string;
+  medicalConditions?: string;
+  createdAt: Date;
+  updatedAt: Date;
+}
+```
+
+---
+
+## Testes e Validação
+
+### Cenários Testados
+
+1. **Novo Usuário:**
+   - Registro → Anamnesis → Sincronização → Dashboard ✅
+   - Dados corretos no perfil ✅
+   - Cálculos metabólicos precisos ✅
+
+2. **Usuário Existente:**
+   - Login → Dashboard direto ✅
+   - Dados sincronizados mantidos ✅
+
+3. **Atualização de Anamnesis:**
+   - Mudança de dados → Sincronização automática ✅
+   - Perfil atualizado imediatamente ✅
+
+4. **Admin Panel:**
+   - Gestão de usuários funcionando ✅
+   - Estatísticas corretas ✅
+   - Controles de permissão ativos ✅
+
+---
+
+## Arquitetura Final
+
+### Backend Structure
+```
+server/
+├── auth.ts          # Autenticação e autorização
+├── db.ts           # Configuração do banco
+├── routes.ts       # Endpoints da API
+├── storage.ts      # Camada de dados
+└── index.ts        # Servidor principal
+```
+
+### Frontend Structure
+```
+client/src/
+├── components/     # Componentes reutilizáveis
+├── hooks/         # Hooks customizados
+├── lib/           # Utilitários e helpers
+├── pages/         # Páginas da aplicação
+└── data/          # Dados estáticos
+```
+
+### Database Tables
+- `users` - Dados básicos de usuário e autenticação
+- `user_profiles` - Perfil sincronizado com anamnesis
+- `anamnesis` - Dados completos de saúde e fitness
+- `sessions` - Sessões de usuário
+
+---
+
+## Conclusão
+
+O projeto MetaFit foi desenvolvido com sucesso, implementando um sistema robusto de gestão de saúde e fitness. Os principais desafios foram resolvidos através de:
+
+1. **Sincronização Automática**: Garantindo consistência entre anamnesis e perfil
+2. **Validação Rigorosa**: Usando Zod para validação de dados em tempo real
+3. **Interface Responsiva**: Design adaptável para todos os dispositivos
+4. **Segurança**: Autenticação segura com hash de senhas e controle de sessões
+5. **Escalabilidade**: Arquitetura modular preparada para crescimento
+
+O sistema está pronto para produção e atende a todos os requisitos funcionais estabelecidos.

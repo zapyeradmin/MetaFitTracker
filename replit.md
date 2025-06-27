@@ -263,6 +263,9 @@ MetaFit is a comprehensive fitness and nutrition application that provides perso
 - June 27, 2025 - Updated createAnamnesis to automatically sync data to user profile
 - June 27, 2025 - Added PUT endpoint for updating anamnesis with profile sync
 - June 27, 2025 - Enhanced activate anamnesis endpoint to sync data when switching active anamnesis
+- June 27, 2025 - Garantida sincronização automática completa: novos usuários têm perfil criado/atualizado automaticamente ao completar anamnesis
+- June 27, 2025 - Fluxo validado: anamnesis → sincronização automática → redirecionamento para Dashboard
+- June 27, 2025 - Integração frontend-backend completa para exibição de dados sincronizados na página de perfil
 
 ## User Preferences
 
