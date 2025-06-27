@@ -37,16 +37,22 @@ function AuthenticatedRouter() {
   return (
     <Switch>
       <Route path="/anamnesis" component={Anamnesis} />
-      <Route path="/">
+      <Route path="/profile">
         <DashboardLayout>
-          <Switch>
-            <Route path="/" component={Dashboard} />
-            <Route path="/profile" component={Profile} />
-            <Route path="/admin" component={AdminPanel} />
-            <Route component={NotFound} />
-          </Switch>
+          <Profile />
         </DashboardLayout>
       </Route>
+      <Route path="/admin">
+        <DashboardLayout>
+          <AdminPanel />
+        </DashboardLayout>
+      </Route>
+      <Route path="/">
+        <DashboardLayout>
+          <Dashboard />
+        </DashboardLayout>
+      </Route>
+      <Route component={NotFound} />
     </Switch>
   );
 }
