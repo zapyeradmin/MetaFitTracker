@@ -246,28 +246,28 @@ export default function Anamnesis() {
         </div>
 
         {/* Main Content */}
-        <div className="flex-1 p-6">
-          <div className="max-w-4xl mx-auto">
+        <div className="flex-1 p-4 sm:p-6">
+          <div className="w-full max-w-4xl mx-auto">
             <Card className="glass-card border-emerald-400/20 backdrop-blur-xl bg-slate-900/40">
-              <CardHeader className="pb-6">
-                <CardTitle className="text-2xl font-[Poppins] text-center text-white">
+              <CardHeader className="pb-4 sm:pb-6">
+                <CardTitle className="text-xl sm:text-2xl font-[Poppins] text-center text-white">
                   {stepTitles[currentStep - 1]}
                 </CardTitle>
               </CardHeader>
-              <CardContent className="space-y-6">
+              <CardContent className="space-y-4 sm:space-y-6">
                 {getStepComponent()}
               </CardContent>
             </Card>
 
             {/* Navigation */}
-            <div className="flex justify-between mt-8">
+            <div className="flex flex-col sm:flex-row justify-between gap-4 sm:gap-0 mt-6 sm:mt-8">
               <Button
                 onClick={previousStep}
                 disabled={currentStep === 1}
                 size="lg"
-                className="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-semibold px-8 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full sm:w-auto bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-semibold px-6 sm:px-8 disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                <ArrowLeft className="w-5 h-5 mr-2" />
+                <ArrowLeft className="w-4 sm:w-5 h-4 sm:h-5 mr-2" />
                 Anterior
               </Button>
 
@@ -276,17 +276,19 @@ export default function Anamnesis() {
                   onClick={finishAnamnesis}
                   disabled={saveAnamnesisMutation.isPending || !validateCurrentStep()}
                   size="lg"
-                  className="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-semibold px-8 disabled:opacity-50"
+                  className="w-full sm:w-auto bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-semibold px-6 sm:px-8 disabled:opacity-50"
                 >
                   {saveAnamnesisMutation.isPending ? (
                     <>
-                      <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin mr-2" />
-                      Finalizando...
+                      <div className="w-4 sm:w-5 h-4 sm:h-5 border-2 border-white border-t-transparent rounded-full animate-spin mr-2" />
+                      <span className="hidden sm:inline">Finalizando...</span>
+                      <span className="sm:hidden">Salvando...</span>
                     </>
                   ) : (
                     <>
-                      <Check className="w-5 h-5 mr-2" />
-                      Finalizar Anamnesis
+                      <Check className="w-4 sm:w-5 h-4 sm:h-5 mr-2" />
+                      <span className="hidden sm:inline">Finalizar Anamnesis</span>
+                      <span className="sm:hidden">Finalizar</span>
                     </>
                   )}
                 </Button>
@@ -295,10 +297,10 @@ export default function Anamnesis() {
                   onClick={nextStep}
                   disabled={!validateCurrentStep()}
                   size="lg"
-                  className="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-semibold px-8 disabled:opacity-50"
+                  className="w-full sm:w-auto bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-semibold px-6 sm:px-8 disabled:opacity-50"
                 >
                   Próximo Passo
-                  <ArrowRight className="w-5 h-5 ml-2" />
+                  <ArrowRight className="w-4 sm:w-5 h-4 sm:h-5 ml-2" />
                 </Button>
               )}
             </div>

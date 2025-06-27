@@ -170,6 +170,12 @@ MetaFit is a comprehensive fitness and nutrition application that provides perso
 - June 27, 2025 - Updated authentication logic to check for active anamnesis instead of profile data
 - June 27, 2025 - Created useAnamnesis hook to replace useProfile for proper data architecture alignment
 - June 27, 2025 - Guaranteed that all users completing anamnesis are redirected to Dashboard regardless of entry point
+- June 27, 2025 - Implemented comprehensive mobile responsiveness improvements across all major pages
+- June 27, 2025 - Enhanced Dashboard cards with responsive text sizes (2xl/3xl) and padding (p-4/p-6)
+- June 27, 2025 - Improved MetaDados page header with responsive typography and full-width mobile button
+- June 27, 2025 - Optimized Anamnesis page for mobile with responsive header, flexible navigation buttons, and adaptive text labels
+- June 27, 2025 - Updated navigation buttons across all forms to use responsive sizing and full-width on mobile devices
+- June 27, 2025 - Applied consistent mobile-first design patterns with sm: breakpoints throughout the application
 
 ## User Preferences
 
