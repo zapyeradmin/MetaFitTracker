@@ -119,9 +119,9 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
               </div>
             )}
             
-            {/* Notification Bell */}
-            <div className="mb-4 flex justify-center">
-              <NotificationBell />
+            {/* Notifications */}
+            <div className="mb-4">
+              <NotificationBell open={open} />
             </div>
             
             <button

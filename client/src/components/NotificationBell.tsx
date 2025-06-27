@@ -1,11 +1,16 @@
 import { useState } from "react";
-import { Bell } from "lucide-react";
+import { Bell, BellRing } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useNotifications } from "@/hooks/useNotifications";
 import NotificationCenter from "./NotificationCenter";
+import { motion } from "framer-motion";
 
-export default function NotificationBell() {
+interface NotificationBellProps {
+  open?: boolean;
+}
+
+export default function NotificationBell({ open = true }: NotificationBellProps) {
   const [showNotifications, setShowNotifications] = useState(false);
   const { unreadCount } = useNotifications();
 
@@ -13,18 +18,87 @@ export default function NotificationBell() {
     <>
       <Button
         variant="ghost"
-        size="sm"
         onClick={() => setShowNotifications(true)}
-        className="relative p-2 text-slate-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-all duration-200"
+        className="flex items-center gap-3 group/notification py-3 px-3 rounded-lg hover:bg-emerald-500/10 transition-all duration-200 cursor-pointer border border-transparent hover:border-emerald-500/20 w-full"
       >
-        <Bell className="w-5 h-5" />
-        {unreadCount > 0 && (
-          <Badge 
-            className="absolute -top-1 -right-1 h-5 w-5 p-0 flex items-center justify-center bg-emerald-500 text-white text-xs font-bold border-2 border-slate-900"
-          >
-            {unreadCount > 9 ? '9+' : unreadCount}
-          </Badge>
-        )}
+        <div className="relative">
+          {unreadCount > 0 ? (
+            <motion.div
+              animate={{ 
+                rotate: [0, 15, -15, 0],
+                scale: [1, 1.1, 1]
+              }}
+              transition={{ 
+                duration: 0.6, 
+                repeat: Infinity, 
+                repeatDelay: 2,
+                ease: "easeInOut"
+              }}
+              className="relative"
+            >
+              <BellRing className="h-5 w-5 flex-shrink-0 text-emerald-400 group-hover/notification:text-emerald-300 transition-colors drop-shadow-lg" />
+              {/* Pulse effect */}
+              <motion.div
+                animate={{ 
+                  scale: [1, 1.4, 1],
+                  opacity: [0.7, 0, 0.7]
+                }}
+                transition={{
+                  duration: 2,
+                  repeat: Infinity,
+                  ease: "easeInOut"
+                }}
+                className="absolute inset-0 rounded-full bg-emerald-400/30"
+              />
+            </motion.div>
+          ) : (
+            <Bell className="h-5 w-5 flex-shrink-0 text-slate-400 group-hover/notification:text-emerald-400 transition-colors" />
+          )}
+          
+          {unreadCount > 0 && (
+            <motion.div
+              initial={{ scale: 0, opacity: 0 }}
+              animate={{ 
+                scale: 1, 
+                opacity: 1,
+              }}
+              transition={{ 
+                type: "spring", 
+                stiffness: 400, 
+                damping: 25,
+                delay: 0.1
+              }}
+              className="absolute -top-2 -right-2"
+            >
+              <motion.div
+                animate={{ 
+                  scale: [1, 1.2, 1],
+                }}
+                transition={{
+                  duration: 1.5,
+                  repeat: Infinity,
+                  ease: "easeInOut"
+                }}
+              >
+                <Badge 
+                  className="h-6 w-6 p-0 flex items-center justify-center bg-gradient-to-r from-emerald-500 via-emerald-400 to-teal-500 text-white text-xs font-bold border-2 border-slate-900 shadow-xl rounded-full animate-pulse"
+                >
+                  {unreadCount > 9 ? '9+' : unreadCount}
+                </Badge>
+              </motion.div>
+            </motion.div>
+          )}
+        </div>
+        
+        <motion.span
+          animate={{
+            display: open ? "inline-block" : "none",
+            opacity: open ? 1 : 0,
+          }}
+          className="text-slate-200 group-hover/notification:text-emerald-300 text-sm group-hover/notification:translate-x-1 transition duration-200 whitespace-pre inline-block !p-0 !m-0 font-medium"
+        >
+          Notificações
+        </motion.span>
       </Button>
 
       <NotificationCenter 
