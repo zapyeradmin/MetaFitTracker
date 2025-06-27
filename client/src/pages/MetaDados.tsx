@@ -69,259 +69,227 @@ export default function MetaDados() {
     },
   });
 
-  const getObjectiveBadgeClass = (objective: string) => {
+  const getObjectiveBadgeColor = (objective: string) => {
     switch (objective) {
-      case 'Emagrecimento': return 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30';
-      case 'Hipertrofia': return 'bg-emerald-600/20 text-emerald-200 border-emerald-600/30';
-      case 'Manutenção': return 'bg-teal-500/20 text-teal-300 border-teal-500/30';
-      default: return 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30';
+      case 'Emagrecimento': return 'bg-red-100 text-red-800 border-red-200';
+      case 'Hipertrofia': return 'bg-blue-100 text-blue-800 border-blue-200';
+      case 'Manutenção': return 'bg-green-100 text-green-800 border-green-200';
+      default: return 'bg-gray-100 text-gray-800 border-gray-200';
     }
   };
 
-  const getIntensityBadgeClass = (intensity: string) => {
+  const getIntensityBadgeColor = (intensity: string) => {
     switch (intensity) {
-      case 'Baixa': return 'bg-emerald-400/20 text-emerald-200 border-emerald-400/30';
-      case 'Moderada': return 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30';
-      case 'Alta': return 'bg-emerald-600/20 text-emerald-400 border-emerald-600/30';
-      default: return 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30';
+      case 'Baixa': return 'bg-yellow-100 text-yellow-800 border-yellow-200';
+      case 'Moderada': return 'bg-orange-100 text-orange-800 border-orange-200';
+      case 'Alta': return 'bg-red-100 text-red-800 border-red-200';
+      default: return 'bg-gray-100 text-gray-800 border-gray-200';
     }
   };
 
   return (
     <DashboardLayout>
-      <div className="min-h-screen w-full bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 relative">
-        {/* Background Effects */}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(16,185,129,0.15),transparent_60%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,rgba(16,185,129,0.1),transparent_60%)]" />
-        <div className="absolute inset-0 bg-[conic-gradient(from_90deg_at_50%_50%,transparent_0deg,rgba(16,185,129,0.03)_60deg,transparent_120deg)]" />
-        
-        {/* Content */}
-        <div className="relative z-10 w-full h-full">
-          <div className="px-6 py-8 max-w-none">
-            {/* Header */}
-            <div className="mb-8">
-              <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
-                <div className="flex-1">
-                  <h1 className="text-4xl lg:text-6xl font-bold font-[Poppins] bg-gradient-to-r from-white via-emerald-100 to-emerald-300 bg-clip-text text-transparent mb-4">
-                    Meta Dados
-                  </h1>
-                  <p className="text-slate-300 text-xl lg:text-2xl font-light max-w-2xl">
-                    Histórico completo das suas anamnesis com dados detalhados de saúde e fitness
-                  </p>
-                </div>
-                
-                <Button 
-                  onClick={() => setLocation('/anamnesis')}
-                  className="w-full lg:w-auto bg-gradient-to-r from-emerald-500 via-emerald-600 to-emerald-700 hover:from-emerald-600 hover:via-emerald-700 hover:to-emerald-800 text-white font-bold px-8 py-4 text-lg rounded-2xl backdrop-blur-sm border border-emerald-500/30 transition-all duration-300 hover:scale-105 shadow-xl shadow-emerald-500/25 hover:shadow-emerald-500/40"
-                >
-                  <Plus className="w-6 h-6 mr-3" />
-                  Nova Anamnesis
-                </Button>
-              </div>
-            </div>
+      <div className="container mx-auto p-6 space-y-8">
+        {/* Header */}
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+          <div>
+            <h1 className="text-3xl font-bold text-gray-900">Meta Dados</h1>
+            <p className="text-gray-600 mt-2">
+              Histórico completo das suas anamnesis com dados detalhados de saúde e fitness
+            </p>
+          </div>
+          
+          <Button 
+            onClick={() => setLocation('/anamnesis')}
+            className="w-full sm:w-auto"
+          >
+            <Plus className="w-4 h-4 mr-2" />
+            Nova Anamnesis
+          </Button>
+        </div>
 
-            {/* Anamneses List */}
-            {isLoading ? (
-              <div className="space-y-6">
-                {[...Array(3)].map((_, i) => (
-                  <Card key={i} className="backdrop-blur-xl bg-slate-900/60 border-emerald-500/30 hover:border-emerald-400/50 transition-all duration-300 shadow-2xl shadow-emerald-500/10">
-                    <CardContent className="p-8">
-                      <div className="animate-pulse">
-                        <div className="h-8 bg-emerald-700/30 rounded-xl mb-6"></div>
-                        <div className="h-6 bg-emerald-700/20 rounded-lg w-3/4 mb-4"></div>
-                        <div className="h-4 bg-emerald-700/20 rounded-lg w-1/2"></div>
-                      </div>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-            ) : anamneses.length === 0 ? (
-              <Card className="backdrop-blur-xl bg-slate-900/60 border-emerald-500/30 hover:border-emerald-400/50 transition-all duration-300 shadow-2xl shadow-emerald-500/10">
-                <CardContent className="p-16 text-center">
-                  <div className="text-6xl mb-6">📊</div>
-                  <h3 className="text-2xl font-bold text-emerald-300 mb-4">Nenhuma anamnesis encontrada</h3>
-                  <p className="text-slate-400 text-lg mb-8 max-w-md mx-auto">
-                    Você ainda não possui nenhuma anamnesis registrada. Crie a primeira para começar a acompanhar seus dados.
-                  </p>
-                  <Button 
-                    onClick={() => setLocation('/anamnesis')}
-                    className="bg-gradient-to-r from-emerald-500 via-emerald-600 to-emerald-700 hover:from-emerald-600 hover:via-emerald-700 hover:to-emerald-800 text-white font-bold px-8 py-4 text-lg rounded-xl backdrop-blur-sm border border-emerald-500/30 transition-all duration-300 hover:scale-105 shadow-xl shadow-emerald-500/25 hover:shadow-emerald-500/40"
-                  >
-                    <Plus className="w-5 h-5 mr-2" />
-                    Criar primeira anamnesis
-                  </Button>
+        {/* Anamneses List */}
+        {isLoading ? (
+          <div className="space-y-6">
+            {[...Array(3)].map((_, i) => (
+              <Card key={i}>
+                <CardContent className="p-6">
+                  <div className="animate-pulse">
+                    <div className="h-6 bg-gray-200 rounded w-1/4 mb-4"></div>
+                    <div className="h-4 bg-gray-200 rounded w-1/2 mb-2"></div>
+                    <div className="h-4 bg-gray-200 rounded w-1/3"></div>
+                  </div>
                 </CardContent>
               </Card>
-            ) : (
-              <div className="space-y-6">
-                {anamneses.map((anamnesis) => (
-                  <Card key={anamnesis.id} className="backdrop-blur-xl bg-slate-900/60 border-emerald-500/30 hover:border-emerald-400/50 transition-all duration-300 shadow-2xl shadow-emerald-500/10 hover:shadow-emerald-500/20">
-                    <CardContent className="p-8">
-                      <div className="flex flex-col lg:flex-row justify-between items-start gap-8">
-                        {/* Header */}
-                        <div className="flex-1">
-                          <div className="flex items-center gap-4 mb-6">
-                            <div className="w-14 h-14 rounded-full bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center">
-                              <User className="w-7 h-7 text-white" />
-                            </div>
-                            <div>
-                              <h3 className="text-2xl font-bold text-white mb-1">{anamnesis.fullName}</h3>
-                              <div className="flex items-center gap-2 text-emerald-300">
-                                <Calendar className="w-4 h-4" />
-                                <span className="text-sm">
-                                  Criada em {format(new Date(anamnesis.createdAt!), "dd 'de' MMMM 'de' yyyy", { locale: ptBR })}
-                                </span>
-                              </div>
-                            </div>
-                          </div>
-
-                          {/* Badge - Active Status */}
-                          {anamnesis.isActive && (
-                            <div className="mb-6">
-                              <Badge className="bg-emerald-500/20 text-emerald-300 border-emerald-500/30 px-3 py-1 text-sm font-semibold">
-                                <div className="w-2 h-2 bg-emerald-400 rounded-full mr-2 animate-pulse"></div>
-                                Ativa
-                              </Badge>
-                            </div>
-                          )}
-
-                          {/* Data Grid */}
-                          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                            {/* Personal Data Section */}
-                            <div className="space-y-4">
-                              <h4 className="text-emerald-300 font-bold text-lg mb-4 border-b border-emerald-500/30 pb-2">Dados Pessoais</h4>
-                              
-                              <div className="space-y-3">
-                                <div className="bg-slate-800/50 rounded-lg p-4 border border-slate-700/50">
-                                  <div className="flex items-center gap-3 mb-2">
-                                    <Calendar className="w-4 h-4 text-emerald-400" />
-                                    <span className="text-emerald-300 text-sm font-medium">Data de Nascimento</span>
-                                  </div>
-                                  <div className="text-white font-semibold">
-                                    {anamnesis.birthDate && format(new Date(anamnesis.birthDate), "dd/MM/yyyy")}
-                                  </div>
-                                </div>
-
-                                <div className="bg-slate-800/50 rounded-lg p-4 border border-slate-700/50">
-                                  <div className="flex items-center gap-3 mb-2">
-                                    <User className="w-4 h-4 text-emerald-400" />
-                                    <span className="text-emerald-300 text-sm font-medium">Gênero</span>
-                                  </div>
-                                  <div className="text-white font-semibold">{anamnesis.gender}</div>
-                                </div>
-
-                                <div className="bg-slate-800/50 rounded-lg p-4 border border-slate-700/50">
-                                  <div className="flex items-center gap-3 mb-2">
-                                    <Ruler className="w-4 h-4 text-emerald-400" />
-                                    <span className="text-emerald-300 text-sm font-medium">Altura</span>
-                                  </div>
-                                  <div className="text-white font-semibold">{anamnesis.height} cm</div>
-                                </div>
-                              </div>
-                            </div>
-
-                            {/* Goals & Targets Section */}
-                            <div className="space-y-4">
-                              <h4 className="text-emerald-300 font-bold text-lg mb-4 border-b border-emerald-500/30 pb-2">Objetivos & Metas</h4>
-                              
-                              <div className="space-y-3">
-                                <div className="bg-slate-800/50 rounded-lg p-4 border border-slate-700/50">
-                                  <div className="flex items-center gap-3 mb-2">
-                                    <Target className="w-4 h-4 text-emerald-400" />
-                                    <span className="text-emerald-300 text-sm font-medium">Objetivo</span>
-                                  </div>
-                                  <Badge className={getObjectiveBadgeClass(anamnesis.objective)}>
-                                    {anamnesis.objective}
-                                  </Badge>
-                                </div>
-
-                                <div className="bg-slate-800/50 rounded-lg p-4 border border-slate-700/50">
-                                  <div className="flex items-center gap-3 mb-2">
-                                    <Activity className="w-4 h-4 text-emerald-400" />
-                                    <span className="text-emerald-300 text-sm font-medium">Intensidade</span>
-                                  </div>
-                                  <Badge className={getIntensityBadgeClass(anamnesis.intensity)}>
-                                    {anamnesis.intensity}
-                                  </Badge>
-                                </div>
-
-                                <div className="bg-slate-800/50 rounded-lg p-4 border border-slate-700/50">
-                                  <div className="flex items-center gap-3 mb-2">
-                                    <Weight className="w-4 h-4 text-emerald-400" />
-                                    <span className="text-emerald-300 text-sm font-medium">Peso Atual → Meta</span>
-                                  </div>
-                                  <div className="text-white font-semibold">
-                                    {anamnesis.currentWeight}kg → {anamnesis.goalWeight}kg
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-
-                            {/* Location Section */}
-                            <div className="space-y-4">
-                              <h4 className="text-emerald-300 font-bold text-lg mb-4 border-b border-emerald-500/30 pb-2">Localização</h4>
-                              
-                              <div className="space-y-3">
-                                <div className="bg-slate-800/50 rounded-lg p-4 border border-slate-700/50">
-                                  <div className="flex items-center gap-3 mb-2">
-                                    <MapPin className="w-4 h-4 text-emerald-400" />
-                                    <span className="text-emerald-300 text-sm font-medium">País</span>
-                                  </div>
-                                  <div className="text-white font-semibold">Brasil</div>
-                                </div>
-
-                                <div className="bg-slate-800/50 rounded-lg p-4 border border-slate-700/50">
-                                  <div className="flex items-center gap-3 mb-2">
-                                    <MapPin className="w-4 h-4 text-emerald-400" />
-                                    <span className="text-emerald-300 text-sm font-medium">Estado</span>
-                                  </div>
-                                  <div className="text-white font-semibold">{anamnesis.state}</div>
-                                </div>
-
-                                <div className="bg-slate-800/50 rounded-lg p-4 border border-slate-700/50">
-                                  <div className="flex items-center gap-3 mb-2">
-                                    <MapPin className="w-4 h-4 text-emerald-400" />
-                                    <span className="text-emerald-300 text-sm font-medium">Cidade</span>
-                                  </div>
-                                  <div className="text-white font-semibold">{anamnesis.city}</div>
-                                </div>
-
-                                <div className="bg-slate-800/50 rounded-lg p-4 border border-slate-700/50">
-                                  <div className="flex items-center gap-3 mb-2">
-                                    <Activity className="w-4 h-4 text-emerald-400" />
-                                    <span className="text-emerald-300 text-sm font-medium">Coeficiente de Atividade</span>
-                                  </div>
-                                  <div className="text-white font-semibold">{anamnesis.activityFactor}</div>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-
-                        {/* Action Button */}
-                        {!anamnesis.isActive && (
-                          <div className="flex-shrink-0">
-                            <Button
-                              onClick={() => activateAnamnesisMutation.mutate(anamnesis.id)}
-                              disabled={activateAnamnesisMutation.isPending}
-                              className="bg-gradient-to-r from-emerald-500 via-emerald-600 to-emerald-700 hover:from-emerald-600 hover:via-emerald-700 hover:to-emerald-800 text-white font-bold px-6 py-3 rounded-xl backdrop-blur-sm border border-emerald-500/30 transition-all duration-300 hover:scale-105 shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/40"
-                            >
-                              {activateAnamnesisMutation.isPending ? (
-                                <Loader2 className="w-4 h-4 animate-spin" />
-                              ) : (
-                                'Ativar'
-                              )}
-                            </Button>
-                          </div>
-                        )}
-                      </div>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-            )}
+            ))}
           </div>
-        </div>
+        ) : anamneses.length === 0 ? (
+          <Card>
+            <CardContent className="p-12 text-center">
+              <div className="text-4xl mb-4">📊</div>
+              <h3 className="text-xl font-semibold text-gray-900 mb-2">Nenhuma anamnesis encontrada</h3>
+              <p className="text-gray-600 mb-6">
+                Você ainda não possui nenhuma anamnesis registrada. Crie a primeira para começar a acompanhar seus dados.
+              </p>
+              <Button onClick={() => setLocation('/anamnesis')}>
+                <Plus className="w-4 h-4 mr-2" />
+                Criar primeira anamnesis
+              </Button>
+            </CardContent>
+          </Card>
+        ) : (
+          <div className="space-y-6">
+            {anamneses.map((anamnesis) => (
+              <Card key={anamnesis.id} className="overflow-hidden">
+                <CardHeader className="pb-4">
+                  <div className="flex justify-between items-start">
+                    <div>
+                      <CardTitle className="flex items-center gap-3">
+                        <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center">
+                          <User className="w-5 h-5 text-blue-600" />
+                        </div>
+                        {anamnesis.fullName}
+                      </CardTitle>
+                      <div className="flex items-center gap-2 text-sm text-gray-500 mt-2">
+                        <Calendar className="w-4 h-4" />
+                        Criada em {format(new Date(anamnesis.createdAt!), "dd 'de' MMMM 'de' yyyy", { locale: ptBR })}
+                      </div>
+                    </div>
+                    
+                    {anamnesis.isActive ? (
+                      <Badge className="bg-green-100 text-green-800 border-green-200">
+                        <div className="w-2 h-2 bg-green-500 rounded-full mr-2 animate-pulse"></div>
+                        Ativa
+                      </Badge>
+                    ) : (
+                      <Button
+                        size="sm"
+                        onClick={() => activateAnamnesisMutation.mutate(anamnesis.id)}
+                        disabled={activateAnamnesisMutation.isPending}
+                      >
+                        {activateAnamnesisMutation.isPending ? (
+                          <Loader2 className="w-4 h-4 animate-spin" />
+                        ) : (
+                          'Ativar'
+                        )}
+                      </Button>
+                    )}
+                  </div>
+                </CardHeader>
+
+                <CardContent className="space-y-6">
+                  {/* Personal Data */}
+                  <div>
+                    <h4 className="font-semibold text-gray-900 mb-3 flex items-center gap-2">
+                      <User className="w-4 h-4" />
+                      Dados Pessoais
+                    </h4>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                      <div className="bg-gray-50 p-3 rounded-lg">
+                        <div className="flex items-center gap-2 text-sm text-gray-600 mb-1">
+                          <Calendar className="w-3 h-3" />
+                          Data de Nascimento
+                        </div>
+                        <div className="font-medium">
+                          {anamnesis.birthDate && format(new Date(anamnesis.birthDate), "dd/MM/yyyy")}
+                        </div>
+                      </div>
+                      <div className="bg-gray-50 p-3 rounded-lg">
+                        <div className="flex items-center gap-2 text-sm text-gray-600 mb-1">
+                          <User className="w-3 h-3" />
+                          Gênero
+                        </div>
+                        <div className="font-medium">{anamnesis.gender}</div>
+                      </div>
+                      <div className="bg-gray-50 p-3 rounded-lg">
+                        <div className="flex items-center gap-2 text-sm text-gray-600 mb-1">
+                          <Ruler className="w-3 h-3" />
+                          Altura
+                        </div>
+                        <div className="font-medium">{anamnesis.height} cm</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Goals */}
+                  <div>
+                    <h4 className="font-semibold text-gray-900 mb-3 flex items-center gap-2">
+                      <Target className="w-4 h-4" />
+                      Objetivos & Metas
+                    </h4>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                      <div className="bg-gray-50 p-3 rounded-lg">
+                        <div className="flex items-center gap-2 text-sm text-gray-600 mb-1">
+                          <Target className="w-3 h-3" />
+                          Objetivo
+                        </div>
+                        <Badge className={getObjectiveBadgeColor(anamnesis.objective)}>
+                          {anamnesis.objective}
+                        </Badge>
+                      </div>
+                      <div className="bg-gray-50 p-3 rounded-lg">
+                        <div className="flex items-center gap-2 text-sm text-gray-600 mb-1">
+                          <Activity className="w-3 h-3" />
+                          Intensidade
+                        </div>
+                        <Badge className={getIntensityBadgeColor(anamnesis.intensity)}>
+                          {anamnesis.intensity}
+                        </Badge>
+                      </div>
+                      <div className="bg-gray-50 p-3 rounded-lg">
+                        <div className="flex items-center gap-2 text-sm text-gray-600 mb-1">
+                          <Weight className="w-3 h-3" />
+                          Peso Atual → Meta
+                        </div>
+                        <div className="font-medium">
+                          {anamnesis.currentWeight}kg → {anamnesis.goalWeight}kg
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Location */}
+                  <div>
+                    <h4 className="font-semibold text-gray-900 mb-3 flex items-center gap-2">
+                      <MapPin className="w-4 h-4" />
+                      Localização
+                    </h4>
+                    <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                      <div className="bg-gray-50 p-3 rounded-lg">
+                        <div className="flex items-center gap-2 text-sm text-gray-600 mb-1">
+                          <MapPin className="w-3 h-3" />
+                          País
+                        </div>
+                        <div className="font-medium">Brasil</div>
+                      </div>
+                      <div className="bg-gray-50 p-3 rounded-lg">
+                        <div className="flex items-center gap-2 text-sm text-gray-600 mb-1">
+                          <MapPin className="w-3 h-3" />
+                          Estado
+                        </div>
+                        <div className="font-medium">{anamnesis.state}</div>
+                      </div>
+                      <div className="bg-gray-50 p-3 rounded-lg">
+                        <div className="flex items-center gap-2 text-sm text-gray-600 mb-1">
+                          <MapPin className="w-3 h-3" />
+                          Cidade
+                        </div>
+                        <div className="font-medium">{anamnesis.city}</div>
+                      </div>
+                      <div className="bg-gray-50 p-3 rounded-lg">
+                        <div className="flex items-center gap-2 text-sm text-gray-600 mb-1">
+                          <Activity className="w-3 h-3" />
+                          Coeficiente de Atividade
+                        </div>
+                        <div className="font-medium">{anamnesis.activityFactor}</div>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        )}
       </div>
     </DashboardLayout>
   );

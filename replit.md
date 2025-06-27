@@ -231,6 +231,11 @@ MetaFit is a comprehensive fitness and nutrition application that provides perso
 - June 27, 2025 - Meta Dados page now properly inherits sidebar responsive behavior from DashboardLayout
 - June 27, 2025 - Restored clean emerald design with glass morphism effects and full-screen coverage
 - June 27, 2025 - Sidebar state automatically controls content margin through existing DashboardLayout implementation
+- June 27, 2025 - Restored Meta Dados page to previous simple model as requested by user
+- June 27, 2025 - Removed complex emerald design theme and returned to clean white/gray interface
+- June 27, 2025 - Simplified badge colors using standard Tailwind color scheme (red, blue, green, yellow, orange)
+- June 27, 2025 - Maintained responsive layout and DashboardLayout integration
+- June 27, 2025 - Page now moves properly with sidebar expansion/collapse through container margin behavior
 
 ## User Preferences
 
