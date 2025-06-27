@@ -10,7 +10,22 @@ import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/useAuth";
 import { apiRequest } from "@/lib/queryClient";
 import { isUnauthorizedError } from "@/lib/authUtils";
-import DashboardLayout from "@/components/DashboardLayout";
+import { Sidebar, SidebarBody, SidebarLink } from "@/components/ui/sidebar";
+import { 
+  LayoutDashboard, 
+  Settings, 
+  LogOut, 
+  Utensils,
+  BarChart3,
+  Database,
+  Menu,
+  X
+} from "lucide-react";
+import { motion } from "framer-motion";
+import logoExpanded from "@assets/logo-metafit-ai_1750995020911.png";
+import logoCollapsed from "@assets/logo-recolhida_1750995020912.png";
+import adminIcon from "@assets/admin_1751003650047.png";
+import NotificationLink from "@/components/NotificationLink";
 import { 
   Plus, 
   User, 
@@ -29,6 +44,80 @@ export default function MetaDados() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
   const { user, isAuthenticated } = useAuth();
+  const [sidebarOpen, setSidebarOpen] = useState(true);
+
+  const handleLogout = async () => {
+    try {
+      await fetch('/api/logout', {
+        method: 'POST',
+        credentials: 'include',
+      });
+      window.location.href = '/landing';
+    } catch (error) {
+      console.error('Logout error:', error);
+    }
+  };
+
+  const links = [
+    {
+      label: "Dashboard",
+      href: "/",
+      icon: <LayoutDashboard className="h-6 w-6 flex-shrink-0" />,
+    },
+    {
+      label: "Meta Dados",
+      href: "/meta-dados",
+      icon: <Database className="h-6 w-6 flex-shrink-0" />,
+    },
+    {
+      label: "Nutrição",
+      href: "/nutrition",
+      icon: <Utensils className="h-6 w-6 flex-shrink-0" />,
+    },
+    {
+      label: "Lembretes",
+      href: "/reminders",
+      icon: <NotificationLink open={true} />,
+    },
+    {
+      label: "Relatórios",
+      href: "/reports",
+      icon: <BarChart3 className="h-6 w-6 flex-shrink-0" />,
+    },
+    {
+      label: "Configurações",
+      href: "/settings",
+      icon: <Settings className="h-6 w-6 flex-shrink-0" />,
+    },
+  ];
+
+  if (user?.role === 'admin' || user?.role === 'superadmin') {
+    links.push({
+      label: "Admin Panel",
+      href: "/admin",
+      icon: <img src={adminIcon} alt="Admin" className="h-6 w-6 flex-shrink-0" />,
+    });
+  }
+
+  const Logo = () => {
+    return (
+      <img 
+        src={logoExpanded} 
+        alt="MetaFit AI" 
+        className="h-12 w-auto"
+      />
+    );
+  };
+
+  const LogoIcon = () => {
+    return (
+      <img 
+        src={logoCollapsed} 
+        alt="MetaFit" 
+        className="h-8 w-8"
+      />
+    );
+  };
 
   // Fetch anamneses
   const { data: anamneses = [], isLoading } = useQuery<Anamnesis[]>({
@@ -88,8 +177,51 @@ export default function MetaDados() {
   };
 
   return (
-    <DashboardLayout>
-      <div className="fixed inset-0 w-screen h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 overflow-auto">
+    <div className="flex min-h-screen bg-neutral-100 dark:bg-neutral-800">
+      <Sidebar open={sidebarOpen} setOpen={setSidebarOpen}>
+        <SidebarBody className="justify-between gap-10">
+          <div className="flex flex-col flex-1 overflow-y-auto overflow-x-hidden">
+            {sidebarOpen ? <Logo /> : <LogoIcon />}
+            <div className="mt-8 flex flex-col gap-2">
+              {links.map((link, idx) => (
+                <SidebarLink key={idx} link={link} />
+              ))}
+            </div>
+          </div>
+          <div>
+            <SidebarLink
+              link={{
+                label: user?.firstName || "User",
+                href: "/profile",
+                icon: (
+                  <img
+                    src={user?.profileImageUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(user?.firstName || 'User')}&background=10b981&color=fff`}
+                    className="h-8 w-8 rounded-full"
+                    width={32}
+                    height={32}
+                    alt="Profile"
+                  />
+                ),
+              }}
+            />
+            <div onClick={handleLogout} className="cursor-pointer">
+              <SidebarLink
+                link={{
+                  label: "Sair",
+                  href: "#",
+                  icon: <LogOut className="h-6 w-6 flex-shrink-0 text-emerald-500" />,
+                }}
+              />
+            </div>
+          </div>
+        </SidebarBody>
+      </Sidebar>
+      
+      <div 
+        className={`fixed inset-0 w-screen h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 overflow-auto transition-all duration-300 ${
+          sidebarOpen ? 'ml-[280px]' : 'ml-[70px]'
+        }`}
+      >
         {/* Background Effects */}
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(16,185,129,0.15),transparent_60%)]" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,rgba(16,185,129,0.1),transparent_60%)]" />
@@ -352,6 +484,6 @@ export default function MetaDados() {
           </div>
         </div>
       </div>
-    </DashboardLayout>
+    </div>
   );
 }
