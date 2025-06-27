@@ -13,7 +13,7 @@ from typing import List, Dict, Any
 def load_unicamp_foods() -> List[Dict[str, Any]]:
     """Carrega alimentos da UNICAMP do arquivo JSON"""
     try:
-        with open('lista_de_alimentos.json', 'r', encoding='utf-8') as file:
+        with open('lista_de_alimentos_clean.json', 'r', encoding='utf-8') as file:
             data = json.load(file)
             return data.get('listadealimentos', [])
     except Exception as e:
