@@ -245,6 +245,9 @@ MetaFit is a comprehensive fitness and nutrition application that provides perso
 - June 27, 2025 - Removed notification system integration from sidebar navigation
 - June 27, 2025 - Added official MetaFit AI logo to login page replacing simple circular "M" icon
 - June 27, 2025 - Updated AuthPage.tsx with new logo image and improved visual hierarchy
+- June 27, 2025 - Removed profile image upload instructions text from ProfileImageUpload component
+- June 27, 2025 - Added "Atualizar Anamnesis" button to Dashboard header for easy anamnesis updates
+- June 27, 2025 - Styled update button with emerald gradient theme and hover effects
 
 ## User Preferences
 

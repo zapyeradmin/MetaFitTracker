@@ -129,6 +129,12 @@ export default function Dashboard() {
               <p className="text-slate-300 mt-2 text-base sm:text-lg">Seu plano nutricional personalizado</p>
             </div>
             
+            <Button
+              onClick={() => setLocation("/anamnesis")}
+              className="bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-700 hover:to-emerald-800 text-white border-0 px-6 py-2 h-auto font-semibold shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+            >
+              Atualizar Anamnesis
+            </Button>
           </div>
 
           {/* User Info Section */}

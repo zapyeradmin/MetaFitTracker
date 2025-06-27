@@ -177,10 +177,7 @@ export default function ProfileImageUpload({ currentImageUrl, onImageUpdate }: P
         </div>
       )}
 
-      {/* Instructions */}
-      <p className="text-sm text-slate-400 text-center max-w-xs">
-        Clique na imagem para alterar. Formatos: JPG, PNG. Tamanho máximo: 2MB.
-      </p>
+      
     </div>
   );
 }
