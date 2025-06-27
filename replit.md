@@ -253,6 +253,8 @@ MetaFit is a comprehensive fitness and nutrition application that provides perso
 - June 27, 2025 - Created ComplementaryData component with emerald-themed form inputs and icons
 - June 27, 2025 - Expanded anamnesis flow from 6 to 7 steps to include complementary health information
 - June 27, 2025 - Updated AnamnesisData interface and validation logic for new step
+- June 27, 2025 - Fixed meals per day dropdown selection color from orange to emerald green
+- June 27, 2025 - Updated SelectItem classes with data-[state=checked] selectors for proper emerald highlighting
 
 ## User Preferences
 
