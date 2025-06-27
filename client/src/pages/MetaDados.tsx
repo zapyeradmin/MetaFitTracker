@@ -1,68 +1,88 @@
-import { useQuery, useMutation } from "@tanstack/react-query";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import DashboardLayout from "@/components/DashboardLayout";
-import { Plus, Calendar, User, Target, Activity, MapPin, Clock } from "lucide-react";
+import { useState } from "react";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useLocation } from "wouter";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
-import { toast } from "@/hooks/use-toast";
-import { apiRequest, queryClient } from "@/lib/queryClient";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { useToast } from "@/hooks/use-toast";
+import { useAuth } from "@/hooks/useAuth";
+import { apiRequest } from "@/lib/queryClient";
+import { isUnauthorizedError } from "@/lib/authUtils";
+import DashboardLayout from "@/components/DashboardLayout";
+import { 
+  Plus, 
+  User, 
+  Calendar, 
+  Clock, 
+  Target, 
+  Activity, 
+  Scale,
+  Check,
+  Loader2
+} from "lucide-react";
 import type { Anamnesis } from "@shared/schema";
 
 export default function MetaDados() {
   const [, setLocation] = useLocation();
+  const { toast } = useToast();
+  const queryClient = useQueryClient();
+  const { user, isAuthenticated } = useAuth();
 
-  const { data: anamneses = [], isLoading } = useQuery<Anamnesis[]>({
-    queryKey: ['/api/anamneses'],
+  // Fetch anamneses
+  const { data: anamneses = [], isLoading } = useQuery({
+    queryKey: ["/api/anamneses"],
+    enabled: !!user,
   });
 
+  // Activate anamnesis mutation
   const activateAnamnesisMutation = useMutation({
     mutationFn: async (anamnesisId: string) => {
-      await apiRequest("PUT", `/api/anamneses/${anamnesisId}/activate`);
+      await apiRequest("POST", `/api/anamneses/${anamnesisId}/activate`);
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['/api/anamneses'] });
-      queryClient.invalidateQueries({ queryKey: ['/api/anamneses/active'] });
-      queryClient.invalidateQueries({ queryKey: ['/api/profile'] });
+      queryClient.invalidateQueries({ queryKey: ["/api/anamneses"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/anamneses/active"] });
       toast({
-        title: "Anamnesis ativada",
-        description: "Anamnesis foi ativada com sucesso. O Dashboard foi atualizado.",
+        title: "Sucesso",
+        description: "Anamnesis ativada com sucesso",
       });
     },
     onError: (error: Error) => {
+      if (isUnauthorizedError(error)) {
+        toast({
+          title: "Unauthorized",
+          description: "You are logged out. Logging in again...",
+          variant: "destructive",
+        });
+        setTimeout(() => {
+          window.location.href = "/api/login";
+        }, 500);
+        return;
+      }
       toast({
         title: "Erro",
-        description: error.message,
+        description: "Falha ao ativar anamnesis",
         variant: "destructive",
       });
     },
   });
 
-  const getObjectiveLabel = (objective: string) => {
+  const getObjectiveBadgeClass = (objective: string) => {
     switch (objective) {
-      case 'perder_peso': return 'Emagrecimento';
-      case 'ganhar_massa': return 'Hipertrofia';
-      case 'manter_peso': return 'Manutenção';
-      default: return objective;
+      case 'Emagrecimento': return 'bg-blue-500/10 text-blue-400 border-blue-500/20';
+      case 'Hipertrofia': return 'bg-red-500/10 text-red-400 border-red-500/20';
+      case 'Manutenção': return 'bg-green-500/10 text-green-400 border-green-500/20';
+      default: return 'bg-gray-500/10 text-gray-400 border-gray-500/20';
     }
   };
 
-  const getIntensityLabel = (intensity: string) => {
+  const getIntensityBadgeClass = (intensity: string) => {
     switch (intensity) {
-      case 'leve': return 'Leve';
-      case 'moderado': return 'Moderado';
-      case 'intenso': return 'Intenso';
-      default: return intensity;
-    }
-  };
-
-  const getObjectiveColor = (objective: string) => {
-    switch (objective) {
-      case 'perder_peso': return 'bg-red-500/10 text-red-400 border-red-500/20';
-      case 'ganhar_massa': return 'bg-blue-500/10 text-blue-400 border-blue-500/20';
-      case 'manter_peso': return 'bg-green-500/10 text-green-400 border-green-500/20';
+      case 'Baixa': return 'bg-green-500/10 text-green-400 border-green-500/20';
+      case 'Moderada': return 'bg-yellow-500/10 text-yellow-400 border-yellow-500/20';
+      case 'Alta': return 'bg-red-500/10 text-red-400 border-red-500/20';
       default: return 'bg-gray-500/10 text-gray-400 border-gray-500/20';
     }
   };
@@ -73,10 +93,10 @@ export default function MetaDados() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pt-4">
           <div>
-            <h1 className="text-3xl font-bold bg-gradient-to-r from-emerald-400 to-emerald-600 bg-clip-text text-transparent">
+            <h1 className="text-4xl font-bold font-[Poppins] bg-gradient-to-r from-white to-emerald-200 bg-clip-text text-transparent">
               Meta Dados
             </h1>
-            <p className="text-gray-400 mt-2">
+            <p className="text-slate-300 mt-2 text-lg">
               Histórico completo das suas anamnesis
             </p>
           </div>
@@ -94,16 +114,19 @@ export default function MetaDados() {
         {isLoading ? (
           <div className="space-y-4">
             {[...Array(3)].map((_, i) => (
-              <Card key={i} className="bg-gray-900/40 backdrop-blur-sm border border-gray-800/50 animate-pulse">
+              <Card key={i} className="glass-card bg-slate-900/40 backdrop-blur-xl border border-emerald-500/20 shadow-2xl">
                 <CardContent className="p-6">
-                  <div className="h-4 bg-gray-700 rounded mb-2"></div>
-                  <div className="h-3 bg-gray-700 rounded w-1/2"></div>
+                  <div className="animate-pulse">
+                    <div className="h-6 bg-gray-700 rounded mb-4"></div>
+                    <div className="h-4 bg-gray-700 rounded w-3/4 mb-2"></div>
+                    <div className="h-3 bg-gray-700 rounded w-1/2"></div>
+                  </div>
                 </CardContent>
               </Card>
             ))}
           </div>
         ) : anamneses.length === 0 ? (
-          <Card className="bg-gray-900/40 backdrop-blur-sm border border-gray-800/50">
+          <Card className="glass-card bg-slate-900/40 backdrop-blur-xl border border-emerald-500/20 shadow-2xl">
             <CardContent className="p-8 text-center">
               <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-emerald-500/10 flex items-center justify-center">
                 <User className="w-8 h-8 text-emerald-400" />
@@ -111,7 +134,7 @@ export default function MetaDados() {
               <h3 className="text-xl font-semibold text-white mb-2">
                 Nenhuma anamnesis encontrada
               </h3>
-              <p className="text-gray-400 mb-6">
+              <p className="text-slate-300 mb-6 text-lg">
                 Crie sua primeira anamnesis para começar a acompanhar seus dados de saúde
               </p>
               <Button 
@@ -125,8 +148,8 @@ export default function MetaDados() {
           </Card>
         ) : (
           <div className="space-y-4">
-            {anamneses.map((anamnesis) => (
-              <Card key={anamnesis.id} className="bg-gray-900/40 backdrop-blur-sm border border-gray-800/50 hover:border-emerald-500/30 transition-all duration-200">
+            {anamneses.map((anamnesis: Anamnesis) => (
+              <Card key={anamnesis.id} className="glass-card bg-slate-900/40 backdrop-blur-xl border border-emerald-500/20 shadow-2xl hover:border-emerald-400/40 transition-all duration-200 hover:shadow-emerald-500/10">
                 <CardHeader className="pb-4">
                   <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                     <div className="flex items-center gap-3">
@@ -137,7 +160,7 @@ export default function MetaDados() {
                         <CardTitle className="text-white text-lg font-semibold">
                           {anamnesis.fullName}
                         </CardTitle>
-                        <div className="flex items-center gap-2 text-sm text-gray-400 mt-1">
+                        <div className="flex items-center gap-2 text-sm text-slate-300 mt-1">
                           <Calendar className="w-4 h-4" />
                           <span>
                             Criada em {format(new Date(anamnesis.createdAt!), "dd 'de' MMM 'de' yyyy", { locale: ptBR })}
@@ -158,9 +181,19 @@ export default function MetaDados() {
                           size="sm"
                           onClick={() => activateAnamnesisMutation.mutate(anamnesis.id)}
                           disabled={activateAnamnesisMutation.isPending}
-                          className="bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/20 hover:border-emerald-500/30"
+                          className="bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/20"
                         >
-                          Ativar
+                          {activateAnamnesisMutation.isPending ? (
+                            <>
+                              <Loader2 className="w-3 h-3 mr-1 animate-spin" />
+                              Ativando...
+                            </>
+                          ) : (
+                            <>
+                              <Check className="w-3 h-3 mr-1" />
+                              Ativar
+                            </>
+                          )}
                         </Button>
                       )}
                     </div>
@@ -168,66 +201,34 @@ export default function MetaDados() {
                 </CardHeader>
                 
                 <CardContent className="pt-0">
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                    {/* Objective */}
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div className="space-y-2">
-                      <div className="flex items-center gap-2 text-sm text-gray-400">
+                      <div className="flex items-center gap-2 text-sm text-slate-300">
                         <Target className="w-4 h-4" />
                         <span>Objetivo</span>
                       </div>
-                      <Badge className={getObjectiveColor(anamnesis.objective)}>
-                        {getObjectiveLabel(anamnesis.objective)}
-                      </Badge>
+                      <div className={`inline-flex px-3 py-1 rounded-full text-sm font-medium ${getObjectiveBadgeClass(anamnesis.objective)}`}>
+                        {anamnesis.objective}
+                      </div>
                     </div>
-
-                    {/* Physical Data */}
+                    
                     <div className="space-y-2">
-                      <div className="flex items-center gap-2 text-sm text-gray-400">
+                      <div className="flex items-center gap-2 text-sm text-slate-300">
                         <Activity className="w-4 h-4" />
-                        <span>Dados Físicos</span>
+                        <span>Intensidade</span>
                       </div>
-                      <div className="text-white">
-                        <div className="text-sm">
-                          <span className="text-gray-400">Peso:</span> {anamnesis.currentWeight}kg
-                        </div>
-                        <div className="text-sm">
-                          <span className="text-gray-400">Meta:</span> {anamnesis.goalWeight}kg
-                        </div>
-                        <div className="text-sm">
-                          <span className="text-gray-400">Altura:</span> {anamnesis.height}cm
-                        </div>
+                      <div className={`inline-flex px-3 py-1 rounded-full text-sm font-medium ${getIntensityBadgeClass(anamnesis.intensity)}`}>
+                        {anamnesis.intensity}
                       </div>
                     </div>
-
-                    {/* Intensity & Activity */}
+                    
                     <div className="space-y-2">
-                      <div className="flex items-center gap-2 text-sm text-gray-400">
-                        <Activity className="w-4 h-4" />
-                        <span>Atividade</span>
+                      <div className="flex items-center gap-2 text-sm text-slate-300">
+                        <Scale className="w-4 h-4" />
+                        <span>Peso</span>
                       </div>
-                      <div className="text-white">
-                        <div className="text-sm">
-                          <span className="text-gray-400">Intensidade:</span> {getIntensityLabel(anamnesis.intensity)}
-                        </div>
-                        <div className="text-sm">
-                          <span className="text-gray-400">CAF:</span> {anamnesis.activityFactor}
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Location */}
-                    <div className="space-y-2">
-                      <div className="flex items-center gap-2 text-sm text-gray-400">
-                        <MapPin className="w-4 h-4" />
-                        <span>Localização</span>
-                      </div>
-                      <div className="text-white">
-                        <div className="text-sm">
-                          {anamnesis.city}, {anamnesis.state}
-                        </div>
-                        <div className="text-sm text-gray-400">
-                          {anamnesis.country}
-                        </div>
+                      <div className="text-white font-medium">
+                        {anamnesis.currentWeight}kg → {anamnesis.goalWeight}kg
                       </div>
                     </div>
                   </div>
