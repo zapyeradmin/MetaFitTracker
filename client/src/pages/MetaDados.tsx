@@ -255,8 +255,8 @@ export default function MetaDados() {
                             <Target className="w-3 h-3" />
                             <span>Objetivo</span>
                           </div>
-                          <div className={`inline-flex px-3 py-1 rounded-full text-xs font-medium ${getObjectiveBadgeClass(anamnesis.objective)}`}>
-                            {anamnesis.objective}
+                          <div className={`inline-flex px-3 py-1 rounded-full text-xs font-medium ${getObjectiveBadgeClass((anamnesis as any)?.objective)}`}>
+                            {(anamnesis as any)?.objective}
                           </div>
                         </div>
                         
@@ -265,8 +265,8 @@ export default function MetaDados() {
                             <Activity className="w-3 h-3" />
                             <span>Intensidade</span>
                           </div>
-                          <div className={`inline-flex px-3 py-1 rounded-full text-xs font-medium ${getIntensityBadgeClass(anamnesis.intensity)}`}>
-                            {anamnesis.intensity}
+                          <div className={`inline-flex px-3 py-1 rounded-full text-xs font-medium ${getIntensityBadgeClass((anamnesis as any)?.intensity)}`}>
+                            {(anamnesis as any)?.intensity}
                           </div>
                         </div>
                         

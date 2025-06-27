@@ -292,7 +292,7 @@ export default function Profile() {
                       placeholder="kg"
                     />
                   ) : (
-                    <p className="text-white text-lg">{anamnesis?.currentWeight || 'Não definido'} kg</p>
+                    <p className="text-white text-lg">{(anamnesis as any)?.currentWeight || 'Não definido'} kg</p>
                   )}
                 </div>
 
