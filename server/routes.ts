@@ -314,6 +314,61 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Anamnesis routes
+  app.get('/api/anamneses', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.session.userId;
+      const anamneses = await storage.getUserAnamneses(userId);
+      res.json(anamneses);
+    } catch (error) {
+      console.error("Error fetching anamneses:", error);
+      res.status(500).json({ message: "Failed to fetch anamneses" });
+    }
+  });
+
+  app.get('/api/anamneses/active', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.session.userId;
+      const activeAnamnesis = await storage.getActiveAnamnesis(userId);
+      if (!activeAnamnesis) {
+        return res.status(404).json({ message: "No active anamnesis found" });
+      }
+      res.json(activeAnamnesis);
+    } catch (error) {
+      console.error("Error fetching active anamnesis:", error);
+      res.status(500).json({ message: "Failed to fetch active anamnesis" });
+    }
+  });
+
+  app.post('/api/anamneses', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.session.userId;
+      const anamnesisData = {
+        ...req.body,
+        userId
+      };
+
+      const newAnamnesis = await storage.createAnamnesis(anamnesisData);
+      res.status(201).json(newAnamnesis);
+    } catch (error) {
+      console.error("Error creating anamnesis:", error);
+      res.status(500).json({ message: "Failed to create anamnesis" });
+    }
+  });
+
+  app.put('/api/anamneses/:id/activate', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.session.userId;
+      const { id } = req.params;
+      
+      await storage.setActiveAnamnesis(userId, id);
+      res.json({ message: "Anamnesis activated successfully" });
+    } catch (error) {
+      console.error("Error activating anamnesis:", error);
+      res.status(500).json({ message: "Failed to activate anamnesis" });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }

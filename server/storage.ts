@@ -10,7 +10,7 @@ import {
   type InsertAnamnesis,
 } from "@shared/schema";
 import { db } from "./db";
-import { eq } from "drizzle-orm";
+import { eq, and, desc } from "drizzle-orm";
 
 // Interface for storage operations
 export interface IStorage {
@@ -137,6 +137,62 @@ export class DatabaseStorage implements IStorage {
       .where(eq(userProfiles.userId, userId))
       .returning();
     return updatedProfile;
+  }
+
+  // Anamnesis operations
+  async getUserAnamneses(userId: string): Promise<Anamnesis[]> {
+    const anamneses = await db
+      .select()
+      .from(anamnesis)
+      .where(eq(anamnesis.userId, userId))
+      .orderBy(desc(anamnesis.createdAt));
+    return anamneses;
+  }
+
+  async getActiveAnamnesis(userId: string): Promise<Anamnesis | undefined> {
+    const [activeAnamnesis] = await db
+      .select()
+      .from(anamnesis)
+      .where(and(
+        eq(anamnesis.userId, userId),
+        eq(anamnesis.isActive, true)
+      ));
+    return activeAnamnesis;
+  }
+
+  async createAnamnesis(anamnesisData: InsertAnamnesis): Promise<Anamnesis> {
+    const id = crypto.randomUUID();
+    
+    // Deactivate any existing active anamnesis for this user
+    await db
+      .update(anamnesis)
+      .set({ isActive: false })
+      .where(eq(anamnesis.userId, anamnesisData.userId));
+
+    const [newAnamnesis] = await db
+      .insert(anamnesis)
+      .values({
+        id,
+        ...anamnesisData,
+        isActive: true,
+      })
+      .returning();
+    
+    return newAnamnesis;
+  }
+
+  async setActiveAnamnesis(userId: string, anamnesisId: string): Promise<void> {
+    // Deactivate all anamnesis for user
+    await db
+      .update(anamnesis)
+      .set({ isActive: false })
+      .where(eq(anamnesis.userId, userId));
+
+    // Activate the selected anamnesis
+    await db
+      .update(anamnesis)
+      .set({ isActive: true })
+      .where(eq(anamnesis.id, anamnesisId));
   }
 }
 
