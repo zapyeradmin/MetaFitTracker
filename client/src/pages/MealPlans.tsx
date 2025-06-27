@@ -267,7 +267,7 @@ export default function MealPlans() {
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,rgba(16,185,129,0.05),transparent_50%)]" />
 
       <div className="relative z-10 w-full space-y-6 p-4 sm:p-6">
-      {/* Header */}
+        {/* Header */}
       <header className="flex flex-wrap justify-between items-center gap-4">
         <div>
           <h1 className="text-3xl md:text-4xl font-bold text-white mb-2">
