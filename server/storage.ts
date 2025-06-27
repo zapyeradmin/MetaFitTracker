@@ -1,10 +1,13 @@
 import {
   users,
   userProfiles,
+  anamnesis,
   type User,
   type InsertUser,
   type UserProfile,
   type InsertUserProfile,
+  type Anamnesis,
+  type InsertAnamnesis,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq } from "drizzle-orm";
@@ -31,6 +34,12 @@ export interface IStorage {
   getUserProfile(userId: string): Promise<UserProfile | undefined>;
   createUserProfile(profile: InsertUserProfile): Promise<UserProfile>;
   updateUserProfile(userId: string, profile: Partial<InsertUserProfile>): Promise<UserProfile>;
+  
+  // Anamnesis operations
+  getUserAnamneses(userId: string): Promise<Anamnesis[]>;
+  getActiveAnamnesis(userId: string): Promise<Anamnesis | undefined>;
+  createAnamnesis(anamnesis: InsertAnamnesis): Promise<Anamnesis>;
+  setActiveAnamnesis(userId: string, anamnesisId: string): Promise<void>;
 }
 
 export class DatabaseStorage implements IStorage {
