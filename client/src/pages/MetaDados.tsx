@@ -94,22 +94,22 @@ export default function MetaDados() {
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,rgba(16,185,129,0.05),transparent_50%)]" />
       
       <DashboardLayout>
-        <div className="relative z-10 -ml-4 pl-4 pr-6 py-6">
-          <div className="max-w-7xl space-y-8">
+        <div className="relative z-10 -ml-4 pl-4 pr-4 sm:pr-6 py-4 sm:py-6">
+          <div className="max-w-7xl space-y-6 sm:space-y-8">
         {/* Header */}
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pt-4">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pt-2 sm:pt-4">
           <div>
-            <h1 className="text-4xl font-bold font-[Poppins] bg-gradient-to-r from-white to-emerald-200 bg-clip-text text-transparent">
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold font-[Poppins] bg-gradient-to-r from-white to-emerald-200 bg-clip-text text-transparent">
               Meta Dados
             </h1>
-            <p className="text-slate-300 mt-2 text-lg">
+            <p className="text-slate-300 mt-2 text-base sm:text-lg">
               Histórico completo das suas anamnesis
             </p>
           </div>
           
           <Button 
             onClick={() => setLocation('/anamnesis')}
-            className="bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white font-medium px-6 py-2 rounded-xl backdrop-blur-sm border border-emerald-500/20 transition-all duration-200 hover:scale-105"
+            className="w-full sm:w-auto bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white font-medium px-4 sm:px-6 py-2 rounded-xl backdrop-blur-sm border border-emerald-500/20 transition-all duration-200 hover:scale-105"
           >
             <Plus className="w-4 h-4 mr-2" />
             Nova Anamnesis

@@ -208,26 +208,26 @@ export default function Anamnesis() {
       <div className="relative z-10 min-h-screen flex flex-col">
         {/* Header with Gradient */}
         <div className="bg-gradient-to-r from-emerald-600/20 to-teal-600/20 backdrop-blur-sm border-b border-emerald-400/20">
-          <div className="max-w-6xl mx-auto px-6 py-8">
-            <div className="flex items-center justify-between mb-6">
-              <div>
-                <h1 className="text-4xl font-bold font-[Poppins] bg-gradient-to-r from-white to-emerald-200 bg-clip-text text-transparent">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-4 sm:mb-6">
+              <div className="mb-4 sm:mb-0">
+                <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold font-[Poppins] bg-gradient-to-r from-white to-emerald-200 bg-clip-text text-transparent">
                   Anamnese MetaFit
                 </h1>
-                <p className="text-slate-300 mt-2 text-lg">
+                <p className="text-slate-300 mt-2 text-sm sm:text-base lg:text-lg">
                   Conte-nos sobre você para criar seu plano personalizado
                 </p>
               </div>
-              <div className="flex items-center space-x-4">
-                <div className="text-right">
-                  <div className="text-emerald-400 font-semibold text-lg">
+              <div className="flex items-center justify-between sm:justify-end space-x-3 sm:space-x-4">
+                <div className="text-left sm:text-right">
+                  <div className="text-emerald-400 font-semibold text-base sm:text-lg">
                     Passo {currentStep} de {TOTAL_STEPS}
                   </div>
-                  <div className="text-slate-400 text-sm">
+                  <div className="text-slate-400 text-xs sm:text-sm">
                     {stepTitles[currentStep - 1]}
                   </div>
                 </div>
-                <div className="w-16 h-16 bg-gradient-to-br from-emerald-500 to-teal-500 rounded-2xl flex items-center justify-center">
+                <div className="w-12 h-12 sm:w-16 sm:h-16 bg-gradient-to-br from-emerald-500 to-teal-500 rounded-xl sm:rounded-2xl flex items-center justify-center">
                   {currentStep <= 2 && <Heart className="w-8 h-8 text-white" />}
                   {currentStep > 2 && currentStep <= 4 && <Target className="w-8 h-8 text-white" />}
                   {currentStep > 4 && <ActivityIcon className="w-8 h-8 text-white" />}

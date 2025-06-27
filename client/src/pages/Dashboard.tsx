@@ -117,24 +117,24 @@ export default function Dashboard() {
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(16,185,129,0.1),transparent_50%)]" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,rgba(16,185,129,0.05),transparent_50%)]" />
 
-      <div className="relative z-10 p-6">
+      <div className="relative z-10 p-4 sm:p-6">
         <div className="max-w-7xl mx-auto">
 
           {/* Header */}
-          <div className="flex items-center justify-between mb-8">
-            <div>
-              <h1 className="text-4xl font-bold font-[Poppins] bg-gradient-to-r from-white to-emerald-200 bg-clip-text text-transparent">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-6 sm:mb-8">
+            <div className="mb-4 sm:mb-0">
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold font-[Poppins] bg-gradient-to-r from-white to-emerald-200 bg-clip-text text-transparent">
                 Dashboard MetaFit
               </h1>
-              <p className="text-slate-300 mt-2 text-lg">Seu plano nutricional personalizado</p>
+              <p className="text-slate-300 mt-2 text-base sm:text-lg">Seu plano nutricional personalizado</p>
             </div>
             
           </div>
 
           {/* User Info Section */}
-          <Card className="glass-card border-emerald-400/20 backdrop-blur-xl bg-slate-900/40 mb-8">
-            <CardContent className="p-8">
-              <div className="flex items-center space-x-6">
+          <Card className="glass-card border-emerald-400/20 backdrop-blur-xl bg-slate-900/40 mb-6 sm:mb-8">
+            <CardContent className="p-4 sm:p-6 lg:p-8">
+              <div className="flex flex-col sm:flex-row items-center sm:items-start space-y-4 sm:space-y-0 sm:space-x-6">
                 <ProfileImageUpload 
                   currentImageUrl={user?.profileImageUrl} 
                   onImageUpdate={(imageUrl) => {
@@ -145,9 +145,9 @@ export default function Dashboard() {
                     }));
                   }}
                 />
-                <div className="flex-1">
-                  <h2 className="text-3xl font-bold font-[Poppins] text-white mb-4">{activeAnamnesis.fullName}</h2>
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div className="flex-1 text-center sm:text-left">
+                  <h2 className="text-2xl sm:text-3xl font-bold font-[Poppins] text-white mb-4">{activeAnamnesis.fullName}</h2>
+                  <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
                     <div className="text-center">
                       <p className="text-emerald-300 text-sm font-medium mb-1">Idade</p>
                       <p className="text-white text-xl font-bold">{age} anos</p>
@@ -174,42 +174,42 @@ export default function Dashboard() {
           </Card>
 
           {/* Calculations Grid */}
-          <div className="grid lg:grid-cols-3 gap-8 mb-8">
+          <div className="grid xl:grid-cols-3 gap-6 lg:gap-8 mb-6 sm:mb-8">
 
             {/* Metabolic Calculations */}
-            <div className="lg:col-span-2 space-y-6">
+            <div className="xl:col-span-2 space-y-4 sm:space-y-6">
 
               {/* TMB and GET Cards */}
-              <div className="grid md:grid-cols-2 gap-6">
+              <div className="grid sm:grid-cols-2 gap-4 sm:gap-6">
                 <Card className="glass-card border-emerald-400/20 backdrop-blur-xl bg-slate-900/40 hover:bg-slate-900/60 transition-all duration-300">
-                  <CardContent className="p-6">
-                    <div className="flex items-center justify-between mb-4">
-                      <h3 className="font-semibold font-[Poppins] text-lg text-white">TMB</h3>
-                      <div className="w-12 h-12 bg-gradient-to-br from-emerald-500 to-teal-500 rounded-lg flex items-center justify-center shadow-lg">
-                        <Flame className="text-white text-xl" />
+                  <CardContent className="p-4 sm:p-6">
+                    <div className="flex items-center justify-between mb-3 sm:mb-4">
+                      <h3 className="font-semibold font-[Poppins] text-base sm:text-lg text-white">TMB</h3>
+                      <div className="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-emerald-500 to-teal-500 rounded-lg flex items-center justify-center shadow-lg">
+                        <Flame className="text-white text-lg sm:text-xl" />
                       </div>
                     </div>
                     <div className="mb-2">
-                      <span className="text-3xl font-bold text-white">{calculations.tmb.toLocaleString()}</span>
-                      <span className="text-emerald-300 ml-2 text-sm">kcal/dia</span>
+                      <span className="text-2xl sm:text-3xl font-bold text-white">{calculations.tmb.toLocaleString()}</span>
+                      <span className="text-emerald-300 ml-2 text-xs sm:text-sm">kcal/dia</span>
                     </div>
-                    <p className="text-slate-300 text-sm">Taxa Metabólica Basal</p>
+                    <p className="text-slate-300 text-xs sm:text-sm">Taxa Metabólica Basal</p>
                   </CardContent>
                 </Card>
 
                 <Card className="glass-card border-emerald-400/20 backdrop-blur-xl bg-slate-900/40 hover:bg-slate-900/60 transition-all duration-300">
-                  <CardContent className="p-6">
-                    <div className="flex items-center justify-between mb-4">
-                      <h3 className="font-semibold font-[Poppins] text-lg text-white">GET</h3>
-                      <div className="w-12 h-12 bg-gradient-to-br from-emerald-600 to-green-500 rounded-lg flex items-center justify-center shadow-lg">
-                        <Activity className="text-white text-xl" />
+                  <CardContent className="p-4 sm:p-6">
+                    <div className="flex items-center justify-between mb-3 sm:mb-4">
+                      <h3 className="font-semibold font-[Poppins] text-base sm:text-lg text-white">GET</h3>
+                      <div className="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-emerald-600 to-green-500 rounded-lg flex items-center justify-center shadow-lg">
+                        <Activity className="text-white text-lg sm:text-xl" />
                       </div>
                     </div>
                     <div className="mb-2">
-                      <span className="text-3xl font-bold text-white">{calculations.get.toLocaleString()}</span>
-                      <span className="text-emerald-300 ml-2 text-sm">kcal/dia</span>
+                      <span className="text-2xl sm:text-3xl font-bold text-white">{calculations.get.toLocaleString()}</span>
+                      <span className="text-emerald-300 ml-2 text-xs sm:text-sm">kcal/dia</span>
                     </div>
-                    <p className="text-slate-300 text-sm">Gasto Energético Total</p>
+                    <p className="text-slate-300 text-xs sm:text-sm">Gasto Energético Total</p>
                   </CardContent>
                 </Card>
               </div>
