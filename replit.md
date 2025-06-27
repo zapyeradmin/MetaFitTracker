@@ -140,6 +140,7 @@ MetaFit is a comprehensive fitness and nutrition application that provides perso
 - June 27, 2025 - Enhanced TMB, GET, daily calories, and macronutrient cards with modern gradient icons
 - June 27, 2025 - Redesigned hydration tracking and chart sections with emerald accents and improved visual hierarchy
 - June 27, 2025 - Implemented custom GET rounding rule: round up only if decimal ≥ 0.5, otherwise truncate (e.g., 2583.5→2584, 2785.4→2785)
+- June 27, 2025 - Validated and accepted current calculation method: GET=2583, Meta Calórica=1983 for easier macronutrient distribution
 
 ## User Preferences
 

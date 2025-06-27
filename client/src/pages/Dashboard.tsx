@@ -91,19 +91,6 @@ export default function Dashboard() {
 
   const age = calculateAge(profile.birthDate);
   const calculations = calculateMetabolics(profile, age);
-  
-  // Debug logs for calculation verification
-  console.log('Debug - Profile data:', {
-    weight: profile.currentWeight,
-    height: profile.height,
-    age: age,
-    gender: profile.gender,
-    activityFactor: profile.activityFactor,
-    objective: profile.objective,
-    intensity: profile.intensity
-  });
-  console.log('Debug - Calculations:', calculations);
-  
   const macronutrients = calculateMacronutrients(calculations.dailyCalories, profile);
 
   // Validate that macros sum to exact daily calories
