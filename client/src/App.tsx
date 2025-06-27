@@ -12,6 +12,7 @@ import Anamnesis from "@/pages/Anamnesis";
 import Dashboard from "@/pages/Dashboard";
 import AdminPanel from "@/pages/AdminPanel";
 import NotFound from "@/pages/not-found";
+import DashboardLayout from "@/components/DashboardLayout";
 
 function AuthenticatedRouter() {
   const { hasProfile, isLoading: profileLoading } = useProfile();
@@ -34,10 +35,16 @@ function AuthenticatedRouter() {
 
   return (
     <Switch>
-      <Route path="/" component={Dashboard} />
       <Route path="/anamnesis" component={Anamnesis} />
-      <Route path="/admin" component={AdminPanel} />
-      <Route component={NotFound} />
+      <Route path="/">
+        <DashboardLayout>
+          <Switch>
+            <Route path="/" component={Dashboard} />
+            <Route path="/admin" component={AdminPanel} />
+            <Route component={NotFound} />
+          </Switch>
+        </DashboardLayout>
+      </Route>
     </Switch>
   );
 }

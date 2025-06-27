@@ -1,0 +1,160 @@
+import { useState } from "react";
+import { Sidebar, SidebarBody, SidebarLink } from "@/components/ui/sidebar";
+import { useAuth } from "@/hooks/useAuth";
+import { useLocation } from "wouter";
+import { 
+  LayoutDashboard, 
+  User, 
+  Settings, 
+  LogOut, 
+  Shield,
+  Utensils,
+  BarChart3
+} from "lucide-react";
+import { motion } from "framer-motion";
+
+interface DashboardLayoutProps {
+  children: React.ReactNode;
+}
+
+export default function DashboardLayout({ children }: DashboardLayoutProps) {
+  const { user } = useAuth();
+  const [, setLocation] = useLocation();
+  const [open, setOpen] = useState(false);
+
+  const handleLogout = async () => {
+    try {
+      await fetch('/api/logout', {
+        method: 'POST',
+        credentials: 'include',
+      });
+      setLocation('/auth');
+    } catch (error) {
+      console.error('Logout error:', error);
+    }
+  };
+
+  const links = [
+    {
+      label: "Dashboard",
+      href: "/",
+      icon: <LayoutDashboard className="h-5 w-5 flex-shrink-0" />,
+    },
+    {
+      label: "Perfil",
+      href: "/profile",
+      icon: <User className="h-5 w-5 flex-shrink-0" />,
+    },
+    {
+      label: "Nutrição",
+      href: "/nutrition",
+      icon: <Utensils className="h-5 w-5 flex-shrink-0" />,
+    },
+    {
+      label: "Relatórios",
+      href: "/reports",
+      icon: <BarChart3 className="h-5 w-5 flex-shrink-0" />,
+    },
+    {
+      label: "Configurações",
+      href: "/settings",
+      icon: <Settings className="h-5 w-5 flex-shrink-0" />,
+    },
+  ];
+
+  // Add admin link if user has admin privileges
+  if (user?.role === 'admin' || user?.role === 'superadmin') {
+    links.push({
+      label: "Admin Panel",
+      href: "/admin",
+      icon: <Shield className="h-5 w-5 flex-shrink-0" />,
+    });
+  }
+
+  return (
+    <div className="flex flex-col md:flex-row bg-slate-950 w-full flex-1 min-h-screen overflow-hidden">
+      <Sidebar open={open} setOpen={setOpen}>
+        <SidebarBody className="justify-between gap-10">
+          <div className="flex flex-col flex-1 overflow-y-auto overflow-x-hidden">
+            {open ? <Logo /> : <LogoIcon />}
+            <div className="mt-8 flex flex-col gap-2">
+              {links.map((link, idx) => (
+                <SidebarLink key={idx} link={link} />
+              ))}
+            </div>
+          </div>
+          <div className="border-t border-emerald-500/20 pt-4">
+            <div className="mb-4">
+              <SidebarLink
+                link={{
+                  label: user?.firstName ? `${user.firstName} ${user.lastName || ''}`.trim() : user?.email?.split('@')[0] || 'Usuário',
+                  href: "/profile",
+                  icon: user?.profileImageUrl ? (
+                    <img
+                      src={user.profileImageUrl}
+                      className="h-7 w-7 flex-shrink-0 rounded-full object-cover border-2 border-emerald-400"
+                      alt="Profile"
+                    />
+                  ) : (
+                    <div className="h-7 w-7 flex-shrink-0 rounded-full bg-gradient-to-br from-emerald-500 to-teal-500 flex items-center justify-center">
+                      <User className="h-4 w-4 text-white" />
+                    </div>
+                  ),
+                }}
+              />
+            </div>
+            <button
+              onClick={handleLogout}
+              className="flex items-center justify-start gap-3 group/sidebar py-3 px-3 rounded-lg hover:bg-red-500/10 transition-all duration-200 cursor-pointer border border-transparent hover:border-red-500/20 w-full"
+            >
+              <LogOut className="h-5 w-5 text-red-400 group-hover/sidebar:text-red-300 transition-colors" />
+              <motion.span
+                animate={{
+                  display: open ? "inline-block" : "none",
+                  opacity: open ? 1 : 0,
+                }}
+                className="text-slate-200 group-hover/sidebar:text-red-300 text-sm group-hover/sidebar:translate-x-1 transition duration-200 whitespace-pre inline-block !p-0 !m-0 font-medium"
+              >
+                Sair
+              </motion.span>
+            </button>
+          </div>
+        </SidebarBody>
+      </Sidebar>
+      
+      {/* Main Content */}
+      <div className="flex flex-1 overflow-hidden">
+        <div className="flex-1 overflow-y-auto">
+          {children}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export const Logo = () => {
+  return (
+    <div className="font-normal flex space-x-2 items-center text-sm py-1 relative z-20">
+      <div className="h-8 w-8 bg-gradient-to-br from-emerald-500 to-teal-500 rounded-lg flex-shrink-0 flex items-center justify-center shadow-lg">
+        <span className="text-white font-bold text-sm">M</span>
+      </div>
+      <motion.span
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        className="font-bold text-emerald-400 whitespace-pre text-lg"
+      >
+        MetaFit
+      </motion.span>
+    </div>
+  );
+};
+
+export const LogoIcon = () => {
+  return (
+    <div className="font-normal flex space-x-2 items-center text-sm py-1 relative z-20">
+      <div className="h-8 w-8 bg-gradient-to-br from-emerald-500 to-teal-500 rounded-lg flex-shrink-0 flex items-center justify-center shadow-lg">
+        <span className="text-white font-bold text-sm">M</span>
+      </div>
+    </div>
+  );
+};
