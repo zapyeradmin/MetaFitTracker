@@ -73,8 +73,8 @@ export default function MealPlans() {
     if (!activeAnamnesis) return { calories: 2000, protein: 150, carbs: 200, fats: 65 };
     
     // Usar dados da anamnesis para calcular metas
-    const customMacros = activeAnamnesis.customMacros as any;
-    const targetCalories = activeAnamnesis.targetCalories || 2000;
+    const customMacros = (activeAnamnesis as any).customMacros;
+    const targetCalories = (activeAnamnesis as any).targetCalories || 2000;
     
     return {
       calories: targetCalories,
@@ -220,70 +220,69 @@ export default function MealPlans() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-emerald-900 p-4 md:p-8">
-      <div className="max-w-5xl mx-auto">
-        {/* Header */}
-        <header className="flex flex-wrap justify-between items-center mb-8 gap-4">
-          <div>
-            <h1 className="text-3xl md:text-4xl font-bold text-white mb-2">
-              Meu Plano Alimentar
-            </h1>
-            <p className="text-lg text-gray-400">
-              Construa e organize a sua dieta diária
-            </p>
-          </div>
-          <Button
-            onClick={addNewMeal}
-            className="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold py-2 px-6 rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-emerald-500/25"
-          >
-            <Plus className="h-4 w-4 mr-2" />
-            Adicionar Refeição
-          </Button>
-        </header>
-
-        {/* Resumo do Dia */}
-        <div className="bg-gray-800/70 backdrop-blur-xl border border-emerald-500/20 rounded-2xl p-6 mb-8 hover:border-emerald-400/40 transition-all duration-300 hover:shadow-lg hover:shadow-emerald-500/10">
-          <h2 className="text-2xl font-bold mb-4 text-white">Resumo do Dia</h2>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            <ProgressBar
-              label="Calorias"
-              current={dailyTotals.calories}
-              target={targets.calories}
-              unit="kcal"
-            />
-            <ProgressBar
-              label="Proteínas"
-              current={dailyTotals.protein}
-              target={targets.protein}
-              unit="g"
-            />
-            <ProgressBar
-              label="Carboidratos"
-              current={dailyTotals.carbs}
-              target={targets.carbs}
-              unit="g"
-            />
-            <ProgressBar
-              label="Gorduras"
-              current={dailyTotals.fats}
-              target={targets.fats}
-              unit="g"
-            />
-          </div>
+    <div className="w-full space-y-6">
+      {/* Header */}
+      <header className="flex flex-wrap justify-between items-center gap-4">
+        <div>
+          <h1 className="text-3xl md:text-4xl font-bold text-white mb-2">
+            Meu Plano Alimentar
+          </h1>
+          <p className="text-lg text-gray-400">
+            Construa e organize a sua dieta diária
+          </p>
         </div>
+        <Button
+          onClick={addNewMeal}
+          className="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold py-2 px-6 rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-emerald-500/25"
+        >
+          <Plus className="h-4 w-4 mr-2" />
+          Adicionar Refeição
+        </Button>
+      </header>
 
-        {/* Lista de Refeições */}
-        <div className="space-y-6">
-          {mealPlan.map((meal, mealIndex) => (
-            <div
-              key={mealIndex}
-              className={`bg-gray-800/70 backdrop-blur-xl border border-emerald-500/20 rounded-2xl p-6 transition-all duration-300 hover:border-emerald-400/40 hover:shadow-lg hover:shadow-emerald-500/10 hover:-translate-y-1 ${
-                meal.isCompleted ? 'opacity-60 border-l-4 border-l-emerald-500' : ''
-              }`}
-              draggable
-              onDragStart={() => setDraggedItem(mealIndex)}
-              onDragEnd={() => setDraggedItem(null)}
-            >
+      {/* Resumo do Dia */}
+      <div className="bg-gray-800/70 backdrop-blur-xl border border-emerald-500/20 rounded-2xl p-6 hover:border-emerald-400/40 transition-all duration-300 hover:shadow-lg hover:shadow-emerald-500/10">
+        <h2 className="text-2xl font-bold mb-4 text-white">Resumo do Dia</h2>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+          <ProgressBar
+            label="Calorias"
+            current={dailyTotals.calories}
+            target={targets.calories}
+            unit="kcal"
+          />
+          <ProgressBar
+            label="Proteínas"
+            current={dailyTotals.protein}
+            target={targets.protein}
+            unit="g"
+          />
+          <ProgressBar
+            label="Carboidratos"
+            current={dailyTotals.carbs}
+            target={targets.carbs}
+            unit="g"
+          />
+          <ProgressBar
+            label="Gorduras"
+            current={dailyTotals.fats}
+            target={targets.fats}
+            unit="g"
+          />
+        </div>
+      </div>
+
+      {/* Lista de Refeições */}
+      <div className="space-y-6">
+        {mealPlan.map((meal, mealIndex) => (
+          <div
+            key={mealIndex}
+            className={`bg-gray-800/70 backdrop-blur-xl border border-emerald-500/20 rounded-2xl p-6 transition-all duration-300 hover:border-emerald-400/40 hover:shadow-lg hover:shadow-emerald-500/10 hover:-translate-y-1 ${
+              meal.isCompleted ? 'opacity-60 border-l-4 border-l-emerald-500' : ''
+            }`}
+            draggable
+            onDragStart={() => setDraggedItem(mealIndex)}
+            onDragEnd={() => setDraggedItem(null)}
+          >
               <div className="flex flex-wrap justify-between items-center mb-3 gap-2">
                 <div className="flex items-center gap-4">
                   <GripVertical className="h-5 w-5 text-gray-500 cursor-move" />
@@ -437,7 +436,6 @@ export default function MealPlans() {
             </div>
           ))}
         </div>
-      </div>
     </div>
   );
 }

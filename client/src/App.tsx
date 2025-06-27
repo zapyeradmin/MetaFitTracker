@@ -54,7 +54,11 @@ function AuthenticatedRouter() {
           <AdminPanel />
         </DashboardLayout>
       </Route>
-      <Route path="/nutrição" component={MealPlans} />
+      <Route path="/nutrição">
+        <DashboardLayout>
+          <MealPlans />
+        </DashboardLayout>
+      </Route>
       <Route path="/">
         <DashboardLayout>
           <Dashboard />
