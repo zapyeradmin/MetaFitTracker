@@ -230,6 +230,89 @@ export class DatabaseStorage implements IStorage {
     
     return updatedAnamnesis;
   }
+
+  // Notification operations
+  async getUserNotifications(userId: string): Promise<Notification[]> {
+    return await db
+      .select()
+      .from(notifications)
+      .where(eq(notifications.userId, userId))
+      .orderBy(desc(notifications.createdAt));
+  }
+
+  async getUnreadNotifications(userId: string): Promise<Notification[]> {
+    return await db
+      .select()
+      .from(notifications)
+      .where(and(
+        eq(notifications.userId, userId),
+        eq(notifications.isRead, false),
+        eq(notifications.isActive, true)
+      ))
+      .orderBy(desc(notifications.createdAt));
+  }
+
+  async createNotification(notificationData: InsertNotification): Promise<Notification> {
+    const [notification] = await db
+      .insert(notifications)
+      .values({
+        id: crypto.randomUUID(),
+        ...notificationData,
+      })
+      .returning();
+    return notification;
+  }
+
+  async markNotificationAsRead(notificationId: string): Promise<void> {
+    await db
+      .update(notifications)
+      .set({ isRead: true })
+      .where(eq(notifications.id, notificationId));
+  }
+
+  async deleteNotification(notificationId: string): Promise<void> {
+    await db
+      .delete(notifications)
+      .where(eq(notifications.id, notificationId));
+  }
+
+  // Reminder settings operations
+  async getUserReminderSettings(userId: string): Promise<ReminderSettings[]> {
+    return await db
+      .select()
+      .from(reminderSettings)
+      .where(eq(reminderSettings.userId, userId))
+      .orderBy(desc(reminderSettings.createdAt));
+  }
+
+  async createReminderSettings(settingsData: InsertReminderSettings): Promise<ReminderSettings> {
+    const [settings] = await db
+      .insert(reminderSettings)
+      .values({
+        id: crypto.randomUUID(),
+        ...settingsData,
+      })
+      .returning();
+    return settings;
+  }
+
+  async updateReminderSettings(settingsId: string, settingsData: Partial<InsertReminderSettings>): Promise<ReminderSettings | undefined> {
+    const [settings] = await db
+      .update(reminderSettings)
+      .set({
+        ...settingsData,
+        updatedAt: new Date()
+      })
+      .where(eq(reminderSettings.id, settingsId))
+      .returning();
+    return settings;
+  }
+
+  async deleteReminderSettings(settingsId: string): Promise<void> {
+    await db
+      .delete(reminderSettings)
+      .where(eq(reminderSettings.id, settingsId));
+  }
 }
 
 export const storage = new DatabaseStorage();
