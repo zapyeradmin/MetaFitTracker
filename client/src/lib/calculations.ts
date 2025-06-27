@@ -7,6 +7,26 @@ export interface MetabolicCalculations {
   waterIntake: number;
 }
 
+// Custom rounding function: only round up if decimal >= 0.5, otherwise truncate
+function customRound(value: number): number {
+  const decimal = value - Math.floor(value);
+  if (decimal >= 0.5) {
+    return Math.ceil(value);
+  } else {
+    return Math.floor(value);
+  }
+}
+
+// Test function for custom rounding (can be removed after verification)
+export function testCustomRounding() {
+  console.log('Testing custom rounding:');
+  console.log('2583.5 → ', customRound(2583.5)); // Should be 2584
+  console.log('2785.4 → ', customRound(2785.4)); // Should be 2785
+  console.log('1500.6 → ', customRound(1500.6)); // Should be 1501
+  console.log('1500.3 → ', customRound(1500.3)); // Should be 1500
+  console.log('1500.5 → ', customRound(1500.5)); // Should be 1501
+}
+
 export interface MacronutrientData {
   protein: { grams: number; calories: number; percentage: number };
   carbs: { grams: number; calories: number; percentage: number };
@@ -80,7 +100,7 @@ export function calculateMetabolics(profile: UserProfile, age: number): Metaboli
 
   return {
     tmb: Math.round(tmb),
-    get: Math.round(get),
+    get: customRound(get),
     dailyCalories: Math.round(dailyCalories),
     waterIntake: Math.round(waterIntake)
   };

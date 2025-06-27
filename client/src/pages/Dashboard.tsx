@@ -24,7 +24,7 @@ import {
 import MacroEditor from "@/components/MacroEditor";
 import MacroChart from "@/components/Charts/MacroChart";
 import ProgressChart from "@/components/Charts/ProgressChart";
-import { calculateMetabolics, calculateMacronutrients, calculateAge, validateMacroCalculation } from "@/lib/calculations";
+import { calculateMetabolics, calculateMacronutrients, calculateAge, validateMacroCalculation, testCustomRounding } from "@/lib/calculations";
 import type { UserProfile } from "@shared/schema";
 
 export default function Dashboard() {
@@ -46,6 +46,13 @@ export default function Dashboard() {
       return;
     }
   }, [isAuthenticated, isLoading, toast]);
+
+  // Test custom rounding function (temporary)
+  useEffect(() => {
+    if (isAuthenticated && !isLoading) {
+      testCustomRounding();
+    }
+  }, [isAuthenticated, isLoading]);
 
   const { data: profile, isLoading: profileLoading, error } = useQuery<UserProfile>({
     queryKey: ["/api/profile"],
