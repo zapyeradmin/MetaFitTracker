@@ -40,6 +40,7 @@ export interface IStorage {
   getActiveAnamnesis(userId: string): Promise<Anamnesis | undefined>;
   createAnamnesis(anamnesis: InsertAnamnesis): Promise<Anamnesis>;
   setActiveAnamnesis(userId: string, anamnesisId: string): Promise<void>;
+  updateActiveAnamnesisCustomMacros(userId: string, customMacros: any): Promise<Anamnesis | undefined>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -193,6 +194,22 @@ export class DatabaseStorage implements IStorage {
       .update(anamnesis)
       .set({ isActive: true })
       .where(eq(anamnesis.id, anamnesisId));
+  }
+
+  async updateActiveAnamnesisCustomMacros(userId: string, customMacros: any): Promise<Anamnesis | undefined> {
+    const [updatedAnamnesis] = await db
+      .update(anamnesis)
+      .set({ 
+        customMacros,
+        updatedAt: new Date()
+      })
+      .where(and(
+        eq(anamnesis.userId, userId),
+        eq(anamnesis.isActive, true)
+      ))
+      .returning();
+    
+    return updatedAnamnesis;
   }
 }
 

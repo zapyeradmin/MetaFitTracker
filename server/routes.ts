@@ -124,7 +124,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.patch('/api/profile/macros', isAuthenticated, async (req: any, res) => {
+  app.patch('/api/anamneses/active/macros', isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.session.userId;
       
@@ -145,11 +145,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
         });
       }
       
-      const profile = await storage.updateUserProfile(userId, {
-        customMacros: macros,
-      });
+      const updatedAnamnesis = await storage.updateActiveAnamnesisCustomMacros(userId, macros);
       
-      res.json(profile);
+      res.json(updatedAnamnesis);
     } catch (error) {
       if (error instanceof z.ZodError) {
         return res.status(400).json({ 

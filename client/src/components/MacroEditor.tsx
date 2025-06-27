@@ -7,22 +7,22 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Slider } from "@/components/ui/slider";
 import { Edit } from "lucide-react";
-import type { UserProfile } from "@shared/schema";
+import type { Anamnesis } from "@shared/schema";
 import type { MetabolicCalculations } from "@/lib/calculations";
 
 interface MacroEditorProps {
-  profile: UserProfile;
+  anamnesis: Anamnesis;
   calculations: MetabolicCalculations;
 }
 
-export default function MacroEditor({ profile, calculations }: MacroEditorProps) {
+export default function MacroEditor({ anamnesis, calculations }: MacroEditorProps) {
   const { toast } = useToast();
   const queryClient = useQueryClient();
   const [isOpen, setIsOpen] = useState(false);
   
   // Initialize with custom macros or default values
-  const defaultMacros = getDefaultMacros(profile.objective);
-  const currentMacros = profile.customMacros || defaultMacros;
+  const defaultMacros = getDefaultMacros(anamnesis.objective);
+  const currentMacros = anamnesis.customMacros || defaultMacros;
   
   const [protein, setProtein] = useState(currentMacros.protein);
   const [carbs, setCarbs] = useState(currentMacros.carbs);
@@ -30,10 +30,10 @@ export default function MacroEditor({ profile, calculations }: MacroEditorProps)
 
   const updateMacrosMutation = useMutation({
     mutationFn: async (macros: { protein: number; carbs: number; fats: number }) => {
-      await apiRequest("PATCH", "/api/profile/macros", macros);
+      await apiRequest("PATCH", "/api/anamneses/active/macros", macros);
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/profile"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/anamneses/active"] });
       toast({
         title: "Sucesso!",
         description: "Macronutrientes atualizados com sucesso.",
