@@ -34,7 +34,7 @@ export default function Intensity({ data, updateData }: IntensityProps) {
 
   return (
     <div>
-      <h2 className="text-2xl font-semibold font-[Poppins] mb-6">Intensidade do seu objetivo</h2>
+      <h2 className="text-2xl font-semibold font-[Poppins] mb-6">Escolha uma Intensidade</h2>
       <div className="space-y-4">
         {options.map((option) => {
           const isSelected = data.intensity === option.value;

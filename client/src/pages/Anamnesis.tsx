@@ -179,7 +179,7 @@ export default function Anamnesis() {
     "Dados Pessoais",
     "Dados Físicos", 
     "Objetivos",
-    "Intensidade",
+    "Intensidade do seu Objetivo",
     "Atividade",
     "Localização"
   ];
