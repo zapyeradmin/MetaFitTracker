@@ -11,7 +11,9 @@ import {
   Utensils,
   BarChart3,
   Database,
-  Bell
+  Bell,
+  Menu,
+  X
 } from "lucide-react";
 import { motion } from "framer-motion";
 import logoExpanded from "@assets/logo-metafit-ai_1750995020911.png";
@@ -25,7 +27,7 @@ interface DashboardLayoutProps {
 export default function DashboardLayout({ children }: DashboardLayoutProps) {
   const { user } = useAuth();
   const [, setLocation] = useLocation();
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(true);
 
   const handleLogout = async () => {
     try {
@@ -78,8 +80,20 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
       <Sidebar open={open} setOpen={setOpen}>
         <SidebarBody className="justify-between gap-10">
           <div className="flex flex-col flex-1 overflow-y-auto overflow-x-hidden">
-            {open ? <Logo /> : <LogoIcon />}
-            <div className="mt-8 flex flex-col gap-2">
+            {/* Header with Logo and Toggle Button */}
+            <div className="flex items-center justify-between mb-8">
+              <div className="flex-1">
+                {open ? <Logo /> : <LogoIcon />}
+              </div>
+              <button
+                onClick={() => setOpen(!open)}
+                className="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/20 hover:border-emerald-500/40 transition-all duration-200 text-emerald-400 hover:text-emerald-300"
+              >
+                {open ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+              </button>
+            </div>
+            
+            <div className="flex flex-col gap-2">
               {links.map((link, idx) => (
                 <SidebarLink key={idx} link={link} />
               ))}
