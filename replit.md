@@ -269,6 +269,9 @@ MetaFit is a comprehensive fitness and nutrition application that provides perso
 - June 27, 2025 - Corrigida inconsistência final: usuário osmkt13@gmail.com sincronizado com perfil completo
 - June 27, 2025 - Sistema 100% operacional: 2 usuários, 2 perfis sincronizados, todas funcionalidades ativas
 - June 27, 2025 - Aplicação pronta para novas implementações conforme futuro PRD
+- June 27, 2025 - Expandida seção de informações do usuário no Dashboard com dados completos da anamnesis
+- June 27, 2025 - Adicionadas informações: Meta de Peso (com diferença), Intensidade do Objetivo e Coeficiente de Atividade Física
+- June 27, 2025 - Melhorado layout responsivo com duas seções organizadas e badges diferenciados por categoria
 
 ## User Preferences
 
