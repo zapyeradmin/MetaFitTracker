@@ -164,28 +164,28 @@ export default function MetaDados() {
                       </div>
                       <div>
                         <CardTitle className="text-white text-lg font-semibold">
-                          {anamnesis.fullName}
+                          {(anamnesis as any)?.fullName}
                         </CardTitle>
                         <div className="flex items-center gap-2 text-sm text-slate-300 mt-1">
                           <Calendar className="w-4 h-4" />
                           <span>
-                            Criada em {format(new Date(anamnesis.createdAt!), "dd 'de' MMM 'de' yyyy", { locale: ptBR })}
+                            Criada em {format(new Date((anamnesis as any)?.createdAt!), "dd 'de' MMM 'de' yyyy", { locale: ptBR })}
                           </span>
                         </div>
                       </div>
                     </div>
                     
                     <div className="flex items-center gap-2">
-                      {anamnesis.isActive && (
+                      {(anamnesis as any)?.isActive && (
                         <Badge className="bg-emerald-500/10 text-emerald-400 border-emerald-500/20 hover:bg-emerald-500/20">
                           <Clock className="w-3 h-3 mr-1" />
                           Ativa
                         </Badge>
                       )}
-                      {!anamnesis.isActive && (
+                      {!(anamnesis as any)?.isActive && (
                         <Button
                           size="sm"
-                          onClick={() => activateAnamnesisMutation.mutate(anamnesis.id)}
+                          onClick={() => activateAnamnesisMutation.mutate((anamnesis as any)?.id)}
                           disabled={activateAnamnesisMutation.isPending}
                           className="bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/20"
                         >
@@ -219,7 +219,7 @@ export default function MetaDados() {
                             <span>Data de Nascimento</span>
                           </div>
                           <div className="text-white text-sm">
-                            {format(new Date(anamnesis.birthDate), "dd/MM/yyyy")}
+                            {format(new Date((anamnesis as any)?.birthDate), "dd/MM/yyyy")}
                           </div>
                         </div>
                         
@@ -276,7 +276,7 @@ export default function MetaDados() {
                             <span>Peso Atual → Meta</span>
                           </div>
                           <div className="text-white text-sm font-medium">
-                            {anamnesis.currentWeight}kg → {anamnesis.goalWeight}kg
+                            {(anamnesis as any)?.currentWeight}kg → {(anamnesis as any)?.goalWeight}kg
                           </div>
                         </div>
 
@@ -286,7 +286,7 @@ export default function MetaDados() {
                             <span>Coeficiente de Atividade</span>
                           </div>
                           <div className="text-white text-sm">
-                            {String(anamnesis.activityFactor)}
+                            {String((anamnesis as any)?.activityFactor)}
                           </div>
                         </div>
                       </div>
