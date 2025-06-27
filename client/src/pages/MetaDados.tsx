@@ -89,7 +89,7 @@ export default function MetaDados() {
 
   return (
     <DashboardLayout>
-      <div className="pl-0 pr-6 py-6">
+      <div className="-ml-4 pl-4 pr-6 py-6">
         <div className="max-w-7xl space-y-8">
         {/* Header */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pt-4">
