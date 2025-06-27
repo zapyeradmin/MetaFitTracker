@@ -24,9 +24,9 @@ export default function MacroEditor({ anamnesis, calculations }: MacroEditorProp
   const defaultMacros = getDefaultMacros(anamnesis.objective || 'Manutenção');
   const currentMacros = anamnesis.customMacros || defaultMacros;
   
-  const [protein, setProtein] = useState(currentMacros?.protein || defaultMacros.protein);
-  const [carbs, setCarbs] = useState(currentMacros?.carbs || defaultMacros.carbs);
-  const [fats, setFats] = useState(currentMacros?.fats || defaultMacros.fats);
+  const [protein, setProtein] = useState((currentMacros as any)?.protein || defaultMacros.protein);
+  const [carbs, setCarbs] = useState((currentMacros as any)?.carbs || defaultMacros.carbs);
+  const [fats, setFats] = useState((currentMacros as any)?.fats || defaultMacros.fats);
 
   const updateMacrosMutation = useMutation({
     mutationFn: async (macros: { protein: number; carbs: number; fats: number }) => {

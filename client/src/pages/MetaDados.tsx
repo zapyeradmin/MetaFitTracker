@@ -286,7 +286,7 @@ export default function MetaDados() {
                             <span>Coeficiente de Atividade</span>
                           </div>
                           <div className="text-white text-sm">
-                            {anamnesis.activityFactor}
+                            {String(anamnesis.activityFactor)}
                           </div>
                         </div>
                       </div>
@@ -350,7 +350,7 @@ export default function MetaDados() {
                               <span>Proteínas</span>
                             </div>
                             <div className="text-white text-sm">
-                              {typeof anamnesis.customMacros === 'object' && anamnesis.customMacros?.protein ? `${anamnesis.customMacros.protein}%` : 'Não definido'}
+                              {typeof anamnesis.customMacros === 'object' && (anamnesis.customMacros as any)?.protein ? `${(anamnesis.customMacros as any).protein}%` : 'Não definido'}
                             </div>
                           </div>
                           
@@ -363,7 +363,7 @@ export default function MetaDados() {
                               <span>Carboidratos</span>
                             </div>
                             <div className="text-white text-sm">
-                              {typeof anamnesis.customMacros === 'object' && anamnesis.customMacros?.carbs ? `${anamnesis.customMacros.carbs}%` : 'Não definido'}
+                              {typeof anamnesis.customMacros === 'object' && (anamnesis.customMacros as any)?.carbs ? `${(anamnesis.customMacros as any).carbs}%` : 'Não definido'}
                             </div>
                           </div>
                           
@@ -376,7 +376,7 @@ export default function MetaDados() {
                               <span>Gorduras</span>
                             </div>
                             <div className="text-white text-sm">
-                              {typeof anamnesis.customMacros === 'object' && anamnesis.customMacros?.fats ? `${anamnesis.customMacros.fats}%` : 'Não definido'}
+                              {typeof anamnesis.customMacros === 'object' && (anamnesis.customMacros as any)?.fats ? `${(anamnesis.customMacros as any).fats}%` : 'Não definido'}
                             </div>
                           </div>
                         </div>

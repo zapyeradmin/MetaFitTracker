@@ -222,7 +222,7 @@ export default function AdminPanel() {
                   </div>
                 </CardHeader>
                 <CardContent>
-                  <div className="text-2xl font-bold text-white">{stats.totalUsers}</div>
+                  <div className="text-2xl font-bold text-white">{(stats as any)?.totalUsers || 0}</div>
                 </CardContent>
               </Card>
 
@@ -234,9 +234,9 @@ export default function AdminPanel() {
                   </div>
                 </CardHeader>
                 <CardContent>
-                  <div className="text-2xl font-bold text-white">{stats.totalProfiles}</div>
+                  <div className="text-2xl font-bold text-white">{(stats as any)?.totalProfiles || 0}</div>
                   <p className="text-xs text-slate-400">
-                    {stats.profileCompletionRate}% de conclusão
+                    {(stats as any)?.profileCompletionRate || 0}% de conclusão
                   </p>
                 </CardContent>
               </Card>
@@ -250,7 +250,7 @@ export default function AdminPanel() {
                 </CardHeader>
                 <CardContent>
                   <div className="text-2xl font-bold text-white">
-                    {(stats.usersByRole.admin || 0) + (stats.usersByRole.superadmin || 0)}
+                    {((stats as any)?.usersByRole?.admin || 0) + ((stats as any)?.usersByRole?.superadmin || 0)}
                   </div>
                 </CardContent>
               </Card>
@@ -264,7 +264,7 @@ export default function AdminPanel() {
                 </CardHeader>
                 <CardContent>
                   <div className="text-2xl font-bold text-white">
-                    {stats.usersByRole.user || 0}
+                    {(stats as any)?.usersByRole?.user || 0}
                   </div>
                 </CardContent>
               </Card>
