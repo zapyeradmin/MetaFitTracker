@@ -56,7 +56,7 @@ export default function NotificationLink({ open = true }: NotificationLinkProps)
               />
             </motion.div>
           ) : (
-            <Bell className="h-6 w-6 flex-shrink-0 text-slate-400 group-hover/sidebar:text-emerald-400 transition-colors" />
+            <Bell className="h-6 w-6 flex-shrink-0 text-emerald-400 group-hover/sidebar:text-emerald-300 transition-colors" />
           )}
           
           {unreadCount > 0 && (
