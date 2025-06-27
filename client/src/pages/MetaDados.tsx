@@ -218,9 +218,11 @@ export default function MetaDados() {
       </Sidebar>
       
       <div 
-        className={`fixed inset-0 w-screen h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 overflow-auto transition-all duration-300 ${
-          sidebarOpen ? 'ml-[280px]' : 'ml-[70px]'
-        }`}
+        className="fixed inset-0 w-screen h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 overflow-auto"
+        style={{
+          marginLeft: sidebarOpen ? '280px' : '70px',
+          transition: 'margin-left 0.3s ease'
+        }}
       >
         {/* Background Effects */}
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(16,185,129,0.15),transparent_60%)]" />
@@ -229,7 +231,7 @@ export default function MetaDados() {
         
         {/* Content */}
         <div className="relative z-10 w-full h-full">
-          <div className="ml-0 md:ml-[280px] px-6 py-8 pt-20 md:pt-8 max-w-none">
+          <div className="px-6 py-8 max-w-none">
             {/* Header */}
             <div className="mb-8">
               <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
