@@ -186,7 +186,7 @@ export class NotificationScheduler {
           type,
           title,
           message,
-          scheduledFor: new Date().toISOString(),
+          scheduledFor: new Date(),
         }),
       });
       
