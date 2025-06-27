@@ -183,61 +183,61 @@ export default function Dashboard() {
               {/* TMB and GET Cards */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
                 <Card className="glass-card border-emerald-400/20 backdrop-blur-xl bg-slate-900/40 hover:bg-slate-900/60 transition-all duration-300">
-                  <CardContent className="p-6">
-                    <div className="flex items-center justify-between mb-4">
-                      <h3 className="font-semibold font-[Poppins] text-lg text-white">TMB</h3>
-                      <div className="w-12 h-12 bg-gradient-to-br from-emerald-500 to-teal-500 rounded-lg flex items-center justify-center shadow-lg">
-                        <Flame className="text-white text-xl" />
+                  <CardContent className="p-4 sm:p-6">
+                    <div className="flex items-center justify-between mb-3 sm:mb-4">
+                      <h3 className="font-semibold font-[Poppins] text-base sm:text-lg text-white">TMB</h3>
+                      <div className="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-emerald-500 to-teal-500 rounded-lg flex items-center justify-center shadow-lg">
+                        <Flame className="text-white text-base sm:text-xl" />
                       </div>
                     </div>
                     <div className="mb-2">
-                      <span className="text-3xl font-bold text-white">{calculations.tmb.toLocaleString()}</span>
-                      <span className="text-emerald-300 ml-2 text-sm">kcal/dia</span>
+                      <span className="text-2xl sm:text-3xl font-bold text-white">{calculations.tmb.toLocaleString()}</span>
+                      <span className="text-emerald-300 ml-2 text-xs sm:text-sm">kcal/dia</span>
                     </div>
-                    <p className="text-slate-300 text-sm">Taxa Metabólica Basal</p>
+                    <p className="text-slate-300 text-xs sm:text-sm">Taxa Metabólica Basal</p>
                   </CardContent>
                 </Card>
 
                 <Card className="glass-card border-emerald-400/20 backdrop-blur-xl bg-slate-900/40 hover:bg-slate-900/60 transition-all duration-300">
-                  <CardContent className="p-6">
-                    <div className="flex items-center justify-between mb-4">
-                      <h3 className="font-semibold font-[Poppins] text-lg text-white">GET</h3>
-                      <div className="w-12 h-12 bg-gradient-to-br from-emerald-600 to-green-500 rounded-lg flex items-center justify-center shadow-lg">
-                        <Activity className="text-white text-xl" />
+                  <CardContent className="p-4 sm:p-6">
+                    <div className="flex items-center justify-between mb-3 sm:mb-4">
+                      <h3 className="font-semibold font-[Poppins] text-base sm:text-lg text-white">GET</h3>
+                      <div className="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-emerald-600 to-green-500 rounded-lg flex items-center justify-center shadow-lg">
+                        <Activity className="text-white text-base sm:text-xl" />
                       </div>
                     </div>
                     <div className="mb-2">
-                      <span className="text-3xl font-bold text-white">{calculations.get.toLocaleString()}</span>
-                      <span className="text-emerald-300 ml-2 text-sm">kcal/dia</span>
+                      <span className="text-2xl sm:text-3xl font-bold text-white">{calculations.get.toLocaleString()}</span>
+                      <span className="text-emerald-300 ml-2 text-xs sm:text-sm">kcal/dia</span>
                     </div>
-                    <p className="text-slate-300 text-sm">Gasto Energético Total</p>
+                    <p className="text-slate-300 text-xs sm:text-sm">Gasto Energético Total</p>
                   </CardContent>
                 </Card>
               </div>
 
               {/* Daily Calories */}
               <Card className="glass-card border-emerald-400/20 backdrop-blur-xl bg-slate-900/40 hover:bg-slate-900/60 transition-all duration-300">
-                <CardContent className="p-6">
-                  <div className="flex items-center justify-between mb-4">
-                    <h3 className="font-semibold font-[Poppins] text-lg text-white">Meta Calórica Diária</h3>
-                    <div className="w-12 h-12 bg-gradient-to-br from-emerald-700 to-green-600 rounded-lg flex items-center justify-center shadow-lg">
-                      <Target className="text-white text-xl" />
+                <CardContent className="p-4 sm:p-6">
+                  <div className="flex items-center justify-between mb-3 sm:mb-4">
+                    <h3 className="font-semibold font-[Poppins] text-base sm:text-lg text-white">Meta Calórica Diária</h3>
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-emerald-700 to-green-600 rounded-lg flex items-center justify-center shadow-lg">
+                      <Target className="text-white text-base sm:text-xl" />
                     </div>
                   </div>
-                  <div className="mb-4">
-                    <span className="text-4xl font-bold text-white">{calculations.dailyCalories.toLocaleString()}</span>
-                    <span className="text-emerald-300 ml-2">kcal/dia</span>
+                  <div className="mb-3 sm:mb-4">
+                    <span className="text-3xl sm:text-4xl font-bold text-white">{calculations.dailyCalories.toLocaleString()}</span>
+                    <span className="text-emerald-300 ml-2 text-sm sm:text-base">kcal/dia</span>
                   </div>
                   {/* Validation indicators */}
-                  <div className="space-y-2 text-xs mb-4">
-                    <div className="flex items-center justify-between p-2 bg-slate-800/40 rounded-lg">
+                  <div className="space-y-2 text-xs sm:text-sm mb-3 sm:mb-4">
+                    <div className="flex items-center justify-between p-2 sm:p-3 bg-slate-800/40 rounded-lg">
                       <span className="text-slate-300">Soma dos Macros:</span>
                       <span className={`font-medium ${isValidMacroCalc ? 'text-emerald-400' : 'text-red-400'}`}>
                         {totalMacroCalories.toLocaleString()} kcal
                         {isValidMacroCalc ? ' ✓' : ' ⚠️'}
                       </span>
                     </div>
-                    <div className="flex items-center justify-between p-2 bg-slate-800/40 rounded-lg">
+                    <div className="flex items-center justify-between p-2 sm:p-3 bg-slate-800/40 rounded-lg">
                       <span className="text-slate-300">Validação Gramas:</span>
                       <span className={`font-medium ${gramsCalculationValid ? 'text-emerald-400' : 'text-red-400'}`}>
                         {totalCalFromGrams.toLocaleString()} kcal
@@ -245,13 +245,13 @@ export default function Dashboard() {
                       </span>
                     </div>
                   </div>
-                  <div className="w-full bg-slate-700/50 rounded-full h-4 mb-3">
+                  <div className="w-full bg-slate-700/50 rounded-full h-3 sm:h-4 mb-3">
                     <div 
-                      className="bg-gradient-to-r from-emerald-500 to-teal-400 h-4 rounded-full transition-all duration-500 shadow-lg" 
+                      className="bg-gradient-to-r from-emerald-500 to-teal-400 h-3 sm:h-4 rounded-full transition-all duration-500 shadow-lg" 
                       style={{ width: `${Math.min((calculations.dailyCalories / calculations.get) * 100, 100)}%` }}
                     ></div>
                   </div>
-                  <p className="text-emerald-200 text-sm">
+                  <p className="text-emerald-200 text-xs sm:text-sm">
                     {activeAnamnesis.objective === 'perder_peso' ? `Déficit calórico para ${activeAnamnesis.intensity} emagrecimento` :
                      activeAnamnesis.objective === 'ganhar_massa' ? `Superávit calórico para ${activeAnamnesis.intensity} hipertrofia` :
                      'Manutenção do peso atual'}
@@ -261,50 +261,50 @@ export default function Dashboard() {
 
               {/* Macronutrients */}
               <Card className="glass-card border-emerald-400/20 backdrop-blur-xl bg-slate-900/40 hover:bg-slate-900/60 transition-all duration-300">
-                <CardContent className="p-6">
-                  <div className="flex items-center justify-between mb-6">
-                    <h3 className="font-semibold font-[Poppins] text-lg text-white">Macronutrientes</h3>
+                <CardContent className="p-4 sm:p-6">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-4 sm:mb-6 gap-3 sm:gap-0">
+                    <h3 className="font-semibold font-[Poppins] text-base sm:text-lg text-white">Macronutrientes</h3>
                     <MacroEditor anamnesis={activeAnamnesis} calculations={calculations} />
                   </div>
 
-                  <div className="grid md:grid-cols-3 gap-6">
-                    <div className="text-center p-4 rounded-xl bg-slate-800/30 hover:bg-slate-800/50 transition-all duration-300">
-                      <div className="w-16 h-16 bg-gradient-to-br from-red-500 to-pink-500 rounded-full flex items-center justify-center mx-auto mb-3 shadow-lg">
-                        <Beef className="text-white text-xl" />
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+                    <div className="text-center p-3 sm:p-4 rounded-xl bg-slate-800/30 hover:bg-slate-800/50 transition-all duration-300">
+                      <div className="w-12 h-12 sm:w-16 sm:h-16 bg-gradient-to-br from-red-500 to-pink-500 rounded-full flex items-center justify-center mx-auto mb-2 sm:mb-3 shadow-lg">
+                        <Beef className="text-white text-base sm:text-xl" />
                       </div>
                       <div className="mb-2">
-                        <div className="text-2xl font-bold text-white">{macronutrients.protein.grams}g</div>
-                        <div className="text-emerald-300 text-sm">{macronutrients.protein.calories} kcal</div>
+                        <div className="text-xl sm:text-2xl font-bold text-white">{macronutrients.protein.grams}g</div>
+                        <div className="text-emerald-300 text-xs sm:text-sm">{macronutrients.protein.calories} kcal</div>
                         <div className="text-slate-400 text-xs">({proteinCalFromGrams} cal)</div>
                       </div>
-                      <div className="text-red-400 font-semibold text-lg">{macronutrients.protein.percentage}%</div>
-                      <p className="text-slate-300 text-sm mt-1">Proteínas</p>
+                      <div className="text-red-400 font-semibold text-base sm:text-lg">{macronutrients.protein.percentage}%</div>
+                      <p className="text-slate-300 text-xs sm:text-sm mt-1">Proteínas</p>
                     </div>
 
-                    <div className="text-center p-4 rounded-xl bg-slate-800/30 hover:bg-slate-800/50 transition-all duration-300">
-                      <div className="w-16 h-16 bg-gradient-to-br from-yellow-500 to-orange-500 rounded-full flex items-center justify-center mx-auto mb-3 shadow-lg">
-                        <Wheat className="text-white text-xl" />
+                    <div className="text-center p-3 sm:p-4 rounded-xl bg-slate-800/30 hover:bg-slate-800/50 transition-all duration-300">
+                      <div className="w-12 h-12 sm:w-16 sm:h-16 bg-gradient-to-br from-yellow-500 to-orange-500 rounded-full flex items-center justify-center mx-auto mb-2 sm:mb-3 shadow-lg">
+                        <Wheat className="text-white text-base sm:text-xl" />
                       </div>
                       <div className="mb-2">
-                        <div className="text-2xl font-bold text-white">{macronutrients.carbs.grams}g</div>
-                        <div className="text-emerald-300 text-sm">{macronutrients.carbs.calories} kcal</div>
+                        <div className="text-xl sm:text-2xl font-bold text-white">{macronutrients.carbs.grams}g</div>
+                        <div className="text-emerald-300 text-xs sm:text-sm">{macronutrients.carbs.calories} kcal</div>
                         <div className="text-slate-400 text-xs">({carbsCalFromGrams} cal)</div>
                       </div>
-                      <div className="text-yellow-400 font-semibold text-lg">{macronutrients.carbs.percentage}%</div>
-                      <p className="text-slate-300 text-sm mt-1">Carboidratos</p>
+                      <div className="text-yellow-400 font-semibold text-base sm:text-lg">{macronutrients.carbs.percentage}%</div>
+                      <p className="text-slate-300 text-xs sm:text-sm mt-1">Carboidratos</p>
                     </div>
 
-                    <div className="text-center p-4 rounded-xl bg-slate-800/30 hover:bg-slate-800/50 transition-all duration-300">
-                      <div className="w-16 h-16 bg-gradient-to-br from-purple-500 to-indigo-500 rounded-full flex items-center justify-center mx-auto mb-3 shadow-lg">
-                        <Cookie className="text-white text-xl" />
+                    <div className="text-center p-3 sm:p-4 rounded-xl bg-slate-800/30 hover:bg-slate-800/50 transition-all duration-300">
+                      <div className="w-12 h-12 sm:w-16 sm:h-16 bg-gradient-to-br from-purple-500 to-indigo-500 rounded-full flex items-center justify-center mx-auto mb-2 sm:mb-3 shadow-lg">
+                        <Cookie className="text-white text-base sm:text-xl" />
                       </div>
                       <div className="mb-2">
-                        <div className="text-2xl font-bold text-white">{macronutrients.fats.grams}g</div>
-                        <div className="text-emerald-300 text-sm">{macronutrients.fats.calories} kcal</div>
+                        <div className="text-xl sm:text-2xl font-bold text-white">{macronutrients.fats.grams}g</div>
+                        <div className="text-emerald-300 text-xs sm:text-sm">{macronutrients.fats.calories} kcal</div>
                         <div className="text-slate-400 text-xs">({fatsCalFromGrams} cal)</div>
                       </div>
-                      <div className="text-purple-400 font-semibold text-lg">{macronutrients.fats.percentage}%</div>
-                      <p className="text-slate-300 text-sm mt-1">Gorduras</p>
+                      <div className="text-purple-400 font-semibold text-base sm:text-lg">{macronutrients.fats.percentage}%</div>
+                      <p className="text-slate-300 text-xs sm:text-sm mt-1">Gorduras</p>
                     </div>
                   </div>
                 </CardContent>
