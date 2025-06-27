@@ -181,7 +181,7 @@ export default function Anamnesis() {
     "Objetivos",
     "Intensidade do seu Objetivo",
     "Coeficiente de Atividade Física | CAF",
-    "Localização"
+    "Qual sua Localização?"
   ];
 
   if (isLoading) {

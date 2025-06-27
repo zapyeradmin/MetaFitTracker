@@ -17,7 +17,7 @@ export default function Location({ data, updateData }: LocationProps) {
 
   return (
     <div>
-      <h2 className="text-2xl font-semibold font-[Poppins] mb-6">Localização</h2>
+      <h2 className="text-2xl font-semibold font-[Poppins] mb-6">Selecione onde reside</h2>
       <div className="grid md:grid-cols-3 gap-6">
         <div>
           <Label htmlFor="country" className="text-sm font-medium mb-2 block">País</Label>
