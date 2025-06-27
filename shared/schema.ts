@@ -9,6 +9,7 @@ import {
   real,
   date,
   boolean,
+  serial,
 } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
@@ -163,6 +164,33 @@ export const insertReminderSettingsSchema = createInsertSchema(reminderSettings)
   updatedAt: true,
 });
 
+// Foods table for scientific nutrition database
+export const foods = pgTable("foods", {
+  id: serial("id").primaryKey(),
+  name: varchar("name", { length: 255 }).notNull(),
+  category: varchar("category", { length: 100 }).notNull(),
+  portion: varchar("portion", { length: 50 }).notNull().default("100g"),
+  calories: real("calories").notNull(),
+  proteins: real("proteins").notNull(),
+  carbohydrates: real("carbohydrates").notNull(),
+  fats: real("fats").notNull(),
+  fiber: real("fiber").default(0),
+  sodium: real("sodium").default(0),
+  relativeCost: varchar("relative_cost", { length: 50 }).default("Médio"),
+  tag: varchar("tag", { length: 50 }).default("científico"),
+  isVegan: boolean("is_vegan").default(false),
+  isVegetarian: boolean("is_vegetarian").default(true),
+  isGlutenFree: boolean("is_gluten_free").default(false),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const insertFoodSchema = createInsertSchema(foods).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
 export type LoginData = z.infer<typeof loginSchema>;
@@ -175,3 +203,5 @@ export type InsertNotification = z.infer<typeof insertNotificationSchema>;
 export type Notification = typeof notifications.$inferSelect;
 export type InsertReminderSettings = z.infer<typeof insertReminderSettingsSchema>;
 export type ReminderSettings = typeof reminderSettings.$inferSelect;
+export type InsertFood = z.infer<typeof insertFoodSchema>;
+export type Food = typeof foods.$inferSelect;
