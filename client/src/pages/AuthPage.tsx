@@ -52,12 +52,37 @@ export default function AuthPage() {
       const res = await apiRequest("POST", "/api/login", data);
       return await res.json();
     },
-    onSuccess: (user) => {
+    onSuccess: async (user) => {
       queryClient.setQueryData(["/api/auth/user"], user);
-      toast({
-        title: "Login realizado com sucesso",
-        description: `Bem-vindo, ${user.firstName}!`,
-      });
+      
+      // Verificar se o usuário tem perfil completo
+      try {
+        const profileRes = await apiRequest("GET", "/api/profile");
+        const profile = await profileRes.json();
+        
+        if (profile && profile.fullName) {
+          // Usuário tem perfil completo - redirecionar para Dashboard
+          setLocation("/");
+          toast({
+            title: "Login realizado com sucesso",
+            description: `Bem-vindo de volta, ${user.firstName}!`,
+          });
+        } else {
+          // Usuário não tem perfil - redirecionar para anamnese
+          setLocation("/anamnesis");
+          toast({
+            title: "Complete seu perfil",
+            description: "Vamos finalizar seu cadastro com algumas informações importantes.",
+          });
+        }
+      } catch (error) {
+        // Erro ao buscar perfil - redirecionar para anamnese por segurança
+        setLocation("/anamnesis");
+        toast({
+          title: "Login realizado com sucesso",
+          description: `Bem-vindo, ${user.firstName}! Vamos completar seu perfil.`,
+        });
+      }
     },
     onError: (error: Error) => {
       toast({
@@ -75,9 +100,11 @@ export default function AuthPage() {
     },
     onSuccess: (user) => {
       queryClient.setQueryData(["/api/auth/user"], user);
+      // Novos usuários sempre devem completar a anamnese
+      setLocation("/anamnesis");
       toast({
         title: "Cadastro realizado com sucesso",
-        description: `Bem-vindo ao MetaFit, ${user.firstName}!`,
+        description: `Bem-vindo ao MetaFit, ${user.firstName}! Vamos completar seu perfil.`,
       });
     },
     onError: (error: Error) => {

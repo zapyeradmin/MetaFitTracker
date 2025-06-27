@@ -149,6 +149,10 @@ MetaFit is a comprehensive fitness and nutrition application that provides perso
 - June 27, 2025 - Created complete Profile page with emerald green design showing all user data
 - June 27, 2025 - Fixed routing structure by removing nested routes and using direct route mapping
 - June 27, 2025 - Profile page now fully functional with edit mode, profile image upload, and proper navigation
+- June 27, 2025 - Implemented intelligent authentication flow: logout redirects to Landing Page
+- June 27, 2025 - Login checks for completed anamnesis - redirects to Dashboard if complete, Anamnesis if incomplete
+- June 27, 2025 - Registration always redirects to Anamnesis (mandatory first-time setup)
+- June 27, 2025 - Updated sidebar Admin Panel visibility - only shows for admin/superadmin users with orange accent
 
 ## User Preferences
 

@@ -28,7 +28,8 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
         method: 'POST',
         credentials: 'include',
       });
-      setLocation('/auth');
+      // Redirecionar para a Landing Page após logout
+      window.location.href = '/landing';
     } catch (error) {
       console.error('Logout error:', error);
     }
