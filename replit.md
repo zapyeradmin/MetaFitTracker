@@ -132,6 +132,8 @@ MetaFit is a comprehensive fitness and nutrition application that provides perso
 - June 26, 2025 - Added interactive animations, hover effects, and selection indicators to objective cards
 - June 26, 2025 - Replaced objective icons with custom PNG images provided by user
 - June 26, 2025 - Updated anamnesis step titles: "Intensidade" → "Intensidade do seu Objetivo", "Atividade" → "Coeficiente de Atividade Física | CAF"
+- June 26, 2025 - Changed "Localização" title to "Qual sua Localização?" for better user experience
+- June 26, 2025 - Fixed location selection boxes: replaced orange colors with emerald green theme and modernized layout
 
 ## User Preferences
 
