@@ -95,9 +95,9 @@ export default function MetaDados() {
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,rgba(16,185,129,0.05),transparent_50%)]" />
         
         <div className="relative z-10 pl-0 pr-6 py-6 lg:pr-8 lg:py-8">
-          <div className="w-full max-w-none space-y-8">
+          <div className="w-full max-w-none space-y-4">
             {/* Header */}
-            <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 py-4">
+            <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 py-2">
               <div className="flex-1">
                 <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-[Poppins] bg-gradient-to-r from-white to-emerald-200 bg-clip-text text-transparent mb-3">
                   Meta Dados
@@ -155,10 +155,10 @@ export default function MetaDados() {
                 </CardContent>
               </Card>
             ) : (
-              <div className="space-y-8">
+              <div className="space-y-4">
                 {anamneses.map((anamnesis: Anamnesis) => (
                   <Card key={anamnesis.id} className="backdrop-blur-sm bg-slate-900/40 border-emerald-500/20 hover:border-emerald-400/40 transition-all duration-200 hover:shadow-emerald-500/10 shadow-lg">
-                    <CardHeader className="pb-6 px-8 pt-8">
+                    <CardHeader className="pb-4 px-6 pt-6">
                       <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
                         <div className="flex items-center gap-4">
                           <div className="w-14 h-14 rounded-full bg-emerald-500/10 flex items-center justify-center">
@@ -208,11 +208,11 @@ export default function MetaDados() {
                       </div>
                     </CardHeader>
                     
-                    <CardContent className="pt-0 px-8 pb-8">
-                      <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-8">
+                    <CardContent className="pt-0 px-6 pb-6">
+                      <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
                         {/* Dados Pessoais */}
-                        <div className="space-y-6">
-                          <h4 className="text-emerald-400 font-semibold text-base uppercase tracking-wider border-b border-emerald-500/20 pb-3">Dados Pessoais</h4>
+                        <div className="space-y-4">
+                          <h4 className="text-emerald-400 font-semibold text-sm uppercase tracking-wider border-b border-emerald-500/20 pb-2">Dados Pessoais</h4>
                           
                           <div className="space-y-4">
                             <div className="space-y-2">
@@ -248,8 +248,8 @@ export default function MetaDados() {
                         </div>
 
                         {/* Objetivos e Metas */}
-                        <div className="space-y-6">
-                          <h4 className="text-emerald-400 font-semibold text-base uppercase tracking-wider border-b border-emerald-500/20 pb-3">Objetivos & Metas</h4>
+                        <div className="space-y-4">
+                          <h4 className="text-emerald-400 font-semibold text-sm uppercase tracking-wider border-b border-emerald-500/20 pb-2">Objetivos & Metas</h4>
                           
                           <div className="space-y-4">
                             <div className="space-y-2">
@@ -295,8 +295,8 @@ export default function MetaDados() {
                         </div>
 
                         {/* Localização */}
-                        <div className="space-y-6">
-                          <h4 className="text-emerald-400 font-semibold text-base uppercase tracking-wider border-b border-emerald-500/20 pb-3">Localização</h4>
+                        <div className="space-y-4">
+                          <h4 className="text-emerald-400 font-semibold text-sm uppercase tracking-wider border-b border-emerald-500/20 pb-2">Localização</h4>
                           
                           <div className="space-y-4">
                             <div className="space-y-2">
