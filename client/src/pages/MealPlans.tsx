@@ -58,31 +58,7 @@ export default function MealPlans() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [draggedItem, setDraggedItem] = useState<number | null>(null);
 
-  // Mutation para importar alimentos UNICAMP
-  const importMutation = useMutation({
-    mutationFn: async () => {
-      const response = await apiRequest("POST", "/api/foods/import-unicamp");
-      return response.json();
-    },
-    onSuccess: (data) => {
-      queryClient.invalidateQueries({ queryKey: ["/api/foods"] });
-      toast({
-        title: "Base UNICAMP importada!",
-        description: `${data.imported || 0} alimentos científicos importados com sucesso.`,
-      });
-    },
-    onError: (error: any) => {
-      toast({
-        title: "Erro na importação",
-        description: error.message || "Falha ao importar base UNICAMP",
-        variant: "destructive",
-      });
-    },
-  });
 
-  const importUnicampFoods = () => {
-    importMutation.mutate();
-  };
 
   // Buscar dados da anamnesis ativa para metas
   const { data: activeAnamnesis } = useQuery({
@@ -294,23 +270,13 @@ export default function MealPlans() {
             Construa e organize a sua dieta diária
           </p>
         </div>
-        <div className="flex gap-3">
-          {foods?.length === 0 && (
-            <Button
-              onClick={importUnicampFoods}
-              className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-bold py-2 px-6 rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-blue-500/25"
-            >
-              Importar Base UNICAMP
-            </Button>
-          )}
-          <Button
-            onClick={addNewMeal}
-            className="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold py-2 px-6 rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-emerald-500/25"
-          >
-            <Plus className="h-4 w-4 mr-2" />
-            Adicionar Refeição
-          </Button>
-        </div>
+        <Button
+          onClick={addNewMeal}
+          className="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold py-2 px-6 rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-emerald-500/25"
+        >
+          <Plus className="h-4 w-4 mr-2" />
+          Adicionar Refeição
+        </Button>
       </header>
       {/* Meta Diária */}
       <div className="bg-gray-800/70 backdrop-blur-xl border border-emerald-500/20 rounded-2xl p-6 hover:border-emerald-400/40 transition-all duration-300 hover:shadow-lg hover:shadow-emerald-500/10">

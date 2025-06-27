@@ -1,5 +1,7 @@
 import { storage } from "../storage";
 import { calculateAge, calculateMetabolics } from "../../client/src/lib/calculations";
+import fs from 'fs';
+import path from 'path';
 
 const AI_API_BASE = process.env.AI_API_URL || 'http://localhost:8000';
 
@@ -196,6 +198,62 @@ export class AIService {
       console.error('Error fetching food stats:', error);
       throw error;
     }
+  }
+
+  static async getAllFoods(): Promise<any[]> {
+    try {
+      const foodsPath = path.join(process.cwd(), 'lista_de_alimentos.json');
+      
+      if (!fs.existsSync(foodsPath)) {
+        console.log('Foods database not found, returning empty array');
+        return [];
+      }
+
+      const fileContent = fs.readFileSync(foodsPath, 'utf8');
+      const foodsData = JSON.parse(fileContent);
+      
+      // Converter formato brasileiro para formato da API
+      const foods = foodsData.listadealimentos.map((food: any) => ({
+        id: food.id,
+        name: food.nome_do_alimento,
+        category: food.categoria,
+        calories: food.calorias,
+        protein: food.proteinas,
+        carbs: food.carboidratos,
+        fats: food.gorduras,
+        fiber: food.fibras || 0,
+        sodium: food.sodio || 0,
+        is_vegan: food.vegano || false,
+        is_vegetarian: food.vegetariano || false,
+        is_gluten_free: food.sem_gluten || false,
+        cost_relative: food.custo_relativo || "médio",
+        density_score: this.calculateDensityScore(food.proteinas, food.carboidratos, food.gorduras, food.calorias),
+        allergens: [],
+        preparation_tip: food.dica_preparo || null,
+        alternative_suggestion: food.sugestao_alternativa || null
+      }));
+
+      console.log(`Loaded ${foods.length} foods from database`);
+      return foods;
+
+    } catch (error) {
+      console.error('Error loading foods from database:', error);
+      return [];
+    }
+  }
+
+  private static calculateDensityScore(protein: number, carbs: number, fats: number, calories: number): number {
+    // Calcula score de densidade nutricional
+    const proteinCalories = protein * 4;
+    const carbsCalories = carbs * 4;
+    const fatsCalories = fats * 9;
+    
+    if (calories <= 0) return 0;
+    
+    const proteinRatio = proteinCalories / calories;
+    const score = proteinRatio * 100; // Score baseado no percentual de proteína
+    
+    return Math.round(score * 10) / 10;
   }
 
   static async adjustMealPlan(planId: string, adjustments: any): Promise<any> {
