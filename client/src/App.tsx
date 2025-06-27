@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { useAuth } from "@/hooks/useAuth";
 import { useAnamnesis } from "@/hooks/useAnamnesis";
+import { useNotificationManager } from "@/hooks/useNotificationManager";
 import { useEffect } from "react";
 import Landing from "@/pages/Landing";
 import AuthPage from "@/pages/AuthPage";
@@ -20,6 +21,9 @@ import DashboardLayout from "@/components/DashboardLayout";
 function AuthenticatedRouter() {
   const { hasAnamnesis, isLoading: anamnesisLoading } = useAnamnesis();
   const [, setLocation] = useLocation();
+  
+  // Initialize notification manager for authenticated users
+  useNotificationManager();
 
   // Redirect authenticated users without anamnesis to anamnesis
   useEffect(() => {
