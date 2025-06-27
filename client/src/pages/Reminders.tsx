@@ -139,13 +139,10 @@ export default function Reminders() {
             {/* Header */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-6 sm:mb-8">
               <div className="mb-4 sm:mb-0">
-                <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold font-[Poppins] bg-gradient-to-r from-white to-emerald-200 bg-clip-text text-transparent">
+                <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold font-[Poppins] bg-gradient-to-r from-white to-emerald-200 bg-clip-text text-transparent mt-[20px] mb-[20px]">
                   Lembretes e Notificações
                 </h1>
                 <p className="text-slate-300 mt-2 text-base sm:text-lg">Configure seus lembretes personalizados para manter seus hábitos em dia</p>
-              </div>
-              <div className="p-3 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-500 shadow-lg">
-                <Bell className="w-8 h-8 text-white" />
               </div>
             </div>
 
