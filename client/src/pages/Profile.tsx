@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/useAuth";
+import { useAnamnesis } from "@/hooks/useAnamnesis";
 import { useLocation } from "wouter";
 import { 
   User, 
@@ -30,13 +31,14 @@ import type { UserProfile } from "@shared/schema";
 
 export default function Profile() {
   const { user } = useAuth();
+  const { activeAnamnesis: anamnesis, isLoading: anamnesisLoading } = useAnamnesis();
   const { toast } = useToast();
   const queryClient = useQueryClient();
   const [, setLocation] = useLocation();
   const [isEditing, setIsEditing] = useState(false);
-  const [editData, setEditData] = useState<Partial<UserProfile>>({});
+  const [editData, setEditData] = useState<any>({});
 
-  // Fetch user profile
+  // Fetch user profile (basic user info only)
   const { data: profile, isLoading: profileLoading } = useQuery<UserProfile>({
     queryKey: ["/api/profile"],
     retry: false,
@@ -290,7 +292,7 @@ export default function Profile() {
                       placeholder="kg"
                     />
                   ) : (
-                    <p className="text-white text-lg">{profile.currentWeight} kg</p>
+                    <p className="text-white text-lg">{anamnesis?.currentWeight || 'Não definido'} kg</p>
                   )}
                 </div>
 
@@ -309,7 +311,7 @@ export default function Profile() {
                       placeholder="kg"
                     />
                   ) : (
-                    <p className="text-white text-lg">{profile.goalWeight} kg</p>
+                    <p className="text-white text-lg">{(anamnesis as any)?.goalWeight || 'Não definido'} kg</p>
                   )}
                 </div>
 
@@ -327,7 +329,7 @@ export default function Profile() {
                     </select>
                   ) : (
                     <Badge className="bg-emerald-500/20 text-emerald-400 border-emerald-400/30 capitalize">
-                      {profile.objective}
+                      {(anamnesis as any)?.objective || 'Não definido'}
                     </Badge>
                   )}
                 </div>
@@ -348,7 +350,7 @@ export default function Profile() {
                       <option value="alta">Alta</option>
                     </select>
                   ) : (
-                    <p className="text-white text-lg capitalize">{profile.intensity}</p>
+                    <p className="text-white text-lg capitalize">{(anamnesis as any)?.intensity || 'Não definido'}</p>
                   )}
                 </div>
               </CardContent>
