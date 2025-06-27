@@ -88,7 +88,7 @@ export default function SavedMealPlans() {
 
       printDiv.innerHTML = `
         <div style="text-align: center; margin-bottom: 30px; border-bottom: 2px solid #10b981; padding-bottom: 20px;">
-          <h1 style="color: #10b981; margin: 0 0 10px 0; font-size: 28px;">MetaFit - Plano Alimentar</h1>
+          <img src="/logo-pdf.png" alt="MetaFit AI" style="height: 60px; margin: 0 0 15px 0;" />
           <h2 style="margin: 0 0 10px 0; font-size: 22px;">${plan.name}</h2>
           <p style="margin: 0; color: #6b7280; font-size: 14px;">Gerado em: ${new Date().toLocaleDateString('pt-BR')}</p>
         </div>

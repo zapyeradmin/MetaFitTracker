@@ -1066,6 +1066,29 @@ const exportToPDF = async (plan: SavedMealPlan) => {
 
 **Status**: ✅ Exportação PDF nativa implementada e funcional
 
+### 🎨 **Personalização Visual com Logo**
+
+#### Logo MetaFit AI no PDF:
+- **Arquivo**: `logo_para_pdf.png` copiado para `client/public/logo-pdf.png`
+- **Substituição**: Texto "MetaFit - Plano Alimentar" → Logo oficial MetaFit AI
+- **Dimensões**: Height 60px, centralizada no header
+- **Posicionamento**: Superior centralizado com margem inferior de 15px
+
+#### Código da Logo:
+```html
+<img src="/logo-pdf.png" alt="MetaFit AI" style="height: 60px; margin: 0 0 15px 0;" />
+```
+
+#### Estrutura Final do Header:
+```
+[Logo MetaFit AI - 60px height]
+[Nome do Plano - Fonte 22px]
+[Data de Geração - Fonte 14px cinza]
+[Linha divisória emerald]
+```
+
+**Status Atualizado**: ✅ PDF personalizado com logo oficial MetaFit AI
+
 ---
 
 ## 7.1. Otimizações de Layout Responsivo (27 de Junho, 2025)
