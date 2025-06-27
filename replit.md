@@ -272,6 +272,16 @@ MetaFit is a comprehensive fitness and nutrition application that provides perso
 - June 27, 2025 - Expandida seção de informações do usuário no Dashboard com dados completos da anamnesis
 - June 27, 2025 - Adicionadas informações: Meta de Peso (com diferença), Intensidade do Objetivo e Coeficiente de Atividade Física
 - June 27, 2025 - Melhorado layout responsivo com duas seções organizadas e badges diferenciados por categoria
+- June 27, 2025 - Implementada arquitetura híbrida com microserviço FastAPI para IA de planos alimentares
+- June 27, 2025 - Criado backend-ai com FastAPI, algoritmo de otimização matemática e base de dados de alimentos
+- June 27, 2025 - Desenvolvidos modelos Pydantic para Foods e MealPlans com validação robusta
+- June 27, 2025 - Implementado MealPlanOptimizer com programação linear usando scipy para distribuição precisa de macronutrientes
+- June 27, 2025 - Criado sistema de integração Node.js-FastAPI com AIService para comunicação entre microserviços
+- June 27, 2025 - Adicionados endpoints de IA no Node.js: /api/meal-plans/generate, /api/foods/search, /api/foods/bulk-import
+- June 27, 2025 - Desenvolvida página frontend MealPlans.tsx com interface completa para geração e visualização de planos
+- June 27, 2025 - Integrada navegação "Nutrição" no sidebar direcionando para /nutrição com página de planos alimentares
+- June 27, 2025 - Criado script start-services.py para inicialização simultânea dos serviços Node.js (5000) e FastAPI (8000)
+- June 27, 2025 - Sistema preparado para importação em massa de 500+ alimentos e geração automática de planos personalizados
 
 ## User Preferences
 
