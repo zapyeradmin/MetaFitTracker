@@ -1,5 +1,5 @@
 from pydantic import BaseModel, Field
-from typing import List, Dict, Optional
+from typing import List, Dict, Optional, Any
 from datetime import datetime
 
 class MealPlanRequest(BaseModel):
@@ -51,7 +51,7 @@ class MealPlanResponse(BaseModel):
 
 class MealPlanAdjustments(BaseModel):
     plan_id: str
-    adjustments: Dict[str, any] = Field(..., description="Ajustes solicitados pelo usuário")
+    adjustments: Dict[str, Any] = Field(..., description="Ajustes solicitados pelo usuário")
     reason: Optional[str] = Field(None, description="Motivo dos ajustes")
 
 class NutritionalSummary(BaseModel):
