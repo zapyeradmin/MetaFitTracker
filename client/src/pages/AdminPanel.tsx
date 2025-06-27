@@ -306,35 +306,35 @@ export default function AdminPanel() {
                             >
                               <DropdownMenuItem 
                                 onClick={() => handleViewUser(user)}
-                                className="hover:bg-emerald-500/20 hover:text-emerald-400 cursor-pointer"
+                                className="hover:bg-emerald-500/20 hover:text-emerald-400 cursor-pointer text-slate-300 focus:bg-emerald-500/20 focus:text-emerald-400"
                               >
                                 <Eye className="mr-2 h-4 w-4" />
                                 Visualizar
                               </DropdownMenuItem>
                               <DropdownMenuItem 
                                 onClick={() => handleEditUser(user)}
-                                className="hover:bg-blue-500/20 hover:text-blue-400 cursor-pointer"
+                                className="hover:bg-emerald-500/20 hover:text-emerald-400 cursor-pointer text-slate-300 focus:bg-emerald-500/20 focus:text-emerald-400"
                               >
                                 <Edit className="mr-2 h-4 w-4" />
                                 Editar
                               </DropdownMenuItem>
                               <DropdownMenuItem 
                                 onClick={() => handleRoleChange(user.id, user.role === 'admin' ? 'user' : 'admin')}
-                                className="hover:bg-purple-500/20 hover:text-purple-400 cursor-pointer"
+                                className="hover:bg-emerald-500/20 hover:text-emerald-400 cursor-pointer text-slate-300 focus:bg-emerald-500/20 focus:text-emerald-400"
                               >
                                 <UserCog className="mr-2 h-4 w-4" />
                                 {user.role === 'admin' ? 'Remover Admin' : 'Tornar Admin'}
                               </DropdownMenuItem>
                               <DropdownMenuItem 
                                 onClick={() => handleSuspendUser(user)}
-                                className="hover:bg-orange-500/20 hover:text-orange-400 cursor-pointer"
+                                className="hover:bg-emerald-500/20 hover:text-emerald-400 cursor-pointer text-slate-300 focus:bg-emerald-500/20 focus:text-emerald-400"
                               >
                                 <UserX className="mr-2 h-4 w-4" />
                                 Suspender
                               </DropdownMenuItem>
                               <DropdownMenuItem 
                                 onClick={() => handleDeleteUser(user)}
-                                className="hover:bg-red-500/20 hover:text-red-400 cursor-pointer"
+                                className="hover:bg-red-500/20 hover:text-red-400 cursor-pointer text-slate-300 focus:bg-red-500/20 focus:text-red-400"
                               >
                                 <Trash2 className="mr-2 h-4 w-4" />
                                 Excluir
