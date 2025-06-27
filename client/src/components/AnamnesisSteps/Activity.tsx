@@ -57,7 +57,7 @@ export default function Activity({ data, updateData }: ActivityProps) {
               }`}
               onClick={() => updateData({ activityFactor: activity.factor })}
             >
-              <CardContent className="p-4">
+              <CardContent className="p-4 bg-[#062e30]">
                 <div className="flex items-center justify-between">
                   <div>
                     <h3 className="font-semibold">{activity.title}</h3>
