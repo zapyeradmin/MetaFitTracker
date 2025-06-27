@@ -4,7 +4,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { useAuth } from "@/hooks/useAuth";
-import { useProfile } from "@/hooks/useProfile";
+import { useAnamnesis } from "@/hooks/useAnamnesis";
 import { useEffect } from "react";
 import Landing from "@/pages/Landing";
 import AuthPage from "@/pages/AuthPage";
@@ -17,17 +17,17 @@ import NotFound from "@/pages/not-found";
 import DashboardLayout from "@/components/DashboardLayout";
 
 function AuthenticatedRouter() {
-  const { hasProfile, isLoading: profileLoading } = useProfile();
+  const { hasAnamnesis, isLoading: anamnesisLoading } = useAnamnesis();
   const [, setLocation] = useLocation();
 
-  // Redirect authenticated users without profile to anamnesis
+  // Redirect authenticated users without anamnesis to anamnesis
   useEffect(() => {
-    if (!profileLoading && !hasProfile) {
+    if (!anamnesisLoading && !hasAnamnesis) {
       setLocation("/anamnesis");
     }
-  }, [profileLoading, hasProfile, setLocation]);
+  }, [anamnesisLoading, hasAnamnesis, setLocation]);
 
-  if (profileLoading) {
+  if (anamnesisLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>

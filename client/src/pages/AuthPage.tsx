@@ -55,32 +55,32 @@ export default function AuthPage() {
     onSuccess: async (user) => {
       queryClient.setQueryData(["/api/auth/user"], user);
       
-      // Verificar se o usuário tem perfil completo
+      // Verificar se o usuário tem anamnesis ativa
       try {
-        const profileRes = await apiRequest("GET", "/api/profile");
-        const profile = await profileRes.json();
+        const anamnesisRes = await apiRequest("GET", "/api/anamneses/active");
+        const activeAnamnesis = await anamnesisRes.json();
         
-        if (profile && profile.fullName) {
-          // Usuário tem perfil completo - redirecionar para Dashboard
+        if (activeAnamnesis && activeAnamnesis.id) {
+          // Usuário tem anamnesis ativa - redirecionar para Dashboard
           setLocation("/");
           toast({
             title: "Login realizado com sucesso",
             description: `Bem-vindo de volta, ${user.firstName}!`,
           });
         } else {
-          // Usuário não tem perfil - redirecionar para anamnesis
+          // Usuário não tem anamnesis ativa - redirecionar para anamnesis
           setLocation("/anamnesis");
           toast({
-            title: "Complete seu perfil",
+            title: "Complete sua anamnesis",
             description: "Vamos finalizar seu cadastro com algumas informações importantes.",
           });
         }
       } catch (error) {
-        // Erro ao buscar perfil - redirecionar para anamnesis por segurança
+        // Erro ao buscar anamnesis - redirecionar para anamnesis por segurança
         setLocation("/anamnesis");
         toast({
           title: "Login realizado com sucesso",
-          description: `Bem-vindo, ${user.firstName}! Vamos completar seu perfil.`,
+          description: `Bem-vindo, ${user.firstName}! Vamos completar sua anamnesis.`,
         });
       }
     },
@@ -104,7 +104,7 @@ export default function AuthPage() {
       setLocation("/anamnesis");
       toast({
         title: "Cadastro realizado com sucesso",
-        description: `Bem-vindo ao MetaFit, ${user.firstName}! Vamos completar seu perfil.`,
+        description: `Bem-vindo ao MetaFit, ${user.firstName}! Vamos completar sua anamnesis.`,
       });
     },
     onError: (error: Error) => {
