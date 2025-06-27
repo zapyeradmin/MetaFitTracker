@@ -134,6 +134,8 @@ export default function Anamnesis() {
         return !!anamnesisData.activityFactor;
       case 6:
         return !!(anamnesisData.country && anamnesisData.state && anamnesisData.city);
+      case 7:
+        return true; // Complementary data is optional
       default:
         return false;
     }
@@ -185,6 +187,8 @@ export default function Anamnesis() {
         return <Activity data={anamnesisData} updateData={updateData} />;
       case 6:
         return <Location data={anamnesisData} updateData={updateData} />;
+      case 7:
+        return <ComplementaryData data={anamnesisData} updateData={updateData} />;
       default:
         return null;
     }
@@ -196,7 +200,8 @@ export default function Anamnesis() {
     "Objetivos",
     "Intensidade do seu Objetivo",
     "Coeficiente de Atividade Física | CAF",
-    "Qual sua Localização?"
+    "Qual sua Localização?",
+    "Informações Complementares"
   ];
 
   if (isLoading) {
