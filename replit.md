@@ -162,6 +162,7 @@ MetaFit is a comprehensive fitness and nutrition application that provides perso
 - June 27, 2025 - Fixed anamnesis page to save data correctly to `/api/anamneses` endpoint with automatic timestamps
 - June 27, 2025 - Corrected Dashboard flow: creates anamnesis → invalidates caches → redirects to Dashboard showing new data
 - June 27, 2025 - Fixed Meta Dados page buttons to redirect to "/anamnesis" correctly
+- June 27, 2025 - Updated terminology from "anamnese" to "anamnesis" throughout the application for consistency
 
 ## User Preferences
 

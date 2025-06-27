@@ -69,15 +69,15 @@ export default function MetaDados() {
 
   return (
     <DashboardLayout>
-      <div className="space-y-8">
+      <div className="space-y-8 pt-6">
         {/* Header */}
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pt-4">
           <div>
             <h1 className="text-3xl font-bold bg-gradient-to-r from-emerald-400 to-emerald-600 bg-clip-text text-transparent">
               Meta Dados
             </h1>
             <p className="text-gray-400 mt-2">
-              Histórico completo das suas anamneses
+              Histórico completo das suas anamnesis
             </p>
           </div>
           
@@ -86,7 +86,7 @@ export default function MetaDados() {
             className="bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white font-medium px-6 py-2 rounded-xl backdrop-blur-sm border border-emerald-500/20 transition-all duration-200 hover:scale-105"
           >
             <Plus className="w-4 h-4 mr-2" />
-            Nova Anamnese
+            Nova Anamnesis
           </Button>
         </div>
 
@@ -109,17 +109,17 @@ export default function MetaDados() {
                 <User className="w-8 h-8 text-emerald-400" />
               </div>
               <h3 className="text-xl font-semibold text-white mb-2">
-                Nenhuma anamnese encontrada
+                Nenhuma anamnesis encontrada
               </h3>
               <p className="text-gray-400 mb-6">
-                Crie sua primeira anamnese para começar a acompanhar seus dados de saúde
+                Crie sua primeira anamnesis para começar a acompanhar seus dados de saúde
               </p>
               <Button 
                 onClick={() => setLocation('/anamnesis')}
                 className="bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white font-medium px-6 py-2 rounded-xl"
               >
                 <Plus className="w-4 h-4 mr-2" />
-                Criar primeira anamnese
+                Criar primeira anamnesis
               </Button>
             </CardContent>
           </Card>
