@@ -9,11 +9,13 @@ export interface MetabolicCalculations {
 
 // Custom rounding function: only round up if decimal >= 0.5, otherwise truncate
 function customRound(value: number): number {
-  const decimal = value - Math.floor(value);
+  // Round to avoid floating point precision issues
+  const roundedValue = Math.round(value * 10) / 10;
+  const decimal = roundedValue - Math.floor(roundedValue);
   if (decimal >= 0.5) {
-    return Math.ceil(value);
+    return Math.ceil(roundedValue);
   } else {
-    return Math.floor(value);
+    return Math.floor(roundedValue);
   }
 }
 
@@ -59,7 +61,7 @@ export function calculateDailyCalories(get: number, objective: string, intensity
   };
 
   const adjustment = adjustments[objective]?.[intensity] || 0;
-  return Math.round(get + adjustment);
+  return get + adjustment;
 }
 
 // Calculate water intake (50ml per kg of body weight)
