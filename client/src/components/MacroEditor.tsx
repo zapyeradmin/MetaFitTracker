@@ -21,12 +21,12 @@ export default function MacroEditor({ anamnesis, calculations }: MacroEditorProp
   const [isOpen, setIsOpen] = useState(false);
   
   // Initialize with custom macros or default values
-  const defaultMacros = getDefaultMacros(anamnesis.objective);
+  const defaultMacros = getDefaultMacros(anamnesis.objective || 'Manutenção');
   const currentMacros = anamnesis.customMacros || defaultMacros;
   
-  const [protein, setProtein] = useState(currentMacros.protein);
-  const [carbs, setCarbs] = useState(currentMacros.carbs);
-  const [fats, setFats] = useState(currentMacros.fats);
+  const [protein, setProtein] = useState(currentMacros?.protein || defaultMacros.protein);
+  const [carbs, setCarbs] = useState(currentMacros?.carbs || defaultMacros.carbs);
+  const [fats, setFats] = useState(currentMacros?.fats || defaultMacros.fats);
 
   const updateMacrosMutation = useMutation({
     mutationFn: async (macros: { protein: number; carbs: number; fats: number }) => {
@@ -90,7 +90,7 @@ export default function MacroEditor({ anamnesis, calculations }: MacroEditorProp
   };
 
   const handleReset = () => {
-    const defaults = getDefaultMacros(profile.objective);
+    const defaults = getDefaultMacros(anamnesis.objective);
     setProtein(defaults.protein);
     setCarbs(defaults.carbs);
     setFats(defaults.fats);

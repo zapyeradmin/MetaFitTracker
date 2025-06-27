@@ -263,7 +263,7 @@ export default function Dashboard() {
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between mb-6">
                     <h3 className="font-semibold font-[Poppins] text-lg text-white">Macronutrientes</h3>
-                    <MacroEditor profile={activeAnamnesis} calculations={calculations} />
+                    <MacroEditor anamnesis={activeAnamnesis} calculations={calculations} />
                   </div>
 
                   <div className="grid md:grid-cols-3 gap-6">

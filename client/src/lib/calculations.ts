@@ -1,4 +1,4 @@
-import type { UserProfile, Anamnesis } from "@shared/schema";
+import type { Anamnesis } from "@shared/schema";
 
 export interface MetabolicCalculations {
   tmb: number;
@@ -86,7 +86,7 @@ export function calculateAge(birthDate: string): number {
   return age;
 }
 
-export function calculateMetabolics(data: UserProfile | Anamnesis, age: number): MetabolicCalculations {
+export function calculateMetabolics(data: Anamnesis, age: number): MetabolicCalculations {
   const tmb = calculateTMB(data.currentWeight, data.height, age, data.gender);
   const get = calculateGET(tmb, data.activityFactor);
   const dailyCalories = calculateDailyCalories(get, data.objective, data.intensity);
@@ -118,7 +118,7 @@ export function validateMacroCalculation(macros: MacronutrientData, expectedCalo
 }
 
 // Calculate macronutrients distribution with absolute precision
-export function calculateMacronutrients(dailyCalories: number, data: UserProfile | Anamnesis): MacronutrientData {
+export function calculateMacronutrients(dailyCalories: number, data: Anamnesis): MacronutrientData {
   // Use custom macros if available, otherwise use defaults
   const macroPercentages = data.customMacros || getDefaultMacroPercentages(data.objective);
 
