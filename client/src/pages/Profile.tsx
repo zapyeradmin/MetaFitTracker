@@ -37,7 +37,7 @@ export default function Profile() {
   const [editData, setEditData] = useState<Partial<UserProfile>>({});
 
   // Fetch user profile
-  const { data: profile, isLoading: profileLoading } = useQuery({
+  const { data: profile, isLoading: profileLoading } = useQuery<UserProfile>({
     queryKey: ["/api/profile"],
     retry: false,
   });
