@@ -220,7 +220,7 @@ export default function MealPlans() {
   };
 
   return (
-    <div className="w-full space-y-6 ml-[-1px] mr-[-1px] pl-[29px] pr-[29px] mt-[16px] mb-[16px] pt-[9px] pb-[9px]">
+    <div className="w-full space-y-6 ml-[-1px] mr-[-1px] pl-[29px] pr-[29px] mt-[16px] mb-[16px] pt-[12px] pb-[12px]">
       {/* Header */}
       <header className="flex flex-wrap justify-between items-center gap-4">
         <div>
