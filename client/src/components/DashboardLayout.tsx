@@ -147,11 +147,11 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
 
 export const Logo = () => {
   return (
-    <div className="font-normal flex space-x-2 items-center text-sm py-1 relative z-20">
+    <div className="font-normal flex items-center justify-center text-sm py-3 relative z-20">
       <img 
         src={logoExpanded} 
         alt="MetaFit AI" 
-        className="h-8 object-contain"
+        className="h-12 w-auto object-contain"
       />
     </div>
   );
@@ -159,11 +159,11 @@ export const Logo = () => {
 
 export const LogoIcon = () => {
   return (
-    <div className="font-normal flex space-x-2 items-center text-sm py-1 relative z-20">
+    <div className="font-normal flex items-center justify-center text-sm py-3 relative z-20">
       <img 
         src={logoCollapsed} 
         alt="MetaFit" 
-        className="h-8 w-8 object-contain rounded-lg"
+        className="h-10 w-10 object-contain"
       />
     </div>
   );
