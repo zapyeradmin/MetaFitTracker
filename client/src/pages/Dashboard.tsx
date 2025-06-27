@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useLocation } from "wouter";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/useAuth";
@@ -24,12 +24,14 @@ import {
 import MacroEditor from "@/components/MacroEditor";
 import MacroChart from "@/components/Charts/MacroChart";
 import ProgressChart from "@/components/Charts/ProgressChart";
+import ProfileImageUpload from "@/components/ProfileImageUpload";
 import { calculateMetabolics, calculateMacronutrients, calculateAge, validateMacroCalculation } from "@/lib/calculations";
 import type { UserProfile } from "@shared/schema";
 
 export default function Dashboard() {
   const [, setLocation] = useLocation();
   const { toast } = useToast();
+  const queryClient = useQueryClient();
   const { user, isAuthenticated, isLoading } = useAuth();
 
   // Redirect to home if not authenticated
@@ -157,9 +159,16 @@ export default function Dashboard() {
           <Card className="glass-card border-emerald-400/20 backdrop-blur-xl bg-slate-900/40 mb-8">
             <CardContent className="p-8">
               <div className="flex items-center space-x-6">
-                <div className="w-24 h-24 bg-gradient-to-br from-emerald-500 to-teal-500 rounded-full flex items-center justify-center shadow-lg">
-                  <User className="text-white text-3xl" />
-                </div>
+                <ProfileImageUpload 
+                  currentImageUrl={user?.profileImageUrl} 
+                  onImageUpdate={(imageUrl) => {
+                    // Update the user data in cache
+                    queryClient.setQueryData(["/api/auth/user"], (oldData: any) => ({
+                      ...oldData,
+                      profileImageUrl: imageUrl
+                    }));
+                  }}
+                />
                 <div className="flex-1">
                   <h2 className="text-3xl font-bold font-[Poppins] text-white mb-4">{profile.fullName}</h2>
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
