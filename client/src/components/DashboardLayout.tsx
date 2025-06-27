@@ -131,7 +131,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
                     icon: (
                       <img
                         src={adminIcon}
-                        className="h-6 w-6 flex-shrink-0 filter brightness-0 saturate-100 invert"
+                        className="h-6 w-6 min-w-[24px] min-h-[24px] flex-shrink-0"
                         style={{ filter: 'brightness(0) saturate(100%) invert(60%) sepia(70%) saturate(2400%) hue-rotate(120deg) brightness(95%) contrast(85%)' }}
                         alt="Admin"
                       />
