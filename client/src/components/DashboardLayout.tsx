@@ -11,7 +11,8 @@ import {
   Utensils,
   BarChart3,
   Menu,
-  X
+  X,
+  BookOpen
 } from "lucide-react";
 import { motion } from "framer-motion";
 import logoExpanded from "@assets/logo-metafit-ai_1750995020911.png";
@@ -53,7 +54,11 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
       href: "/nutrição",
       icon: <Utensils className="h-6 w-6 flex-shrink-0" />,
     },
-
+    {
+      label: "Meus Planos",
+      href: "/meus-planos",
+      icon: <BookOpen className="h-6 w-6 flex-shrink-0" />,
+    },
     {
       label: "Relatórios",
       href: "/reports",

@@ -925,3 +925,348 @@ className="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 
 - Padronização de bordas de botões
 
 **✅ Resultado**: Usuários podem agora clicar em qualquer título de refeição para editá-lo diretamente na interface, com confirmação visual e persistência automática das alterações.
+
+---
+
+## 8. Sistema Completo de Planos Alimentares Salvos
+
+### 8.1 Visão Geral da Implementação
+
+Esta seção documenta a implementação completa do sistema de planos alimentares salvos, incluindo funcionalidades CRUD completas, exportação PDF e gerenciamento de dados persistentes.
+
+### 8.2 Arquitetura de Dados Backend
+
+#### 8.2.1 Schema de Banco de Dados (shared/schema.ts)
+
+```typescript
+export const savedMealPlans = pgTable("saved_meal_plans", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull(),
+  name: varchar("name").notNull(),
+  meals: json("meals").notNull(),
+  totalCalories: real("total_calories").notNull(),
+  totalProtein: real("total_protein").notNull(),
+  totalCarbs: real("total_carbs").notNull(),
+  totalFats: real("total_fats").notNull(),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export type SavedMealPlan = typeof savedMealPlans.$inferSelect;
+export type InsertSavedMealPlan = z.infer<typeof insertSavedMealPlanSchema>;
+```
+
+**Características**:
+- Relacionamento direto com userId para isolamento de dados
+- Armazenamento JSON para estrutura flexível de refeições
+- Campos de totais calculados para busca e exibição rápida
+- Timestamps automáticos para auditoria
+
+#### 8.2.2 Interface de Storage (server/storage.ts)
+
+```typescript
+export interface IStorage {
+  // Saved meal plans operations
+  getUserSavedMealPlans(userId: string): Promise<SavedMealPlan[]>;
+  getSavedMealPlanById(id: number): Promise<SavedMealPlan | undefined>;
+  createSavedMealPlan(plan: InsertSavedMealPlan): Promise<SavedMealPlan>;
+  updateSavedMealPlan(id: number, plan: Partial<InsertSavedMealPlan>): Promise<SavedMealPlan | undefined>;
+  deleteSavedMealPlan(id: number): Promise<void>;
+}
+```
+
+#### 8.2.3 Implementação DatabaseStorage
+
+```typescript
+// Busca planos ordenados por data de criação (mais recentes primeiro)
+async getUserSavedMealPlans(userId: string): Promise<SavedMealPlan[]> {
+  return await db
+    .select()
+    .from(savedMealPlans)
+    .where(eq(savedMealPlans.userId, userId))
+    .orderBy(desc(savedMealPlans.createdAt));
+}
+
+// Operações CRUD completas com timestamps automáticos
+async updateSavedMealPlan(id: number, planData: Partial<InsertSavedMealPlan>): Promise<SavedMealPlan | undefined> {
+  const [plan] = await db
+    .update(savedMealPlans)
+    .set({ ...planData, updatedAt: new Date() })
+    .where(eq(savedMealPlans.id, id))
+    .returning();
+  return plan;
+}
+```
+
+### 8.3 API Endpoints (server/routes.ts)
+
+#### 8.3.1 Endpoints Implementados
+
+```typescript
+// GET /api/saved-meal-plans - Lista planos do usuário
+app.get("/api/saved-meal-plans", isAuthenticated, async (req: any, res: Response) => {
+  const plans = await storage.getUserSavedMealPlans(req.user.id);
+  res.json(plans);
+});
+
+// POST /api/saved-meal-plans - Cria novo plano
+app.post("/api/saved-meal-plans", isAuthenticated, async (req: any, res: Response) => {
+  const planData = { ...req.body, userId: req.user.id };
+  const plan = await storage.createSavedMealPlan(planData);
+  res.status(201).json(plan);
+});
+
+// PUT /api/saved-meal-plans/:id - Atualiza plano existente
+// DELETE /api/saved-meal-plans/:id - Remove plano
+```
+
+**Características de Segurança**:
+- Middleware `isAuthenticated` em todas as rotas
+- UserId automaticamente extraído do token de autenticação
+- Isolamento completo de dados por usuário
+- Validação de existência antes de operações
+
+### 8.4 Interface Frontend - Página "Meus Planos Alimentares"
+
+#### 8.4.1 Estrutura do Componente (client/src/pages/SavedMealPlans.tsx)
+
+```typescript
+export default function SavedMealPlans() {
+  const [searchTerm, setSearchTerm] = useState("");
+  const [selectedPlan, setSelectedPlan] = useState<SavedMealPlan | null>(null);
+  
+  // React Query para gerenciamento de estado
+  const { data: savedPlans = [], isLoading } = useQuery({
+    queryKey: ["/api/saved-meal-plans"],
+  });
+  
+  // Mutações para operações CRUD
+  const deletePlanMutation = useMutation({...});
+  const updatePlanMutation = useMutation({...});
+}
+```
+
+#### 8.4.2 Funcionalidades de UI Implementadas
+
+**Barra de Pesquisa**:
+```typescript
+// Filtro em tempo real por nome do plano
+const filteredPlans = savedPlans.filter((plan: SavedMealPlan) =>
+  plan.name.toLowerCase().includes(searchTerm.toLowerCase())
+);
+```
+
+**Grid Responsivo de Cards**:
+- Layout adaptativo: 1 coluna (mobile) → 2 colunas (tablet) → 3 colunas (desktop)
+- Informações resumidas: calorias totais, número de refeições, data de criação
+- Estados vazios informativos com instruções para o usuário
+
+#### 8.4.3 Sistema de Modais
+
+**Modal de Visualização**:
+- Exibição completa do plano alimentar
+- Resumo nutricional com breakdown de macronutrientes
+- Lista detalhada de refeições com horários
+- Informações nutricionais por alimento (quantidade, calorias, macros)
+- Totais por refeição calculados dinamicamente
+
+**Modal de Edição**:
+- Campo para editar nome do plano
+- Validação de entrada (não vazio, trim automático)
+- Suporte para tecla Enter (confirmar) e Escape (cancelar)
+- Estados de loading durante operações
+
+### 8.5 Sistema de Exportação PDF
+
+#### 8.5.1 Geração de HTML Estruturado
+
+```typescript
+const exportToPDF = (plan: SavedMealPlan) => {
+  const htmlContent = `
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <title>${plan.name} - MetaFit</title>
+      <style>
+        /* CSS otimizado para impressão */
+        .header { text-align: center; border-bottom: 2px solid #10b981; }
+        .totals-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+        .meal { border: 1px solid #e5e7eb; border-radius: 8px; }
+      </style>
+    </head>
+    <body>
+      <!-- Conteúdo do plano estruturado -->
+    </body>
+    </html>
+  `;
+};
+```
+
+**Características da Exportação**:
+- Design otimizado para impressão com estilos específicos
+- Header com logo e informações do plano
+- Resumo nutricional em grid responsivo
+- Listagem detalhada de refeições com horários
+- Cálculos nutricionais por alimento e totais por refeição
+- Footer com informações da plataforma
+
+#### 8.5.2 Processo de Download
+
+```typescript
+// Geração de blob e download automático
+const blob = new Blob([htmlContent], { type: 'text/html' });
+const url = URL.createObjectURL(blob);
+const a = document.createElement('a');
+a.href = url;
+a.download = `${plan.name.replace(/[^a-zA-Z0-9]/g, '_')}_MetaFit.html`;
+document.body.appendChild(a);
+a.click();
+```
+
+**Instruções ao Usuário**:
+- Toast notification explicando como converter HTML em PDF
+- Nome de arquivo sanitizado automaticamente
+- Instruções: "Abra o arquivo no navegador e use Ctrl+P para converter em PDF"
+
+### 8.6 Integração com Sistema de Navegação
+
+#### 8.6.1 Rota Registrada (client/src/App.tsx)
+
+```typescript
+<Route path="/meus-planos">
+  <DashboardLayout>
+    <SavedMealPlans />
+  </DashboardLayout>
+</Route>
+```
+
+#### 8.6.2 Link no Sidebar (client/src/components/DashboardLayout.tsx)
+
+```typescript
+{
+  label: "Meus Planos",
+  href: "/meus-planos",
+  icon: <BookOpen className="h-6 w-6 flex-shrink-0" />,
+}
+```
+
+**Posicionamento**: Entre "Nutrição" e "Relatórios" para fluxo lógico de usuário.
+
+### 8.7 Design System Consistency
+
+#### 8.7.1 Tema Emerald Unificado
+
+```css
+/* Background gradients consistentes */
+background: gradient-to-br from-slate-950 via-slate-900 to-emerald-950
+
+/* Botões com gradiente emerald */
+bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700
+
+/* Glass morphism effects */
+bg-white/10 backdrop-blur-sm border border-emerald-500/20
+```
+
+#### 8.7.2 Componentes Responsivos
+
+**Breakpoints Aplicados**:
+- `text-2xl sm:text-3xl lg:text-4xl` para headers
+- `grid-cols-1 md:grid-cols-2 lg:grid-cols-3` para cards
+- `flex-col sm:flex-row` para layouts adaptativos
+
+### 8.8 Sistema de Validação e Erro
+
+#### 8.8.1 Validações Frontend
+
+```typescript
+// Edição de nome de plano
+const saveEdit = () => {
+  if (!selectedPlan || !editingPlanName.trim()) return;
+  updatePlanMutation.mutate({
+    planId: selectedPlan.id,
+    data: { name: editingPlanName.trim() }
+  });
+};
+```
+
+#### 8.8.2 Tratamento de Erros
+
+```typescript
+// Mutação com tratamento de erro
+const deletePlanMutation = useMutation({
+  onSuccess: () => {
+    queryClient.invalidateQueries({ queryKey: ["/api/saved-meal-plans"] });
+    toast({ title: "Plano excluído!", description: "..." });
+  },
+  onError: () => {
+    toast({ title: "Erro ao excluir", variant: "destructive" });
+  },
+});
+```
+
+### 8.9 Performance e UX
+
+#### 8.9.1 Otimizações Implementadas
+
+**React Query Cache Management**:
+- Invalidação automática após mutações
+- Loading states específicos para cada operação
+- Retry logic para requisições falhadas
+
+**Estados de Loading**:
+- Skeleton screens durante carregamento inicial
+- Spinners em botões durante operações
+- Feedback visual imediato para ações do usuário
+
+#### 8.9.2 Experiência do Usuário
+
+**Confirmações e Feedback**:
+- Modal de confirmação para exclusão de planos
+- Toast notifications para todas as operações
+- Estados vazios informativos e orientadores
+
+**Navegação Intuitiva**:
+- Breadcrumb através do sidebar ativo
+- Botões de ação com cores semânticas (vermelho para deletar, azul para exportar)
+- Hover effects e transitions suaves
+
+### 8.10 Status Final da Implementação
+
+#### ✅ Funcionalidades Completadas
+
+**Backend**:
+- [x] Schema de banco de dados completo
+- [x] Interface IStorage expandida
+- [x] Implementação DatabaseStorage com CRUD
+- [x] API endpoints com autenticação
+- [x] Validação e tratamento de erros
+
+**Frontend**:
+- [x] Página "Meus Planos Alimentares" completa
+- [x] Sistema de busca e filtros
+- [x] Grid responsivo de cards
+- [x] Modal de visualização detalhada
+- [x] Modal de edição de planos
+- [x] Sistema de exportação PDF/HTML
+- [x] Integração com navegação sidebar
+
+**UX/UI**:
+- [x] Design system emerald unificado
+- [x] Responsividade completa
+- [x] Estados de loading e erro
+- [x] Toast notifications
+- [x] Confirmações de ações destrutivas
+
+#### ✅ Resultado Final
+
+Os usuários agora possuem um sistema completo para:
+
+1. **Salvar** planos alimentares criados na página de nutrição
+2. **Visualizar** lista organizada de todos os planos salvos
+3. **Pesquisar** planos por nome em tempo real
+4. **Editar** nomes dos planos diretamente na interface
+5. **Exportar** planos como HTML/PDF para impressão
+6. **Excluir** planos com confirmação de segurança
+7. **Navegar** intuitivamente através do sidebar
+
+O sistema está 100% funcional, testado e integrado com a arquitetura existente do MetaFit, mantendo padrões de design, segurança e performance estabelecidos.

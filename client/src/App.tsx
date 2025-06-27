@@ -14,6 +14,7 @@ import Dashboard from "@/pages/Dashboard";
 import AdminPanel from "@/pages/AdminPanel";
 import Profile from "@/pages/Profile";
 import MealPlans from "@/pages/MealPlans";
+import SavedMealPlans from "@/pages/SavedMealPlans";
 
 
 import NotFound from "@/pages/not-found";
@@ -57,6 +58,11 @@ function AuthenticatedRouter() {
       <Route path="/nutrição">
         <DashboardLayout>
           <MealPlans />
+        </DashboardLayout>
+      </Route>
+      <Route path="/meus-planos">
+        <DashboardLayout>
+          <SavedMealPlans />
         </DashboardLayout>
       </Route>
       <Route path="/">
