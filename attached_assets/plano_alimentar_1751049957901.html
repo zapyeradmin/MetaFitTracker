@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MetaFit - Meu Plano Alimentar</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter e Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Estilos personalizados e configuração do Tailwind -->
+    <style>
+        :root {
+            --emerald-green: #059669; /* Verde Esmeralda (Tailwind emerald-600) */
+            --dark-bg: #121212;
+            --card-bg: #1E1E1E;
+            --border-color: rgba(255, 255, 255, 0.1);
+            --emerald-glow: rgba(5, 150, 105, 0.5);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark-bg);
+            color: #E0E0E0;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            color: #FFFFFF;
+        }
+        .glass-card {
+            background: rgba(30, 30, 30, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            border-color: var(--emerald-glow);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2), 0 0 15px var(--emerald-glow);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--emerald-green) 0%, #0d9488 100%);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(5, 150, 105, 0.25);
+        }
+        .btn-secondary {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+        }
+        .form-input {
+            background-color: #2a2a2a;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 12px;
+            color: white;
+            width: 100%;
+        }
+        .form-input:focus, .meal-time-input:focus {
+            outline: none;
+            border-color: var(--emerald-green);
+            box-shadow: 0 0 0 3px var(--emerald-glow);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .progress-bar-container {
+            width: 100%;
+            background-color: #2a2a2a;
+            border-radius: 9999px;
+            height: 8px;
+            overflow: hidden;
+        }
+        .progress-bar {
+            background: linear-gradient(90deg, #0d9488, var(--emerald-green));
+            height: 100%;
+            border-radius: 9999px;
+            transition: width 0.5s ease-in-out;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 50;
+            left: 0; top: 0;
+            width: 100%; height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.6);
+            animation: fadeIn 0.3s ease;
+        }
+        .modal-content {
+            margin: 10% auto;
+            animation: slideIn 0.3s ease;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .meal-card.completed {
+            opacity: 0.6;
+            border-left: 4px solid var(--emerald-green);
+        }
+        .meal-card.completed .completed-icon { display: block; }
+        .completed-icon { display: none; }
+        .meal-time-input {
+            background-color: transparent;
+            border: none;
+            color: #a0aec0;
+            font-size: 0.875rem;
+            padding: 0;
+            width: 50px;
+        }
+        .dragging {
+            opacity: 0.4;
+            border: 2px dashed var(--emerald-green);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div id="app" class="container mx-auto p-4 md:p-8 max-w-5xl">
+        
+        <!-- PÁGINA DO PLANO ALIMENTAR -->
+        <div id="meal-planner-page">
+            <header class="flex flex-wrap justify-between items-center mb-8 gap-4">
+                <div>
+                    <h1 class="text-3xl font-bold">Meu Plano Alimentar</h1>
+                    <p class="text-lg text-gray-400">Construa e organize a sua dieta diária.</p>
+                </div>
+                <button id="add-meal-btn" class="btn-primary font-bold py-2 px-4 rounded-full">
+                    + Adicionar Refeição
+                </button>
+            </header>
+            
+            <div id="planner-summary" class="glass-card p-6 mb-8"></div>
+            <div id="meals-container" class="space-y-6"></div>
+        </div>
+
+    </div>
+
+    <!-- MODAL PARA ADICIONAR ALIMENTO -->
+    <div id="add-food-modal" class="modal">
+        <div class="modal-content glass-card max-w-lg w-full p-6">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-2xl font-bold">Adicionar Alimento</h2>
+                <button id="close-modal-btn" class="text-gray-400 hover:text-white text-3xl font-bold">&times;</button>
+            </div>
+            <input type="text" id="food-search-input" class="form-input mb-4" placeholder="Pesquisar alimento...">
+            <div id="food-search-results" class="space-y-2 max-h-60 overflow-y-auto pr-2"></div>
+        </div>
+    </div>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- DADOS SIMULADOS (MOCK) ---
+            const mockResults = {
+                dailyCalories: 2200,
+                macros: { protein: 180, carbs: 250, fats: 55 }
+            };
+
+            // --- BASE DE DADOS DE ALIMENTOS SIMULADA ---
+            const foodDatabase = [
+                { name: 'Ovo Cozido', calories: 155, protein: 13, carbs: 1.1, fats: 11 },
+                { name: 'Peito de Frango Grelhado', calories: 165, protein: 31, carbs: 0, fats: 3.6 },
+                { name: 'Salmão Grelhado', calories: 208, protein: 20, carbs: 0, fats: 13 },
+                { name: 'Arroz Branco Cozido', calories: 130, protein: 2.7, carbs: 28, fats: 0.3 },
+                { name: 'Batata Doce Cozida', calories: 86, protein: 1.6, carbs: 20, fats: 0.1 },
+                { name: 'Brócolis Cozido', calories: 34, protein: 2.8, carbs: 6, fats: 0.4 },
+                { name: 'Abacate', calories: 160, protein: 2, carbs: 9, fats: 15 },
+                { name: 'Azeite de Oliva', calories: 884, protein: 0, carbs: 0, fats: 100 },
+                { name: 'Banana', calories: 89, protein: 1.1, carbs: 23, fats: 0.3 },
+                { name: 'Aveia em Flocos', calories: 389, protein: 16.9, carbs: 66, fats: 6.9 },
+                { name: 'Pão Integral', calories: 247, protein: 13, carbs: 41, fats: 3.4 },
+                { name: 'Queijo Cottage', calories: 98, protein: 11, carbs: 3.4, fats: 4.3 },
+            ];
+
+            // --- ELEMENTOS DO DOM ---
+            const app = {
+                plannerElements: { summary: document.getElementById('planner-summary'), mealsContainer: document.getElementById('meals-container'), addMealBtn: document.getElementById('add-meal-btn') },
+                modalElements: { modal: document.getElementById('add-food-modal'), searchInput: document.getElementById('food-search-input'), searchResults: document.getElementById('food-search-results'), closeModalBtn: document.getElementById('close-modal-btn')}
+            };
+
+            // --- ESTADO DA APLICAÇÃO ---
+            let mealPlan = [];
+            let mealToAddTo = null;
+            let draggedItem = null;
+
+            // --- FUNÇÕES DA LÓGICA DO PLANO ---
+            
+            function generateInitialMealPlan(numMeals) {
+                if (mealPlan.length > 0) return; 
+                
+                const defaultNames = ['Café da Manhã', 'Almoço', 'Lanche da Tarde', 'Jantar'];
+                const defaultTimes = ['08:00', '12:00', '16:00', '20:00'];
+                for (let i = 0; i < numMeals; i++) {
+                    mealPlan.push({
+                        name: defaultNames[i],
+                        time: defaultTimes[i],
+                        isCompleted: false,
+                        items: []
+                    });
+                }
+            }
+            
+            function renderPlanner() {
+                const results = mockResults;
+                
+                const totals = { calories: 0, protein: 0, carbs: 0, fats: 0 };
+                mealPlan.forEach(meal => {
+                    meal.items.forEach(foodItem => {
+                        const multiplier = foodItem.quantity / 100;
+                        totals.calories += foodItem.food.calories * multiplier;
+                        totals.protein += foodItem.food.protein * multiplier;
+                        totals.carbs += foodItem.food.carbs * multiplier;
+                        totals.fats += foodItem.food.fats * multiplier;
+                    });
+                });
+
+                app.plannerElements.summary.innerHTML = `<h2 class="text-2xl font-bold mb-4">Resumo do Dia</h2><div class="grid grid-cols-2 md:grid-cols-4 gap-4">${createProgressHTML('Calorias', totals.calories, results.dailyCalories, 'kcal')}${createProgressHTML('Proteínas', totals.protein, results.macros.protein, 'g')}${createProgressHTML('Carboidratos', totals.carbs, results.macros.carbs, 'g')}${createProgressHTML('Gorduras', totals.fats, results.macros.fats, 'g')}</div>`;
+
+                app.plannerElements.mealsContainer.innerHTML = mealPlan.map((meal, mealIndex) => `
+                    <div class="meal-card glass-card p-6 ${meal.isCompleted ? 'completed' : ''}" data-meal-index="${mealIndex}" draggable="true">
+                        <div class="flex flex-wrap justify-between items-center mb-3 gap-2">
+                            <div class="flex items-center gap-4">
+                                <div class="drag-handle cursor-move text-gray-500">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="1"></circle><circle cx="9" cy="5" r="1"></circle><circle cx="9" cy="19" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="15" cy="5" r="1"></circle><circle cx="15" cy="19" r="1"></circle></svg>
+                                </div>
+                                <div class="completed-icon text-emerald-400">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                                </div>
+                                <h3 class="text-xl font-semibold">${meal.name}</h3>
+                                <input type="time" class="meal-time-input" value="${meal.time}" data-meal-index="${mealIndex}">
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" class="form-checkbox h-5 w-5 rounded bg-gray-700 border-gray-600 text-emerald-500 focus:ring-emerald-500 complete-meal-checkbox" data-meal-index="${mealIndex}" ${meal.isCompleted ? 'checked' : ''}>
+                                    <span class="ml-2 text-sm">Feita</span>
+                                </label>
+                                <button class="btn-primary text-sm font-bold py-1 px-3 rounded-full add-food-btn" data-meal-index="${mealIndex}">+ Adicionar</button>
+                            </div>
+                        </div>
+                        <ul class="space-y-2">
+                            ${meal.items.map((item, itemIndex) => `
+                                <li class="flex justify-between items-center bg-gray-800/50 p-2 rounded-md">
+                                    <div><span class="font-semibold">${item.food.name}</span> <span class="text-sm text-gray-400">(${item.quantity}g)</span></div>
+                                    <button class="text-red-500 hover:text-red-400 remove-food-btn" data-meal-index="${mealIndex}" data-item-index="${itemIndex}">&times;</button>
+                                </li>`).join('') || '<li class="text-gray-500 italic">Nenhum alimento adicionado.</li>'}
+                        </ul>
+                    </div>`).join('');
+            }
+
+            function createProgressHTML(label, current, goal, unit) { const percentage = goal > 0 ? (current / goal) * 100 : 0; let colorClass = 'bg-emerald-500'; if (percentage > 100) colorClass = 'bg-red-500'; else if (percentage > 90) colorClass = 'bg-yellow-500'; return `<div><div class="flex justify-between text-sm mb-1"><span class="font-semibold">${label}</span><span class="text-gray-400">${Math.round(current)} / ${goal} ${unit}</span></div><div class="progress-bar-container"><div class="${colorClass} h-full rounded-full" style="width: ${Math.min(percentage, 100)}%;"></div></div></div>`; }
+
+            function handlePlannerInteractions(e) {
+                const mealIndex = e.target.dataset.mealIndex;
+                if (!mealIndex) return;
+
+                if (e.target.matches('.add-food-btn')) { mealToAddTo = mealIndex; openModal(); }
+                if (e.target.matches('.remove-food-btn')) { const itemIndex = e.target.dataset.itemIndex; mealPlan[mealIndex].items.splice(parseInt(itemIndex), 1); savePlanAndRender(); }
+                if (e.target.matches('.complete-meal-checkbox')) { mealPlan[mealIndex].isCompleted = e.target.checked; savePlanAndRender(); }
+                if (e.target.matches('.meal-time-input')) { mealPlan[mealIndex].time = e.target.value; localStorage.setItem('metafit_plan', JSON.stringify(mealPlan)); }
+            }
+            
+            function savePlanAndRender() { localStorage.setItem('metafit_plan', JSON.stringify(mealPlan)); renderPlanner(); }
+            function openModal() { app.modalElements.modal.style.display = 'flex'; app.modalElements.searchInput.value = ''; renderSearchResults(''); }
+            function closeModal() { app.modalElements.modal.style.display = 'none'; }
+            
+            function renderSearchResults(query) {
+                const filteredFoods = foodDatabase.filter(food => food.name.toLowerCase().includes(query.toLowerCase()));
+                app.modalElements.searchResults.innerHTML = filteredFoods.map(food => `<div class="p-3 bg-gray-800/50 rounded-lg hover:bg-emerald-800/50 cursor-pointer food-result-item" data-food-name="${food.name}"><p class="font-semibold">${food.name}</p><p class="text-xs text-gray-400">${food.calories} kcal | P:${food.protein}g C:${food.carbs}g G:${food.fats}g (por 100g)</p></div>`).join('');
+            }
+            
+            function handleFoodSelection(e) {
+                const foodItemElement = e.target.closest('.food-result-item');
+                if (!foodItemElement) return;
+                const foodName = foodItemElement.dataset.foodName;
+                const quantityStr = prompt(`Quantidade de "${foodName}" em gramas:`, '100');
+                const quantity = parseInt(quantityStr);
+                if (quantity > 0) { const food = foodDatabase.find(f => f.name === foodName); mealPlan[mealToAddTo].items.push({ food, quantity }); savePlanAndRender(); closeModal(); } else { alert('Por favor, insira uma quantidade válida.'); }
+            }
+
+            function addNewMeal() {
+                const mealName = prompt("Qual o nome da nova refeição?", `Refeição ${mealPlan.length + 1}`);
+                if (mealName) {
+                    mealPlan.push({
+                        name: mealName,
+                        time: "14:00",
+                        isCompleted: false,
+                        items: []
+                    });
+                    savePlanAndRender();
+                }
+            }
+
+            // --- LÓGICA DE DRAG AND DROP ---
+            function setupDragAndDrop() {
+                const container = app.plannerElements.mealsContainer;
+                container.addEventListener('dragstart', e => {
+                    draggedItem = e.target.closest('.meal-card');
+                    if (draggedItem) {
+                        setTimeout(() => {
+                           draggedItem.classList.add('dragging');
+                        }, 0);
+                    }
+                });
+
+                container.addEventListener('dragend', e => {
+                    if (draggedItem) {
+                        draggedItem.classList.remove('dragging');
+                        draggedItem = null;
+                    }
+                });
+
+                container.addEventListener('dragover', e => {
+                    e.preventDefault();
+                    const afterElement = getDragAfterElement(container, e.clientY);
+                    const currentDragged = document.querySelector('.dragging');
+                    if(currentDragged){
+                        if (afterElement == null) {
+                            container.appendChild(currentDragged);
+                        } else {
+                            container.insertBefore(currentDragged, afterElement);
+                        }
+                    }
+                });
+
+                container.addEventListener('drop', e => {
+                    e.preventDefault();
+                    const newOrder = Array.from(container.querySelectorAll('.meal-card')).map(card => {
+                        const index = parseInt(card.dataset.mealIndex);
+                        return mealPlan.find((_, i) => i === index);
+                    });
+                    
+                    const draggedIndex = parseInt(draggedItem.dataset.mealIndex);
+                    const targetIndex = Array.from(container.children).indexOf(draggedItem);
+
+                    const [removed] = mealPlan.splice(draggedIndex, 1);
+                    mealPlan.splice(targetIndex, 0, removed);
+                    
+                    savePlanAndRender();
+                });
+
+                function getDragAfterElement(container, y) {
+                    const draggableElements = [...container.querySelectorAll('.meal-card:not(.dragging)')];
+                    return draggableElements.reduce((closest, child) => {
+                        const box = child.getBoundingClientRect();
+                        const offset = y - box.top - box.height / 2;
+                        if (offset < 0 && offset > closest.offset) {
+                            return { offset: offset, element: child };
+                        } else {
+                            return closest;
+                        }
+                    }, { offset: Number.NEGATIVE_INFINITY }).element;
+                }
+            }
+
+
+            // --- INICIALIZAÇÃO ---
+            function init() {
+                // Configurar Event Listeners
+                app.plannerElements.mealsContainer.addEventListener('input', handlePlannerInteractions);
+                app.plannerElements.mealsContainer.addEventListener('change', handlePlannerInteractions);
+                app.plannerElements.mealsContainer.addEventListener('click', handlePlannerInteractions);
+                app.modalElements.closeModalBtn.addEventListener('click', closeModal);
+                app.modalElements.searchInput.addEventListener('input', (e) => renderSearchResults(e.target.value));
+                app.modalElements.searchResults.addEventListener('click', handleFoodSelection);
+                app.plannerElements.addMealBtn.addEventListener('click', addNewMeal);
+
+                // Carregar ou gerar plano
+                const savedPlan = localStorage.getItem('metafit_plan');
+                if (savedPlan) {
+                     try {
+                        const parsedPlan = JSON.parse(savedPlan);
+                        if (Array.isArray(parsedPlan) && parsedPlan.length > 0) { 
+                            mealPlan = parsedPlan; 
+                        } else {
+                           generateInitialMealPlan(4); 
+                        }
+                    } catch (error) { 
+                        console.error("Erro ao carregar o plano salvo.", error);
+                        generateInitialMealPlan(4);
+                    }
+                } else {
+                    generateInitialMealPlan(4); // Padrão de 4 refeições
+                }
+                
+                localStorage.setItem('metafit_plan', JSON.stringify(mealPlan));
+
+                // Renderizar a página e configurar Drag & Drop
+                renderPlanner();
+                setupDragAndDrop();
+            }
+
+            init();
+        });
+    </script>
+</body>
+</html>
