@@ -18,8 +18,7 @@ import {
   Utensils,
   Beef,
   Wheat,
-  Cookie,
-  Shield
+  Cookie
 } from "lucide-react";
 import MacroEditor from "@/components/MacroEditor";
 import MacroChart from "@/components/Charts/MacroChart";
@@ -129,35 +128,7 @@ export default function Dashboard() {
               </h1>
               <p className="text-slate-300 mt-2 text-lg">Seu plano nutricional personalizado</p>
             </div>
-            <div className="flex items-center space-x-4">
-              {user?.role === "superadmin" && (
-                <Button
-                  onClick={() => setLocation("/admin")}
-                  variant="outline"
-                  size="icon"
-                  className="glass-card border-emerald-400/30 hover:bg-emerald-400/10 text-emerald-400 backdrop-blur-sm"
-                  title="Painel Administrativo"
-                >
-                  <Shield className="h-4 w-4" />
-                </Button>
-              )}
-              <Button
-                onClick={() => setLocation("/anamnesis")}
-                variant="outline"
-                size="icon"
-                className="glass-card border-emerald-400/30 hover:bg-emerald-400/10 text-white hover:text-emerald-300 backdrop-blur-sm"
-              >
-                <Edit className="h-4 w-4" />
-              </Button>
-              <Button
-                onClick={handleLogout}
-                variant="outline"
-                size="icon"
-                className="glass-card border-emerald-400/30 hover:bg-emerald-400/10 text-white hover:text-emerald-300 backdrop-blur-sm"
-              >
-                <LogOut className="h-4 w-4" />
-              </Button>
-            </div>
+            
           </div>
 
           {/* User Info Section */}

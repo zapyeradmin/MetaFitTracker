@@ -13,6 +13,8 @@ import {
   Database
 } from "lucide-react";
 import { motion } from "framer-motion";
+import logoExpanded from "@assets/logo-metafit-ai_1750995020911.png";
+import logoCollapsed from "@assets/logo-recolhida_1750995020912.png";
 
 interface DashboardLayoutProps {
   children: React.ReactNode;
@@ -146,16 +148,11 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
 export const Logo = () => {
   return (
     <div className="font-normal flex space-x-2 items-center text-sm py-1 relative z-20">
-      <div className="h-8 w-8 bg-gradient-to-br from-emerald-500 to-teal-500 rounded-lg flex-shrink-0 flex items-center justify-center shadow-lg">
-        <span className="text-white font-bold text-sm">M</span>
-      </div>
-      <motion.span
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        className="font-bold text-emerald-400 whitespace-pre text-lg"
-      >
-        MetaFit
-      </motion.span>
+      <img 
+        src={logoExpanded} 
+        alt="MetaFit AI" 
+        className="h-8 object-contain"
+      />
     </div>
   );
 };
@@ -163,9 +160,11 @@ export const Logo = () => {
 export const LogoIcon = () => {
   return (
     <div className="font-normal flex space-x-2 items-center text-sm py-1 relative z-20">
-      <div className="h-8 w-8 bg-gradient-to-br from-emerald-500 to-teal-500 rounded-lg flex-shrink-0 flex items-center justify-center shadow-lg">
-        <span className="text-white font-bold text-sm">M</span>
-      </div>
+      <img 
+        src={logoCollapsed} 
+        alt="MetaFit" 
+        className="h-8 w-8 object-contain rounded-lg"
+      />
     </div>
   );
 };

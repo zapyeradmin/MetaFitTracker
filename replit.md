@@ -163,6 +163,8 @@ MetaFit is a comprehensive fitness and nutrition application that provides perso
 - June 27, 2025 - Corrected Dashboard flow: creates anamnesis → invalidates caches → redirects to Dashboard showing new data
 - June 27, 2025 - Fixed Meta Dados page buttons to redirect to "/anamnesis" correctly
 - June 27, 2025 - Updated terminology from "anamnese" to "anamnesis" throughout the application for consistency
+- June 27, 2025 - Integrated official MetaFit logos in sidebar replacing text-based elements
+- June 27, 2025 - Added logo switching functionality: expanded logo when sidebar open, collapsed logo when minimized
 
 ## User Preferences
 
