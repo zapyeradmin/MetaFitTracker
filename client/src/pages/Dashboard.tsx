@@ -153,7 +153,9 @@ export default function Dashboard() {
                 />
                 <div className="flex-1 text-center sm:text-left">
                   <h2 className="text-2xl sm:text-3xl font-bold font-[Poppins] text-white mb-4">{activeAnamnesis.fullName}</h2>
-                  <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                  
+                  {/* Primary Info Grid */}
+                  <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-6">
                     <div className="text-center">
                       <p className="text-emerald-300 text-sm font-medium mb-1">Idade</p>
                       <p className="text-white text-xl font-bold">{age} anos</p>
@@ -169,9 +171,43 @@ export default function Dashboard() {
                     <div className="text-center">
                       <p className="text-emerald-300 text-sm font-medium mb-1">Objetivo</p>
                       <Badge className="bg-emerald-600/30 text-emerald-300 border-emerald-400/50 hover:bg-emerald-600/40">
-                        {activeAnamnesis.objective === 'perder_peso' ? 'Emagrecimento' :
-                         activeAnamnesis.objective === 'ganhar_massa' ? 'Hipertrofia' : 'Manutenção'}
+                        {activeAnamnesis.objective === 'emagrecimento' ? 'Emagrecimento' :
+                         activeAnamnesis.objective === 'hipertrofia' ? 'Hipertrofia' : 'Manutenção'}
                       </Badge>
+                    </div>
+                  </div>
+
+                  {/* Additional Anamnesis Info Grid */}
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 pt-4 border-t border-slate-700/50">
+                    <div className="text-center sm:text-left">
+                      <p className="text-emerald-300 text-sm font-medium mb-1">Meta de Peso</p>
+                      <div className="flex items-center justify-center sm:justify-start space-x-2">
+                        <p className="text-white text-lg font-bold">{activeAnamnesis.goalWeight} kg</p>
+                        <div className="text-xs px-2 py-1 rounded-full bg-slate-800/50 text-slate-300">
+                          {activeAnamnesis.goalWeight > activeAnamnesis.currentWeight ? 
+                            `+${(activeAnamnesis.goalWeight - activeAnamnesis.currentWeight).toFixed(1)}kg` :
+                            `${(activeAnamnesis.goalWeight - activeAnamnesis.currentWeight).toFixed(1)}kg`
+                          }
+                        </div>
+                      </div>
+                    </div>
+                    <div className="text-center sm:text-left">
+                      <p className="text-emerald-300 text-sm font-medium mb-1">Intensidade do Objetivo</p>
+                      <Badge className="bg-blue-600/30 text-blue-300 border-blue-400/50 hover:bg-blue-600/40 capitalize">
+                        {activeAnamnesis.intensity}
+                      </Badge>
+                    </div>
+                    <div className="text-center sm:text-left">
+                      <p className="text-emerald-300 text-sm font-medium mb-1">Coeficiente de Atividade Física</p>
+                      <div className="flex items-center justify-center sm:justify-start space-x-2">
+                        <p className="text-white text-lg font-bold">{activeAnamnesis.activityFactor}</p>
+                        <div className="text-xs px-2 py-1 rounded-full bg-slate-800/50 text-slate-300">
+                          {activeAnamnesis.activityFactor <= 1.2 ? 'Sedentário' :
+                           activeAnamnesis.activityFactor <= 1.375 ? 'Leve' :
+                           activeAnamnesis.activityFactor <= 1.55 ? 'Moderado' :
+                           activeAnamnesis.activityFactor <= 1.725 ? 'Intenso' : 'Muito Intenso'}
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
