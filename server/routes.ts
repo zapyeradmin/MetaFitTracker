@@ -1,13 +1,59 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
+import express from "express";
 import { storage } from "./storage";
 import { setupAuth, isAuthenticated, requireAdmin, requireSuperAdmin } from "./auth";
 import { insertUserProfileSchema } from "@shared/schema";
 import { z } from "zod";
+import multer from "multer";
+import path from "path";
+import fs from "fs";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Auth middleware and routes
   setupAuth(app);
+
+  // Create uploads directory if it doesn't exist
+  const uploadsDir = path.join(process.cwd(), 'uploads');
+  if (!fs.existsSync(uploadsDir)) {
+    fs.mkdirSync(uploadsDir, { recursive: true });
+  }
+
+  // Configure multer for profile image uploads
+  const storage_multer = multer.diskStorage({
+    destination: (req, file, cb) => {
+      cb(null, uploadsDir);
+    },
+    filename: (req: any, file, cb) => {
+      const userId = req.session.userId;
+      const extension = path.extname(file.originalname);
+      cb(null, `profile-${userId}-${Date.now()}${extension}`);
+    }
+  });
+
+  const upload = multer({
+    storage: storage_multer,
+    limits: {
+      fileSize: 2 * 1024 * 1024, // 2MB
+    },
+    fileFilter: (req, file, cb) => {
+      const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png'];
+      if (allowedTypes.includes(file.mimetype)) {
+        cb(null, true);
+      } else {
+        cb(new Error('Apenas arquivos JPG e PNG são permitidos'));
+      }
+    }
+  });
+
+  // Serve static files from uploads directory
+  app.use('/uploads', (req, res, next) => {
+    // Add CORS headers
+    res.header('Access-Control-Allow-Origin', '*');
+    res.header('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept');
+    next();
+  });
+  app.use('/uploads', express.static(uploadsDir));
 
   // User profile routes
   app.get('/api/profile', isAuthenticated, async (req: any, res) => {
@@ -96,6 +142,47 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       console.error("Error updating macros:", error);
       res.status(500).json({ message: "Failed to update macros" });
+    }
+  });
+
+  // Profile image upload route
+  app.post('/api/profile/upload-image', isAuthenticated, upload.single('profileImage'), async (req: any, res) => {
+    try {
+      const userId = req.session.userId;
+      
+      if (!req.file) {
+        return res.status(400).json({ message: "Nenhuma imagem foi enviada" });
+      }
+
+      // Get the current user to delete old profile image
+      const currentUser = await storage.getUser(userId);
+      if (currentUser?.profileImageUrl) {
+        const oldImagePath = path.join(process.cwd(), currentUser.profileImageUrl.replace('/uploads/', 'uploads/'));
+        if (fs.existsSync(oldImagePath)) {
+          fs.unlinkSync(oldImagePath);
+        }
+      }
+
+      // Update user with new profile image URL
+      const imageUrl = `/uploads/${req.file.filename}`;
+      await storage.updateUserProfileImage(userId, imageUrl);
+
+      res.json({ 
+        message: "Imagem de perfil atualizada com sucesso",
+        profileImageUrl: imageUrl
+      });
+    } catch (error) {
+      console.error("Error uploading profile image:", error);
+      
+      // Clean up uploaded file if there was an error
+      if (req.file) {
+        const filePath = path.join(process.cwd(), 'uploads', req.file.filename);
+        if (fs.existsSync(filePath)) {
+          fs.unlinkSync(filePath);
+        }
+      }
+      
+      res.status(500).json({ message: "Falha ao fazer upload da imagem" });
     }
   });
 

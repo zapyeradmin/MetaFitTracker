@@ -15,6 +15,7 @@ export interface IStorage {
   getUser(id: string): Promise<User | undefined>;
   getUserByEmail(email: string): Promise<User | undefined>;
   createUser(user: Omit<InsertUser, 'id'>): Promise<User>;
+  updateUserProfileImage(userId: string, imageUrl: string): Promise<User | undefined>;
   
   // Admin operations
   getAllUsers(): Promise<User[]>;
@@ -66,6 +67,15 @@ export class DatabaseStorage implements IStorage {
     const [updatedUser] = await db
       .update(users)
       .set({ role, updatedAt: new Date() })
+      .where(eq(users.id, userId))
+      .returning();
+    return updatedUser;
+  }
+
+  async updateUserProfileImage(userId: string, imageUrl: string): Promise<User | undefined> {
+    const [updatedUser] = await db
+      .update(users)
+      .set({ profileImageUrl: imageUrl, updatedAt: new Date() })
       .where(eq(users.id, userId))
       .returning();
     return updatedUser;
