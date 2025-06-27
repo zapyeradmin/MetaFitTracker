@@ -10,6 +10,7 @@ import { z } from "zod";
 import multer from "multer";
 import path from "path";
 import fs from "fs";
+import AIService from "./services/aiService";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Auth middleware and routes
