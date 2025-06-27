@@ -202,7 +202,7 @@ export class AIService {
 
   static async getAllFoods(): Promise<any[]> {
     try {
-      const foodsPath = path.join(process.cwd(), 'lista_de_alimentos.json');
+      const foodsPath = path.join(process.cwd(), 'lista_de_alimentos_clean.json');
       
       if (!fs.existsSync(foodsPath)) {
         console.log('Foods database not found, returning empty array');
