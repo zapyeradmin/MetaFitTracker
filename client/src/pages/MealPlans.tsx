@@ -220,7 +220,7 @@ export default function MealPlans() {
   };
 
   return (
-    <div className="w-full space-y-6">
+    <div className="w-full space-y-6 ml-[-1px] mr-[-1px] pl-[29px] pr-[29px] mt-[16px] mb-[16px] pt-[9px] pb-[9px]">
       {/* Header */}
       <header className="flex flex-wrap justify-between items-center gap-4">
         <div>
@@ -239,7 +239,6 @@ export default function MealPlans() {
           Adicionar Refeição
         </Button>
       </header>
-
       {/* Resumo do Dia */}
       <div className="bg-gray-800/70 backdrop-blur-xl border border-emerald-500/20 rounded-2xl p-6 hover:border-emerald-400/40 transition-all duration-300 hover:shadow-lg hover:shadow-emerald-500/10">
         <h2 className="text-2xl font-bold mb-4 text-white">Resumo do Dia</h2>
@@ -270,7 +269,6 @@ export default function MealPlans() {
           />
         </div>
       </div>
-
       {/* Lista de Refeições */}
       <div className="space-y-6">
         {mealPlan.map((meal, mealIndex) => (
