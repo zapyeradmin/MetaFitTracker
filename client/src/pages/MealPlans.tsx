@@ -3,7 +3,7 @@ import { useMutation, useQuery } from '@tanstack/react-query';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Loader2, Utensils, Calendar, Target, Sparkles } from 'lucide-react';
+import { Loader2, Utensils, Calendar, Target, Sparkles, Upload } from 'lucide-react';
 import { apiRequest, queryClient } from '@/lib/queryClient';
 import { useToast } from '@/hooks/use-toast';
 import DashboardLayout from '@/components/DashboardLayout';
@@ -94,8 +94,164 @@ export default function MealPlans() {
     }
   });
 
+  // Importar alimentos brasileiros
+  const importFoodsMutation = useMutation({
+    mutationFn: async () => {
+      const brazilianFoods = [
+        {
+          "name": "Arroz integral cozido",
+          "category": "carboidratos",
+          "calories_per_100g": 124,
+          "protein_per_100g": 2.6,
+          "carbs_per_100g": 25.8,
+          "fats_per_100g": 1.0,
+          "fiber_per_100g": 3.5,
+          "sodium_per_100g": 5,
+          "density_score": 4.0,
+          "cost_relative": "baixo",
+          "allergens": [],
+          "is_vegan": true,
+          "is_vegetarian": true,
+          "is_gluten_free": true
+        },
+        {
+          "name": "Peito de frango grelhado",
+          "category": "proteinas",
+          "calories_per_100g": 165,
+          "protein_per_100g": 31.0,
+          "carbs_per_100g": 0.0,
+          "fats_per_100g": 3.6,
+          "fiber_per_100g": 0.0,
+          "sodium_per_100g": 74,
+          "density_score": 4.7,
+          "cost_relative": "medio",
+          "allergens": [],
+          "is_vegan": false,
+          "is_vegetarian": false,
+          "is_gluten_free": true
+        },
+        {
+          "name": "Feijão preto cozido",
+          "category": "proteinas",
+          "calories_per_100g": 132,
+          "protein_per_100g": 8.9,
+          "carbs_per_100g": 23.0,
+          "fats_per_100g": 0.5,
+          "fiber_per_100g": 8.7,
+          "sodium_per_100g": 2,
+          "density_score": 4.4,
+          "cost_relative": "baixo",
+          "allergens": [],
+          "is_vegan": true,
+          "is_vegetarian": true,
+          "is_gluten_free": true
+        },
+        {
+          "name": "Batata doce assada",
+          "category": "carboidratos",
+          "calories_per_100g": 86,
+          "protein_per_100g": 1.6,
+          "carbs_per_100g": 20.0,
+          "fats_per_100g": 0.1,
+          "fiber_per_100g": 3.0,
+          "sodium_per_100g": 5,
+          "density_score": 4.1,
+          "cost_relative": "baixo",
+          "allergens": [],
+          "is_vegan": true,
+          "is_vegetarian": true,
+          "is_gluten_free": true
+        },
+        {
+          "name": "Brócolis refogado",
+          "category": "verduras",
+          "calories_per_100g": 25,
+          "protein_per_100g": 3.0,
+          "carbs_per_100g": 5.0,
+          "fats_per_100g": 0.3,
+          "fiber_per_100g": 2.6,
+          "sodium_per_100g": 33,
+          "density_score": 4.8,
+          "cost_relative": "medio",
+          "allergens": [],
+          "is_vegan": true,
+          "is_vegetarian": true,
+          "is_gluten_free": true
+        },
+        {
+          "name": "Banana nanica",
+          "category": "frutas",
+          "calories_per_100g": 89,
+          "protein_per_100g": 1.1,
+          "carbs_per_100g": 23.0,
+          "fats_per_100g": 0.3,
+          "fiber_per_100g": 2.6,
+          "sodium_per_100g": 1,
+          "density_score": 3.5,
+          "cost_relative": "baixo",
+          "allergens": [],
+          "is_vegan": true,
+          "is_vegetarian": true,
+          "is_gluten_free": true
+        },
+        {
+          "name": "Azeite de oliva extravirgem",
+          "category": "gorduras",
+          "calories_per_100g": 884,
+          "protein_per_100g": 0.0,
+          "carbs_per_100g": 0.0,
+          "fats_per_100g": 100.0,
+          "fiber_per_100g": 0.0,
+          "sodium_per_100g": 2,
+          "density_score": 4.2,
+          "cost_relative": "alto",
+          "allergens": [],
+          "is_vegan": true,
+          "is_vegetarian": true,
+          "is_gluten_free": true
+        },
+        {
+          "name": "Ovo de galinha",
+          "category": "proteinas",
+          "calories_per_100g": 155,
+          "protein_per_100g": 13.3,
+          "carbs_per_100g": 1.6,
+          "fats_per_100g": 10.6,
+          "fiber_per_100g": 0.0,
+          "sodium_per_100g": 124,
+          "density_score": 4.3,
+          "cost_relative": "baixo",
+          "allergens": ["ovos"],
+          "is_vegan": false,
+          "is_vegetarian": true,
+          "is_gluten_free": true
+        }
+      ];
+      
+      const response = await apiRequest('POST', '/api/foods/bulk-import', { foods: brazilianFoods });
+      return response;
+    },
+    onSuccess: (data: any) => {
+      toast({
+        title: "Alimentos importados com sucesso!",
+        description: `${data.imported_count || '8'} alimentos brasileiros foram adicionados ao banco de dados.`,
+      });
+    },
+    onError: (error: Error) => {
+      toast({
+        title: "Erro ao importar alimentos",
+        description: error.message || "Não foi possível importar os alimentos.",
+        variant: "destructive",
+      });
+    }
+  });
+
   const handleGeneratePlan = () => {
     generatePlanMutation.mutate(planType);
+  };
+  
+  const handleImportFoods = () => {
+    importFoodsMutation.mutate();
   };
 
   return (
@@ -144,6 +300,24 @@ export default function MealPlans() {
               </div>
               
               <div className="flex flex-col sm:flex-row gap-4 items-start">
+                <Button
+                  onClick={handleImportFoods}
+                  disabled={importFoodsMutation.isPending}
+                  className="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white shadow-lg"
+                >
+                  {importFoodsMutation.isPending ? (
+                    <>
+                      <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                      Importando...
+                    </>
+                  ) : (
+                    <>
+                      <Upload className="h-4 w-4 mr-2" />
+                      Importar Alimentos Brasileiros
+                    </>
+                  )}
+                </Button>
+                
                 <Button
                   onClick={handleGeneratePlan}
                   disabled={generatePlanMutation.isPending}
