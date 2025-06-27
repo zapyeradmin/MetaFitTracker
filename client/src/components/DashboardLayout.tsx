@@ -18,6 +18,7 @@ import {
 import { motion } from "framer-motion";
 import logoExpanded from "@assets/logo-metafit-ai_1750995020911.png";
 import logoCollapsed from "@assets/logo-recolhida_1750995020912.png";
+import adminIcon from "@assets/admin_1751003650047.png";
 import NotificationLink from "./NotificationLink";
 
 interface DashboardLayoutProps {
@@ -127,7 +128,14 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
                   link={{
                     label: "Admin Panel",
                     href: "/admin",
-                    icon: <Shield className="h-6 w-6 flex-shrink-0 text-orange-400" />,
+                    icon: (
+                      <img
+                        src={adminIcon}
+                        className="h-6 w-6 flex-shrink-0 filter brightness-0 saturate-100 invert"
+                        style={{ filter: 'brightness(0) saturate(100%) invert(60%) sepia(70%) saturate(2400%) hue-rotate(120deg) brightness(95%) contrast(85%)' }}
+                        alt="Admin"
+                      />
+                    ),
                   }}
                 />
               </div>
