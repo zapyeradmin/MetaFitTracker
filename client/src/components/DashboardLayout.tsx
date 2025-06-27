@@ -87,7 +87,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
               </div>
               <button
                 onClick={() => setOpen(!open)}
-                className="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/20 hover:border-emerald-500/40 transition-all duration-200 text-emerald-400 hover:text-emerald-300 ml-[0px] mr-[0px]"
+                className="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/20 hover:border-emerald-500/40 transition-all duration-200 text-emerald-400 hover:text-emerald-300 ml-[0px] mr-[0px] mt-[15px] mb-[15px]"
               >
                 {open ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
               </button>
