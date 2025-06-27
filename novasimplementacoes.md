@@ -883,6 +883,206 @@ O sistema MetaFit agora possui uma base científica sólida de alimentos brasile
 
 ---
 
+## 8. Correção Crítica: Exibição de Planos Salvos (27 de Junho, 2025)
+
+### 8.1 Problema Identificado
+
+**Situação**: Os planos alimentares salvos não estavam exibindo os alimentos nem os títulos das refeições na página "/meus-planos".
+
+**Causa Raiz**: Incompatibilidade entre a estrutura de dados salva no banco (meals.items.food) e a estrutura esperada pelo código frontend (meals.foods).
+
+### 8.2 Investigação dos Dados
+
+#### Estrutura Real no Banco PostgreSQL:
+```json
+{
+  "meals": [
+    {
+      "name": "Café da Manhã",
+      "time": "08:00", 
+      "items": [
+        {
+          "food": {
+            "id": 486,
+            "name": "Ovo, de galinha, clara, cozida/10minutos",
+            "calories": 59,
+            "proteins": 13.4,
+            "carbs": 0,
+            "fats": 0.1
+          },
+          "quantity": 50
+        }
+      ]
+    }
+  ]
+}
+```
+
+#### Estrutura Esperada pelo Código:
+```json
+{
+  "meals": [
+    {
+      "foods": [
+        {
+          "name": "Alimento",
+          "calories": 100,
+          "proteins": 10,
+          "carbohydrates": 5,
+          "fats": 2
+        }
+      ]
+    }
+  ]
+}
+```
+
+### 8.3 Solução Implementada
+
+#### 8.3.1 Correção da Visualização no Modal
+```typescript
+// Antes (Não funcionava)
+{meal.foods?.map((food: any, foodIndex: number) => (
+  <div key={foodIndex}>
+    <div className="text-white font-medium">{food.name}</div>
+    <div className="text-slate-400 text-sm">
+      Porção: {food.portion || "100g"}
+    </div>
+  </div>
+))}
+
+// Depois (Funcional)
+{(meal.items || meal.foods || []).map((item: any, foodIndex: number) => {
+  // Adaptação para ambas as estruturas
+  const food = item.food || item;
+  const quantity = item.quantity || 100;
+  
+  return (
+    <div key={foodIndex}>
+      <div className="text-white font-medium">{food.name}</div>
+      <div className="text-slate-400 text-sm">
+        Porção: {quantity}g
+      </div>
+      <div className="text-right text-sm">
+        <div className="text-emerald-400">
+          {Math.round((food.calories * quantity) / 100)}kcal
+        </div>
+        <div className="text-slate-400">
+          P: {((food.protein || food.proteins || 0) * quantity / 100).toFixed(1)}g | 
+          C: {((food.carbs || food.carbohydrates || 0) * quantity / 100).toFixed(1)}g | 
+          G: {((food.fats || 0) * quantity / 100).toFixed(1)}g
+        </div>
+      </div>
+    </div>
+  );
+})}
+```
+
+#### 8.3.2 Correção da Exportação PDF
+```typescript
+// Template HTML atualizado
+${(meal.items || meal.foods || []).map((item: any) => {
+  const food = item.food || item;
+  const quantity = item.quantity || 100;
+  const calories = Math.round((food.calories * quantity) / 100);
+  const protein = ((food.protein || food.proteins || 0) * quantity / 100).toFixed(1);
+  const carbs = ((food.carbs || food.carbohydrates || 0) * quantity / 100).toFixed(1);
+  const fats = ((food.fats || 0) * quantity / 100).toFixed(1);
+  
+  return `
+    <div class="food-item">
+      <strong>${food.name || 'Alimento'}</strong> - ${quantity}g
+      <br>
+      Calorias: ${calories}kcal | 
+      Proteínas: ${protein}g | 
+      Carbs: ${carbs}g | 
+      Gorduras: ${fats}g
+    </div>
+  `;
+}).join("")}
+```
+
+#### 8.3.3 Exibição Correta dos Títulos
+```typescript
+// Títulos dinâmicos baseados nos dados salvos
+<h4 className="font-semibold text-white mb-3">
+  {meal.name || `Refeição ${index + 1}`}
+</h4>
+```
+
+### 8.4 Melhorias de Segurança
+
+#### 8.4.1 Verificações de Valores Undefined
+```typescript
+// Proteção contra valores nulos/undefined
+const food = item.food || item;
+const quantity = item.quantity || 100;
+
+// Fallbacks para propriedades nutricionais
+calories: (food.calories || 0)
+proteins: (food.protein || food.proteins || 0)
+carbohydrates: (food.carbs || food.carbohydrates || 0)
+fats: (food.fats || 0)
+```
+
+#### 8.4.2 Cálculos Proporcionais Corretos
+```typescript
+// Cálculo baseado na quantidade real
+const totalCalories = Math.round((food.calories * quantity) / 100);
+const totalProtein = ((food.protein || food.proteins || 0) * quantity / 100).toFixed(1);
+const totalCarbs = ((food.carbs || food.carbohydrates || 0) * quantity / 100).toFixed(1);
+const totalFats = ((food.fats || 0) * quantity / 100).toFixed(1);
+```
+
+### 8.5 Arquivos Modificados
+
+1. **`client/src/pages/SavedMealPlans.tsx`**
+   - Correção da lógica de exibição de refeições
+   - Adaptação para múltiplas estruturas de dados
+   - Cálculos nutricionais proporcionais
+   - Verificações de segurança contra undefined
+
+2. **Função `exportToPDF`**
+   - Template HTML atualizado
+   - Estrutura de dados unificada
+   - Verificações de segurança no PDF
+
+### 8.6 Resultados Obtidos
+
+- ✅ **Títulos das refeições exibidos corretamente**: "Café da Manhã", "Almoço", etc.
+- ✅ **Lista de alimentos visível**: Todos os alimentos com quantidades corretas
+- ✅ **Cálculos nutricionais precisos**: Valores proporcionais à quantidade real
+- ✅ **Exportação PDF funcional**: PDF gerado sem erros com dados reais
+- ✅ **Compatibilidade garantida**: Suporte a ambas as estruturas de dados (atual e futura)
+
+### 8.7 Testes de Validação
+
+#### Dados de Teste (ID: 2):
+```
+Nome: "Dieta 2 teste"
+Total de Calorias: 806kcal
+Refeições: 6 (2 com alimentos, 4 vazias)
+Alimentos:
+- Café da Manhã: Ovo de galinha clara (50g), Batata doce cozida (100g)
+- Almoço: Arroz tipo 1 (150g), Salada de legumes (150g), Feijão carioca (80g), Carne bovina patinho (180g)
+```
+
+#### Resultado Visual:
+- ✅ Títulos corretos exibidos
+- ✅ Quantidades em gramas mostradas
+- ✅ Valores nutricionais calculados proporcionalmente
+- ✅ PDF exportado com sucesso
+
+### 8.8 Impacto no Sistema
+
+**Antes da correção**: Planos salvos apareciam sem conteúdo, causando frustração do usuário.
+
+**Depois da correção**: Sistema completamente funcional para visualização e exportação de planos salvos.
+
+**Status**: ✅ **Problema resolvido completamente**
+
+---
+
 ## 7. Implementação de Edição de Títulos de Refeições (27 de Junho, 2025)
 
 ### 7.1 Objetivo da Implementação

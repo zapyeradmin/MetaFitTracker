@@ -149,17 +149,26 @@ export default function SavedMealPlans() {
           <div class="meals">
             ${(plan.meals || []).map((meal: any, index: number) => `
               <div class="meal">
-                <div class="meal-title">Refeição ${index + 1}</div>
-                ${(meal.foods || []).map((food: any) => `
-                  <div class="food-item">
-                    <strong>${food.name || 'Alimento'}</strong> - ${food.portion || "100g"}
-                    <br>
-                    Calorias: ${food.calories || 0}kcal | 
-                    Proteínas: ${food.proteins || 0}g | 
-                    Carbs: ${food.carbohydrates || 0}g | 
-                    Gorduras: ${food.fats || 0}g
-                  </div>
-                `).join("")}
+                <div class="meal-title">${meal.name || `Refeição ${index + 1}`}</div>
+                ${(meal.items || meal.foods || []).map((item: any) => {
+                  const food = item.food || item;
+                  const quantity = item.quantity || 100;
+                  const calories = Math.round((food.calories * quantity) / 100);
+                  const protein = ((food.protein || food.proteins || 0) * quantity / 100).toFixed(1);
+                  const carbs = ((food.carbs || food.carbohydrates || 0) * quantity / 100).toFixed(1);
+                  const fats = ((food.fats || 0) * quantity / 100).toFixed(1);
+                  
+                  return `
+                    <div class="food-item">
+                      <strong>${food.name || 'Alimento'}</strong> - ${quantity}g
+                      <br>
+                      Calorias: ${calories}kcal | 
+                      Proteínas: ${protein}g | 
+                      Carbs: ${carbs}g | 
+                      Gorduras: ${fats}g
+                    </div>
+                  `;
+                }).join("")}
               </div>
             `).join("")}
           </div>
@@ -373,28 +382,38 @@ export default function SavedMealPlans() {
                     {selectedPlan.meals?.map((meal: any, index: number) => (
                       <div key={index} className="bg-slate-700/30 p-4 rounded-lg">
                         <h4 className="font-semibold text-white mb-3">
-                          Refeição {index + 1}
+                          {meal.name || `Refeição ${index + 1}`}
                         </h4>
                         <div className="space-y-2">
-                          {meal.foods?.map((food: any, foodIndex: number) => (
-                            <div
-                              key={foodIndex}
-                              className="flex justify-between items-center bg-slate-600/30 p-3 rounded"
-                            >
-                              <div>
-                                <div className="text-white font-medium">{food.name}</div>
-                                <div className="text-slate-400 text-sm">
-                                  Porção: {food.portion || "100g"}
+                          {(meal.items || meal.foods || []).map((item: any, foodIndex: number) => {
+                            // Se item tem propriedade 'food', usar essa estrutura, senão usar item diretamente
+                            const food = item.food || item;
+                            const quantity = item.quantity || 100;
+                            
+                            return (
+                              <div
+                                key={foodIndex}
+                                className="flex justify-between items-center bg-slate-600/30 p-3 rounded"
+                              >
+                                <div>
+                                  <div className="text-white font-medium">{food.name}</div>
+                                  <div className="text-slate-400 text-sm">
+                                    Porção: {quantity}g
+                                  </div>
+                                </div>
+                                <div className="text-right text-sm">
+                                  <div className="text-emerald-400">
+                                    {Math.round((food.calories * quantity) / 100)}kcal
+                                  </div>
+                                  <div className="text-slate-400">
+                                    P: {((food.protein || food.proteins || 0) * quantity / 100).toFixed(1)}g | 
+                                    C: {((food.carbs || food.carbohydrates || 0) * quantity / 100).toFixed(1)}g | 
+                                    G: {((food.fats || 0) * quantity / 100).toFixed(1)}g
+                                  </div>
                                 </div>
                               </div>
-                              <div className="text-right text-sm">
-                                <div className="text-emerald-400">{food.calories}kcal</div>
-                                <div className="text-slate-400">
-                                  P: {food.proteins}g | C: {food.carbohydrates}g | G: {food.fats}g
-                                </div>
-                              </div>
-                            </div>
-                          ))}
+                            );
+                          })}
                         </div>
                       </div>
                     ))}
