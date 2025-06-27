@@ -114,9 +114,9 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
             
             <button
               onClick={handleLogout}
-              className="flex items-center justify-start gap-3 group/sidebar py-3 px-3 rounded-lg hover:bg-red-500/10 transition-all duration-200 cursor-pointer border border-transparent hover:border-red-500/20 w-full"
+              className="flex items-center gap-3 group/sidebar py-3 px-3 rounded-lg hover:bg-red-500/10 transition-all duration-200 cursor-pointer border border-transparent hover:border-red-500/20 w-full"
             >
-              <LogOut className="h-5 w-5 text-red-400 group-hover/sidebar:text-red-300 transition-colors" />
+              <LogOut className="h-5 w-5 flex-shrink-0 text-red-400 group-hover/sidebar:text-red-300 transition-colors" />
               <motion.span
                 animate={{
                   display: open ? "inline-block" : "none",
