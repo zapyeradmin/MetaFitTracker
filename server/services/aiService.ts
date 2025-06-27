@@ -111,7 +111,8 @@ export class AIService {
 
     } catch (error) {
       console.error('Error fetching current meal plan:', error);
-      throw error;
+      // Retorna null em caso de erro ao invés de lançar exceção
+      return null;
     }
   }
 
