@@ -184,6 +184,11 @@ MetaFit is a comprehensive fitness and nutrition application that provides perso
 - June 27, 2025 - Refactored Profile.tsx to properly use anamnesis data architecture with safe type casting
 - June 27, 2025 - Applied comprehensive type fixes in AdminPanel.tsx and MetaDados.tsx for data access
 - June 27, 2025 - Ensured all components now correctly use anamnesis-based data flow instead of deprecated userProfiles
+- June 27, 2025 - Implemented comprehensive reminder and notification system with database schema, API endpoints, and UI components
+- June 27, 2025 - Created NotificationCenter component with real-time updates and notification bell in sidebar
+- June 27, 2025 - Built complete Reminders page for configuring meal, water, workout, and progress notifications
+- June 27, 2025 - Integrated notification scheduler for automatic browser notifications and app reminders
+- June 27, 2025 - Added notification management hooks with React Query for real-time data synchronization
 
 ## User Preferences
 
