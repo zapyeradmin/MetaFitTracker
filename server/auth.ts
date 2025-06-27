@@ -49,6 +49,8 @@ export function getSession() {
 // Auth middleware
 export function isAuthenticated(req: Request, res: Response, next: NextFunction) {
   if (req.session && (req.session as any).userId) {
+    // Attach user to request object
+    (req as any).user = { id: (req.session as any).userId };
     return next();
   }
   return res.status(401).json({ message: "Unauthorized" });
