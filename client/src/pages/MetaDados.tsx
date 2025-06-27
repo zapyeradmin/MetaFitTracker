@@ -208,39 +208,39 @@ export default function MetaDados() {
                       </div>
                     </CardHeader>
                     
-                    <CardContent className="pt-0">
-                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <CardContent className="pt-0 px-8 pb-8">
+                      <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-8">
                         {/* Dados Pessoais */}
-                        <div className="space-y-4">
-                          <h4 className="text-emerald-400 font-medium text-sm uppercase tracking-wider">Dados Pessoais</h4>
+                        <div className="space-y-6">
+                          <h4 className="text-emerald-400 font-semibold text-base uppercase tracking-wider border-b border-emerald-500/20 pb-3">Dados Pessoais</h4>
                           
-                          <div className="space-y-3">
-                            <div className="space-y-1">
-                              <div className="flex items-center gap-2 text-xs text-slate-400">
-                                <Calendar className="w-3 h-3" />
+                          <div className="space-y-4">
+                            <div className="space-y-2">
+                              <div className="flex items-center gap-3 text-sm text-slate-400">
+                                <Calendar className="w-4 h-4" />
                                 <span>Data de Nascimento</span>
                               </div>
-                              <div className="text-white text-sm">
+                              <div className="text-white text-lg font-medium">
                                 {format(new Date((anamnesis as any)?.birthDate), "dd/MM/yyyy")}
                               </div>
                             </div>
                             
-                            <div className="space-y-1">
-                              <div className="flex items-center gap-2 text-xs text-slate-400">
-                                <User className="w-3 h-3" />
+                            <div className="space-y-2">
+                              <div className="flex items-center gap-3 text-sm text-slate-400">
+                                <User className="w-4 h-4" />
                                 <span>Gênero</span>
                               </div>
-                              <div className="text-white text-sm">
+                              <div className="text-white text-lg font-medium">
                                 {(anamnesis as any)?.gender}
                               </div>
                             </div>
                             
-                            <div className="space-y-1">
-                              <div className="flex items-center gap-2 text-xs text-slate-400">
-                                <Scale className="w-3 h-3" />
+                            <div className="space-y-2">
+                              <div className="flex items-center gap-3 text-sm text-slate-400">
+                                <Scale className="w-4 h-4" />
                                 <span>Altura</span>
                               </div>
-                              <div className="text-white text-sm">
+                              <div className="text-white text-lg font-medium">
                                 {(anamnesis as any)?.height} cm
                               </div>
                             </div>
@@ -248,46 +248,46 @@ export default function MetaDados() {
                         </div>
 
                         {/* Objetivos e Metas */}
-                        <div className="space-y-4">
-                          <h4 className="text-emerald-400 font-medium text-sm uppercase tracking-wider">Objetivos & Metas</h4>
+                        <div className="space-y-6">
+                          <h4 className="text-emerald-400 font-semibold text-base uppercase tracking-wider border-b border-emerald-500/20 pb-3">Objetivos & Metas</h4>
                           
-                          <div className="space-y-3">
-                            <div className="space-y-1">
-                              <div className="flex items-center gap-2 text-xs text-slate-400">
-                                <Target className="w-3 h-3" />
+                          <div className="space-y-4">
+                            <div className="space-y-2">
+                              <div className="flex items-center gap-3 text-sm text-slate-400">
+                                <Target className="w-4 h-4" />
                                 <span>Objetivo</span>
                               </div>
-                              <div className={`inline-flex px-3 py-1 rounded-full text-xs font-medium ${getObjectiveBadgeClass((anamnesis as any)?.objective)}`}>
+                              <div className={`inline-flex px-4 py-2 rounded-full text-sm font-semibold ${getObjectiveBadgeClass((anamnesis as any)?.objective)}`}>
                                 {(anamnesis as any)?.objective}
                               </div>
                             </div>
                             
-                            <div className="space-y-1">
-                              <div className="flex items-center gap-2 text-xs text-slate-400">
-                                <Activity className="w-3 h-3" />
+                            <div className="space-y-2">
+                              <div className="flex items-center gap-3 text-sm text-slate-400">
+                                <Activity className="w-4 h-4" />
                                 <span>Intensidade</span>
                               </div>
-                              <div className={`inline-flex px-3 py-1 rounded-full text-xs font-medium ${getIntensityBadgeClass((anamnesis as any)?.intensity)}`}>
+                              <div className={`inline-flex px-4 py-2 rounded-full text-sm font-semibold ${getIntensityBadgeClass((anamnesis as any)?.intensity)}`}>
                                 {(anamnesis as any)?.intensity}
                               </div>
                             </div>
                             
-                            <div className="space-y-1">
-                              <div className="flex items-center gap-2 text-xs text-slate-400">
-                                <Scale className="w-3 h-3" />
+                            <div className="space-y-2">
+                              <div className="flex items-center gap-3 text-sm text-slate-400">
+                                <Scale className="w-4 h-4" />
                                 <span>Peso Atual → Meta</span>
                               </div>
-                              <div className="text-white text-sm font-medium">
+                              <div className="text-white text-lg font-bold">
                                 {(anamnesis as any)?.currentWeight}kg → {(anamnesis as any)?.goalWeight}kg
                               </div>
                             </div>
 
-                            <div className="space-y-1">
-                              <div className="flex items-center gap-2 text-xs text-slate-400">
-                                <Activity className="w-3 h-3" />
+                            <div className="space-y-2">
+                              <div className="flex items-center gap-3 text-sm text-slate-400">
+                                <Activity className="w-4 h-4" />
                                 <span>Coeficiente de Atividade</span>
                               </div>
-                              <div className="text-white text-sm">
+                              <div className="text-white text-lg font-medium">
                                 {String((anamnesis as any)?.activityFactor)}
                               </div>
                             </div>
@@ -295,42 +295,42 @@ export default function MetaDados() {
                         </div>
 
                         {/* Localização */}
-                        <div className="space-y-4">
-                          <h4 className="text-emerald-400 font-medium text-sm uppercase tracking-wider">Localização</h4>
+                        <div className="space-y-6">
+                          <h4 className="text-emerald-400 font-semibold text-base uppercase tracking-wider border-b border-emerald-500/20 pb-3">Localização</h4>
                           
-                          <div className="space-y-3">
-                            <div className="space-y-1">
-                              <div className="flex items-center gap-2 text-xs text-slate-400">
-                                <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+                          <div className="space-y-4">
+                            <div className="space-y-2">
+                              <div className="flex items-center gap-3 text-sm text-slate-400">
+                                <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
                                   <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
                                 </svg>
                                 <span>País</span>
                               </div>
-                              <div className="text-white text-sm">
+                              <div className="text-white text-lg font-medium">
                                 {(anamnesis as any)?.country}
                               </div>
                             </div>
                             
-                            <div className="space-y-1">
-                              <div className="flex items-center gap-2 text-xs text-slate-400">
-                                <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+                            <div className="space-y-2">
+                              <div className="flex items-center gap-3 text-sm text-slate-400">
+                                <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
                                   <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
                                 </svg>
                                 <span>Estado</span>
                               </div>
-                              <div className="text-white text-sm">
+                              <div className="text-white text-lg font-medium">
                                 {(anamnesis as any)?.state}
                               </div>
                             </div>
                             
-                            <div className="space-y-1">
-                              <div className="flex items-center gap-2 text-xs text-slate-400">
-                                <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+                            <div className="space-y-2">
+                              <div className="flex items-center gap-3 text-sm text-slate-400">
+                                <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
                                   <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
                                 </svg>
                                 <span>Cidade</span>
                               </div>
-                              <div className="text-white text-sm">
+                              <div className="text-white text-lg font-medium">
                                 {(anamnesis as any)?.city}
                               </div>
                             </div>
