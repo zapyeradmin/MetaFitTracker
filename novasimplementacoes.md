@@ -1079,6 +1079,38 @@ const exportToPDF = async (plan: SavedMealPlan) => {
 <img src="/logo-pdf.png" alt="MetaFit AI" style="height: 72px; margin: 0 auto 8px auto; display: block;" />
 ```
 
+### 4. Informações do Usuário no PDF
+
+#### Seção de Dados Pessoais:
+- **Nome do Usuário**: Obtido de `anamnesis.fullName`
+- **Idade**: Calculada automaticamente usando `calculateAge(anamnesis.birthDate)`
+- **Peso Atual**: Exibido de `anamnesis.currentWeight` em kg
+- **Objetivo**: Traduzido automaticamente (emagrecimento/hipertrofia/manutenção)
+- **Meta de Peso**: Obtida de `anamnesis.targetWeight` em kg
+- **Altura**: Exibida de `anamnesis.height` em cm
+
+#### Layout da Seção:
+- **Container**: Grid 3 colunas com background cinza claro
+- **Estilo**: Borda esquerda emerald, padding 20px, bordes arredondados
+- **Título**: "Informações do Usuário" em emerald green
+- **Campos**: Labels em negrito cinza escuro, valores em cinza médio
+
+#### Código da Seção:
+```html
+<div style="background: #f8f9fa; padding: 20px; margin: 20px 0; border-radius: 8px; border-left: 4px solid #10b981;">
+  <h3 style="margin: 0 0 15px 0; color: #10b981; font-size: 16px; font-weight: bold;">Informações do Usuário</h3>
+  <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+    <!-- 6 campos: Nome, Idade, Peso Atual, Objetivo, Meta de Peso, Altura -->
+  </div>
+</div>
+```
+
+#### Integração com Sistema:
+- **Hook utilizado**: `useAnamnesis()` para obter dados da anamnesis ativa
+- **Função de cálculo**: `calculateAge()` para idade precisa baseada na data de nascimento
+- **Renderização condicional**: Seção aparece apenas quando dados de anamnesis estão disponíveis
+- **Fallback**: "Não informado" para campos vazios ou indefinidos
+
 #### Estrutura Final do Header:
 ```
 [Logo MetaFit AI - 60px height]

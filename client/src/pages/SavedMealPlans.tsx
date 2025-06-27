@@ -8,6 +8,8 @@ import { BookOpen, Eye, Edit, Download, Trash2, Search, Calendar, Clock, Utensil
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { useAnamnesis } from "@/hooks/useAnamnesis";
+import { calculateAge } from "@/lib/calculations";
 
 interface SavedMealPlan {
   id: number;
@@ -27,6 +29,9 @@ export default function SavedMealPlans() {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedPlan, setSelectedPlan] = useState<SavedMealPlan | null>(null);
   const [isViewModalOpen, setIsViewModalOpen] = useState(false);
+  
+  // Buscar dados da anamnesis ativa para informações do usuário
+  const { activeAnamnesis: anamnesis } = useAnamnesis();
 
   // Buscar planos salvos
   const { data: savedPlans = [], isLoading } = useQuery({
@@ -92,6 +97,40 @@ export default function SavedMealPlans() {
           <h2 style="margin: 0 0 10px 0; font-size: 22px;">${plan.name}</h2>
           <p style="margin: 0; color: #6b7280; font-size: 14px;">Gerado em: ${new Date().toLocaleDateString('pt-BR')}</p>
         </div>
+        
+        ${anamnesis ? `
+        <div style="background: #f8f9fa; padding: 20px; margin: 20px 0; border-radius: 8px; border-left: 4px solid #10b981;">
+          <h3 style="margin: 0 0 15px 0; color: #10b981; font-size: 16px; font-weight: bold;">Informações do Usuário</h3>
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+            <div>
+              <strong style="color: #374151;">Nome:</strong><br>
+              <span style="color: #6b7280;">${(anamnesis as any)?.fullName || 'Não informado'}</span>
+            </div>
+            <div>
+              <strong style="color: #374151;">Idade:</strong><br>
+              <span style="color: #6b7280;">${(anamnesis as any)?.birthDate ? calculateAge((anamnesis as any).birthDate) : 'Não informado'} anos</span>
+            </div>
+            <div>
+              <strong style="color: #374151;">Peso Atual:</strong><br>
+              <span style="color: #6b7280;">${(anamnesis as any)?.currentWeight || 'Não informado'} kg</span>
+            </div>
+            <div>
+              <strong style="color: #374151;">Objetivo:</strong><br>
+              <span style="color: #6b7280;">${(anamnesis as any)?.objective === 'emagrecimento' ? 'Emagrecimento' : 
+                (anamnesis as any)?.objective === 'hipertrofia' ? 'Hipertrofia' : 
+                (anamnesis as any)?.objective === 'manutencao' ? 'Manutenção' : 'Não informado'}</span>
+            </div>
+            <div>
+              <strong style="color: #374151;">Meta de Peso:</strong><br>
+              <span style="color: #6b7280;">${(anamnesis as any)?.targetWeight || 'Não informado'} kg</span>
+            </div>
+            <div>
+              <strong style="color: #374151;">Altura:</strong><br>
+              <span style="color: #6b7280;">${(anamnesis as any)?.height || 'Não informado'} cm</span>
+            </div>
+          </div>
+        </div>
+        ` : ''}
         
         <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin: 20px 0; background: #f8f9fa; padding: 20px; border-radius: 8px;">
           <div style="text-align: center; padding: 10px;">

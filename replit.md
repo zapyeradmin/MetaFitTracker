@@ -314,6 +314,10 @@ MetaFit is a comprehensive fitness and nutrition application that provides perso
 - June 27, 2025 - Logs de debug confirmam: "Foods carregados: 585" e "Foods filtrados: 585" 
 - June 27, 2025 - Base científica completa com 10 categorias: Frutas (89), Verduras/Legumes (76), Carnes (65), Cereais (58), etc.
 - June 27, 2025 - Documentação completa em novasimplementacoes.md com todos os scripts, códigos e correções realizadas
+- June 27, 2025 - **INFORMAÇÕES DO USUÁRIO NO PDF**: Implementada seção completa com dados pessoais nos exports de planos alimentares
+- June 27, 2025 - PDF agora inclui: Nome, Idade (calculada), Peso Atual, Objetivo, Meta de Peso e Altura do usuário
+- June 27, 2025 - Integração com useAnamnesis hook para dados em tempo real da anamnesis ativa
+- June 27, 2025 - Layout profissional com grid 3 colunas, bordas emerald e fallbacks para campos não preenchidos
 
 ## User Preferences
 
