@@ -207,8 +207,8 @@ export default function SavedMealPlans() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 p-6">
-      <div className="max-w-6xl mx-auto">
+    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950">
+      <div className="w-full h-full p-4 sm:p-6 lg:p-8">
         {/* Cabeçalho */}
         <div className="text-center mb-8">
           <h1 className="text-4xl sm:text-5xl font-bold bg-gradient-to-r from-emerald-400 to-teal-300 bg-clip-text text-transparent mb-4">
@@ -234,7 +234,7 @@ export default function SavedMealPlans() {
         </div>
 
         {/* Lista de planos */}
-        <div className="space-y-4 pl-[0px] pr-[0px] ml-[-79px] mr-[-79px]">
+        <div className="space-y-4 w-full">
           {filteredPlans.length === 0 ? (
             <div className="text-center py-12">
               <BookOpen className="h-16 w-16 text-slate-400 mx-auto mb-4" />
@@ -253,7 +253,7 @@ export default function SavedMealPlans() {
                 key={plan.id}
                 className="bg-[#081a27]/30 backdrop-blur-xl border border-emerald-500/20 rounded-lg p-6 hover:border-emerald-400/40 transition-all duration-300"
               >
-                <div className="flex items-center justify-between">
+                <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
                   {/* Informações do plano */}
                   <div className="flex-1">
                     <div className="flex items-center gap-3 mb-3">
@@ -290,7 +290,7 @@ export default function SavedMealPlans() {
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-4 text-sm text-slate-400">
+                    <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 text-sm text-slate-400">
                       <div className="flex items-center gap-1">
                         <Calendar className="h-4 w-4" />
                         Criado: {new Date(plan.createdAt).toLocaleDateString("pt-BR")}
@@ -303,7 +303,7 @@ export default function SavedMealPlans() {
                   </div>
 
                   {/* Botões de ação */}
-                  <div className="flex gap-2 ml-6">
+                  <div className="flex flex-col sm:flex-row gap-2 lg:ml-6">
                     <Button
                       size="sm"
                       onClick={() => viewPlan(plan)}

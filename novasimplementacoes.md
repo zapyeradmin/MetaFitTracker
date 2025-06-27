@@ -39,6 +39,9 @@ Este documento registra todas as implementações, correções de erros e melhor
 - **React Query**: Integração completa com cache e invalidação
 - **Toast Notifications**: Feedback para todas as ações do usuário
 - **Modal State**: Gerenciamento correto de estados de abertura/fechamento
+- **Fundo Verde Removido**: Eliminada cor verde de fundo da div de gorduras (bg-transparent)
+- **Layout Responsivo**: Container ajustado para largura total da tela próximo à sidebar
+- **Responsividade Completa**: Layout adapta-se automaticamente quando sidebar expande/contrai
 
 ### 📱 **Layout em Lista (Novo)**
 ```typescript
@@ -880,6 +883,90 @@ curl -X GET "http://localhost:5000/api/foods" | jq '.[] | {id, name, calories}' 
 O sistema MetaFit agora possui uma base científica sólida de alimentos brasileiros, com dados nutricionais validados pela TABELA BRASILEIRA DE COMPOSIÇÃO DE ALIMENTOS. A integração entre PostgreSQL, API Node.js e frontend React está funcional, permitindo aos usuários acessar informações precisas para seus planos alimentares personalizados.
 
 **Status Final**: ✅ Sistema operacional com 517 alimentos científicos integrados
+
+---
+
+## 7.1. Otimizações de Layout Responsivo (27 de Junho, 2025)
+
+### 🎯 **Objetivo**
+Implementar layout responsivo completo na página "Meus Planos" para que os containers se ajustem automaticamente à largura da tela próximo à barra lateral, redimensionando conforme a sidebar expande ou contrai.
+
+### 🔧 **Alterações Implementadas**
+
+#### Container Principal:
+```typescript
+// ANTES:
+<div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 p-6">
+  <div className="max-w-6xl mx-auto">
+
+// DEPOIS:
+<div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950">
+  <div className="w-full h-full p-4 sm:p-6 lg:p-8">
+```
+
+#### Lista de Planos:
+```typescript
+// ANTES:
+<div className="space-y-4 pl-[0px] pr-[0px] ml-[-79px] mr-[-79px]">
+
+// DEPOIS:
+<div className="space-y-4 w-full">
+```
+
+#### Cards dos Planos:
+```typescript
+// ANTES:
+<div className="flex items-center justify-between">
+
+// DEPOIS:
+<div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+```
+
+#### Botões de Ação:
+```typescript
+// ANTES:
+<div className="flex gap-2 ml-6">
+
+// DEPOIS:
+<div className="flex flex-col sm:flex-row gap-2 lg:ml-6">
+```
+
+### 📱 **Responsividade Implementada**
+
+1. **Layout Principal**: Removido `max-width` fixo, agora usa `w-full` para aproveitar toda largura disponível
+2. **Padding Responsivo**: `p-4 sm:p-6 lg:p-8` adapta espaçamento conforme tamanho da tela
+3. **Cards Flexíveis**: Layout em coluna em mobile, linha em desktop (lg:flex-row)
+4. **Botões Adaptativos**: Empilhados verticalmente em mobile, horizontais em telas maiores
+5. **Informações Responsivas**: Meta dados flex-col em mobile, flex-row em desktop
+
+### 🎨 **Correções Visuais**
+
+1. **Fundo Verde Removido**: Adicionado `bg-transparent` na div de gorduras
+2. **Margens Negativas**: Removidas margens problemáticas `ml-[-79px] mr-[-79px]`
+3. **Gap Responsivo**: Implementado `gap-4` para espaçamento consistente entre elementos
+
+### 🖥️ **Integração com DashboardLayout**
+
+O layout agora funciona harmoniosamente com o sistema de sidebar existente:
+
+```typescript
+// DashboardLayout já possui:
+className={`min-h-screen transition-all duration-300 ml-0 pt-16 md:pt-0 ${
+  open ? 'md:ml-[280px]' : 'md:ml-[70px]'
+}`}
+```
+
+A página "Meus Planos" herda automaticamente essas transições, garantindo que:
+- Sidebar expandida (280px): Conteúdo se ajusta corretamente
+- Sidebar contraída (70px): Conteúdo aproveita largura adicional
+- Transições suaves: Animações de 300ms coordenadas
+
+### ✅ **Resultado Final**
+
+- **Desktop**: Layout em duas colunas com informações à esquerda, botões à direita
+- **Mobile**: Layout em coluna única com elementos empilhados verticalmente
+- **Sidebar Responsiva**: Conteúdo se adapta automaticamente às mudanças da sidebar
+- **Zero Overflow**: Eliminados problemas de margens negativas e larguras fixas
 
 ---
 
