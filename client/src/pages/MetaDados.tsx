@@ -89,7 +89,7 @@ export default function MetaDados() {
 
   return (
     <DashboardLayout>
-      <div className="min-h-screen w-full bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 relative">
+      <div className="fixed inset-0 w-screen h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 overflow-auto">
         {/* Background Effects */}
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(16,185,129,0.15),transparent_60%)]" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,rgba(16,185,129,0.1),transparent_60%)]" />
@@ -97,7 +97,7 @@ export default function MetaDados() {
         
         {/* Content */}
         <div className="relative z-10 w-full h-full">
-          <div className="container mx-auto px-6 py-8 max-w-none">
+          <div className="ml-0 md:ml-[280px] px-6 py-8 pt-20 md:pt-8 max-w-none">
             {/* Header */}
             <div className="mb-8">
               <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
