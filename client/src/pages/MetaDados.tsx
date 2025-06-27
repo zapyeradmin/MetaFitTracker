@@ -27,8 +27,8 @@ export default function MetaDados() {
       queryClient.invalidateQueries({ queryKey: ['/api/anamneses/active'] });
       queryClient.invalidateQueries({ queryKey: ['/api/profile'] });
       toast({
-        title: "Anamnese ativada",
-        description: "Anamnese foi ativada com sucesso. O Dashboard foi atualizado.",
+        title: "Anamnesis ativada",
+        description: "Anamnesis foi ativada com sucesso. O Dashboard foi atualizado.",
       });
     },
     onError: (error: Error) => {

@@ -54,7 +54,7 @@ export default function Anamnesis() {
     }
   }, [isAuthenticated, isLoading, toast]);
 
-  const saveAnamnesiseMutation = useMutation({
+  const saveAnamnesisMutation = useMutation({
     mutationFn: async (data: AnamnesisData) => {
       const payload = {
         fullName: data.fullName,
@@ -82,7 +82,7 @@ export default function Anamnesis() {
       
       toast({
         title: "Sucesso!",
-        description: "Sua anamnese foi salva com sucesso. Redirecionando para o Dashboard...",
+        description: "Sua anamnesis foi salva com sucesso. Redirecionando para o Dashboard...",
       });
       
       // Redirect to Dashboard
@@ -154,7 +154,7 @@ export default function Anamnesis() {
 
   const finishAnamnesis = () => {
     if (validateCurrentStep()) {
-      saveAnamnesiseMutation.mutate(anamnesisData);
+      saveAnamnesisMutation.mutate(anamnesisData);
     } else {
       toast({
         title: "Campos obrigatórios",
@@ -274,11 +274,11 @@ export default function Anamnesis() {
               {currentStep === TOTAL_STEPS ? (
                 <Button
                   onClick={finishAnamnesis}
-                  disabled={saveAnamnesiseMutation.isPending || !validateCurrentStep()}
+                  disabled={saveAnamnesisMutation.isPending || !validateCurrentStep()}
                   size="lg"
                   className="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-semibold px-8 disabled:opacity-50"
                 >
-                  {saveAnamnesiseMutation.isPending ? (
+                  {saveAnamnesisMutation.isPending ? (
                     <>
                       <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin mr-2" />
                       Finalizando...
@@ -286,7 +286,7 @@ export default function Anamnesis() {
                   ) : (
                     <>
                       <Check className="w-5 h-5 mr-2" />
-                      Finalizar Anamnese
+                      Finalizar Anamnesis
                     </>
                   )}
                 </Button>
