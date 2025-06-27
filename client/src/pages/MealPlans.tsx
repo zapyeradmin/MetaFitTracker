@@ -283,159 +283,159 @@ export default function MealPlans() {
             onDragStart={() => setDraggedItem(mealIndex)}
             onDragEnd={() => setDraggedItem(null)}
           >
-              <div className="flex flex-wrap justify-between items-center mb-3 gap-2">
-                <div className="flex items-center gap-4">
-                  <GripVertical className="h-5 w-5 text-gray-500 cursor-move" />
-                  {meal.isCompleted && (
-                    <CheckCircle2 className="h-6 w-6 text-emerald-400" />
-                  )}
-                  <h3 className="text-xl font-semibold text-white">{meal.name}</h3>
-                  <Input
-                    type="time"
-                    value={meal.time}
-                    onChange={(e) => updateMealTime(mealIndex, e.target.value)}
-                    className="w-20 bg-transparent border-none text-gray-400 text-sm p-0 focus:ring-emerald-500 focus:border-emerald-500"
-                  />
-                </div>
-                <div className="flex items-center gap-4">
-                  <div className="flex items-center space-x-2">
-                    <Checkbox
-                      id={`meal-${mealIndex}`}
-                      checked={meal.isCompleted}
-                      onCheckedChange={() => toggleMealCompletion(mealIndex)}
-                      className="border-emerald-500 data-[state=checked]:bg-emerald-500"
-                    />
-                    <label htmlFor={`meal-${mealIndex}`} className="text-sm text-white cursor-pointer">
-                      Feita
-                    </label>
-                  </div>
-                  <Dialog 
-                    open={isModalOpen && mealToAddTo === mealIndex} 
-                    onOpenChange={(open) => {
-                      setIsModalOpen(open);
-                      if (open) setMealToAddTo(mealIndex);
-                    }}
-                  >
-                    <DialogTrigger asChild>
-                      <Button
-                        className="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-sm font-bold py-1 px-3 rounded-full"
-                      >
-                        <Plus className="h-3 w-3 mr-1" />
-                        Adicionar
-                      </Button>
-                    </DialogTrigger>
-                    <DialogContent className="bg-gray-800/90 backdrop-blur-xl border-emerald-500/20 max-w-lg">
-                      <DialogHeader>
-                        <DialogTitle className="text-2xl font-bold text-white">
-                          Adicionar Alimento
-                        </DialogTitle>
-                      </DialogHeader>
-                      <div className="space-y-4">
-                        <div className="relative">
-                          <Search className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
-                          <Input
-                            placeholder="Pesquisar alimento..."
-                            value={searchTerm}
-                            onChange={(e) => setSearchTerm(e.target.value)}
-                            className="pl-10 bg-gray-700/50 border-gray-600 text-white placeholder-gray-400"
-                          />
-                        </div>
-                        <ScrollArea className="h-60">
-                          <div className="space-y-2 pr-4">
-                            {filteredFoods.map((food) => (
-                              <div
-                                key={food.id}
-                                className="p-3 bg-gray-700/50 rounded-lg hover:bg-emerald-800/50 cursor-pointer transition-colors"
-                                onClick={() => {
-                                  const quantity = prompt(`Quantidade de "${food.name}" em gramas:`, '100');
-                                  const qty = parseInt(quantity || '100');
-                                  if (qty > 0) {
-                                    addFoodToMeal(food.id, qty);
-                                  }
-                                }}
-                              >
-                                <p className="font-semibold text-white">{food.name}</p>
-                                <p className="text-xs text-gray-400">
-                                  {food.calories} kcal | P:{food.protein}g C:{food.carbs}g G:{food.fats}g (por 100g)
-                                </p>
-                                <div className="flex gap-1 mt-1">
-                                  {food.is_vegan && <Badge variant="secondary" className="text-xs">Vegano</Badge>}
-                                  {food.is_vegetarian && <Badge variant="secondary" className="text-xs">Vegetariano</Badge>}
-                                  {food.is_gluten_free && <Badge variant="secondary" className="text-xs">Sem Glúten</Badge>}
-                                </div>
-                              </div>
-                            ))}
-                          </div>
-                        </ScrollArea>
-                      </div>
-                    </DialogContent>
-                  </Dialog>
-                </div>
-              </div>
-              
-              <div className="space-y-2">
-                {meal.items.length > 0 ? (
-                  meal.items.map((item, itemIndex) => (
-                    <div
-                      key={itemIndex}
-                      className="flex justify-between items-center p-2 bg-gray-800/50 rounded-md"
-                    >
-                      <div>
-                        <span className="font-semibold text-white">{item.food.name}</span>
-                        <span className="text-sm text-gray-400 ml-2">({item.quantity}g)</span>
-                      </div>
-                      <div className="flex items-center gap-3">
-                        <div className="text-right text-sm text-gray-300">
-                          <div>{Math.round(item.food.calories * item.quantity / 100)} kcal</div>
-                          <div className="text-xs">
-                            P:{Math.round(item.food.protein * item.quantity / 100)}g{' '}
-                            C:{Math.round(item.food.carbs * item.quantity / 100)}g{' '}
-                            G:{Math.round(item.food.fats * item.quantity / 100)}g
-                          </div>
-                        </div>
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => removeFoodFromMeal(mealIndex, itemIndex)}
-                          className="text-red-400 hover:text-red-300 hover:bg-red-500/10"
-                        >
-                          <Trash2 className="h-4 w-4" />
-                        </Button>
-                      </div>
-                    </div>
-                  ))
-                ) : (
-                  <div className="text-gray-500 italic text-center py-4">
-                    Nenhum alimento adicionado
-                  </div>
+            <div className="flex flex-wrap justify-between items-center mb-3 gap-2">
+              <div className="flex items-center gap-4">
+                <GripVertical className="h-5 w-5 text-gray-500 cursor-move" />
+                {meal.isCompleted && (
+                  <CheckCircle2 className="h-6 w-6 text-emerald-400" />
                 )}
+                <h3 className="text-xl font-semibold text-white">{meal.name}</h3>
+                <Input
+                  type="time"
+                  value={meal.time}
+                  onChange={(e) => updateMealTime(mealIndex, e.target.value)}
+                  className="w-20 bg-transparent border-none text-gray-400 text-sm p-0 focus:ring-emerald-500 focus:border-emerald-500"
+                />
               </div>
-              
-              {/* Total da refeição */}
-              {meal.items.length > 0 && (
-                <div className="mt-4 pt-3 border-t border-gray-600">
-                  <div className="flex justify-between items-center text-sm font-medium text-emerald-400">
-                    <span>Total da refeição:</span>
-                    <span>
-                      {Math.round(meal.items.reduce((sum, item) => 
-                        sum + (item.food.calories * item.quantity / 100), 0
-                      ))} kcal |{' '}
-                      P:{Math.round(meal.items.reduce((sum, item) => 
-                        sum + (item.food.protein * item.quantity / 100), 0
-                      ))}g{' '}
-                      C:{Math.round(meal.items.reduce((sum, item) => 
-                        sum + (item.food.carbs * item.quantity / 100), 0
-                      ))}g{' '}
-                      G:{Math.round(meal.items.reduce((sum, item) => 
-                        sum + (item.food.fats * item.quantity / 100), 0
-                      ))}g
-                    </span>
+              <div className="flex items-center gap-4">
+                <div className="flex items-center space-x-2">
+                  <Checkbox
+                    id={`meal-${mealIndex}`}
+                    checked={meal.isCompleted}
+                    onCheckedChange={() => toggleMealCompletion(mealIndex)}
+                    className="border-emerald-500 data-[state=checked]:bg-emerald-500"
+                  />
+                  <label htmlFor={`meal-${mealIndex}`} className="text-sm text-white cursor-pointer">
+                    Feita
+                  </label>
+                </div>
+                <Dialog 
+                  open={isModalOpen && mealToAddTo === mealIndex} 
+                  onOpenChange={(open) => {
+                    setIsModalOpen(open);
+                    if (open) setMealToAddTo(mealIndex);
+                  }}
+                >
+                  <DialogTrigger asChild>
+                    <Button
+                      className="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-sm font-bold py-1 px-3 rounded-full"
+                    >
+                      <Plus className="h-3 w-3 mr-1" />
+                      Adicionar
+                    </Button>
+                  </DialogTrigger>
+                  <DialogContent className="bg-gray-800/90 backdrop-blur-xl border-emerald-500/20 max-w-lg">
+                    <DialogHeader>
+                      <DialogTitle className="text-2xl font-bold text-white">
+                        Adicionar Alimento
+                      </DialogTitle>
+                    </DialogHeader>
+                    <div className="space-y-4">
+                      <div className="relative">
+                        <Search className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
+                        <Input
+                          placeholder="Pesquisar alimento..."
+                          value={searchTerm}
+                          onChange={(e) => setSearchTerm(e.target.value)}
+                          className="pl-10 bg-gray-700/50 border-gray-600 text-white placeholder-gray-400"
+                        />
+                      </div>
+                      <ScrollArea className="h-60">
+                        <div className="space-y-2 pr-4">
+                          {filteredFoods.map((food) => (
+                            <div
+                              key={food.id}
+                              className="p-3 bg-gray-700/50 rounded-lg hover:bg-emerald-800/50 cursor-pointer transition-colors"
+                              onClick={() => {
+                                const quantity = prompt(`Quantidade de "${food.name}" em gramas:`, '100');
+                                const qty = parseInt(quantity || '100');
+                                if (qty > 0) {
+                                  addFoodToMeal(food.id, qty);
+                                }
+                              }}
+                            >
+                              <p className="font-semibold text-white">{food.name}</p>
+                              <p className="text-xs text-gray-400">
+                                {food.calories} kcal | P:{food.protein}g C:{food.carbs}g G:{food.fats}g (por 100g)
+                              </p>
+                              <div className="flex gap-1 mt-1">
+                                {food.is_vegan && <Badge variant="secondary" className="text-xs">Vegano</Badge>}
+                                {food.is_vegetarian && <Badge variant="secondary" className="text-xs">Vegetariano</Badge>}
+                                {food.is_gluten_free && <Badge variant="secondary" className="text-xs">Sem Glúten</Badge>}
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </ScrollArea>
+                    </div>
+                  </DialogContent>
+                </Dialog>
+              </div>
+            </div>
+            
+            <div className="space-y-2">
+              {meal.items.length > 0 ? (
+                meal.items.map((item, itemIndex) => (
+                  <div
+                    key={itemIndex}
+                    className="flex justify-between items-center p-2 bg-gray-800/50 rounded-md"
+                  >
+                    <div>
+                      <span className="font-semibold text-white">{item.food.name}</span>
+                      <span className="text-sm text-gray-400 ml-2">({item.quantity}g)</span>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <div className="text-right text-sm text-gray-300">
+                        <div>{Math.round(item.food.calories * item.quantity / 100)} kcal</div>
+                        <div className="text-xs">
+                          P:{Math.round(item.food.protein * item.quantity / 100)}g{' '}
+                          C:{Math.round(item.food.carbs * item.quantity / 100)}g{' '}
+                          G:{Math.round(item.food.fats * item.quantity / 100)}g
+                        </div>
+                      </div>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => removeFoodFromMeal(mealIndex, itemIndex)}
+                        className="text-red-400 hover:text-red-300 hover:bg-red-500/10"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </Button>
+                    </div>
                   </div>
+                ))
+              ) : (
+                <div className="text-gray-500 italic text-center py-4">
+                  Nenhum alimento adicionado
                 </div>
               )}
             </div>
-          ))}
-        </div>
+            
+            {/* Total da refeição */}
+            {meal.items.length > 0 && (
+              <div className="mt-4 pt-3 border-t border-gray-600">
+                <div className="flex justify-between items-center text-sm font-medium text-emerald-400">
+                  <span>Total da refeição:</span>
+                  <span>
+                    {Math.round(meal.items.reduce((sum, item) => 
+                      sum + (item.food.calories * item.quantity / 100), 0
+                    ))} kcal |{' '}
+                    P:{Math.round(meal.items.reduce((sum, item) => 
+                      sum + (item.food.protein * item.quantity / 100), 0
+                    ))}g{' '}
+                    C:{Math.round(meal.items.reduce((sum, item) => 
+                      sum + (item.food.carbs * item.quantity / 100), 0
+                    ))}g{' '}
+                    G:{Math.round(meal.items.reduce((sum, item) => 
+                      sum + (item.food.fats * item.quantity / 100), 0
+                    ))}g
+                  </span>
+                </div>
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
