@@ -4,6 +4,7 @@ import {
   anamnesis,
   notifications,
   reminderSettings,
+  foods,
   type User,
   type InsertUser,
   type UserProfile,
@@ -14,9 +15,11 @@ import {
   type InsertNotification,
   type ReminderSettings,
   type InsertReminderSettings,
+  type Food,
+  type InsertFood,
 } from "@shared/schema";
 import { db } from "./db";
-import { eq, and, desc } from "drizzle-orm";
+import { eq, and, desc, sql } from "drizzle-orm";
 
 // Interface for storage operations
 export interface IStorage {
@@ -360,6 +363,45 @@ export class DatabaseStorage implements IStorage {
     await db
       .delete(reminderSettings)
       .where(eq(reminderSettings.id, settingsId));
+  }
+
+  // Food operations implementation
+  async getAllFoods(): Promise<Food[]> {
+    return await db.select().from(foods).orderBy(foods.name);
+  }
+
+  async getFoodById(id: number): Promise<Food | undefined> {
+    const [food] = await db.select().from(foods).where(eq(foods.id, id));
+    return food;
+  }
+
+  async searchFoods(query: string): Promise<Food[]> {
+    const results = await db.select().from(foods).where(
+      sql`${foods.name} ILIKE ${`%${query}%`} OR ${foods.category} ILIKE ${`%${query}%`}`
+    ).orderBy(foods.name);
+    return results;
+  }
+
+  async getFoodsByCategory(category: string): Promise<Food[]> {
+    return await db.select().from(foods).where(eq(foods.category, category)).orderBy(foods.name);
+  }
+
+  async createFood(foodData: InsertFood): Promise<Food> {
+    const [food] = await db.insert(foods).values(foodData).returning();
+    return food;
+  }
+
+  async updateFood(id: number, foodData: Partial<InsertFood>): Promise<Food | undefined> {
+    const [food] = await db
+      .update(foods)
+      .set({ ...foodData, updatedAt: new Date() })
+      .where(eq(foods.id, id))
+      .returning();
+    return food;
+  }
+
+  async deleteFood(id: number): Promise<void> {
+    await db.delete(foods).where(eq(foods.id, id));
   }
 }
 

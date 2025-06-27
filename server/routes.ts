@@ -705,6 +705,75 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Food routes - Scientific nutrition database
+  app.get("/api/foods", async (req: Request, res: Response) => {
+    try {
+      const { category, search } = req.query;
+      
+      let foods;
+      if (search) {
+        foods = await storage.searchFoods(search as string);
+      } else if (category) {
+        foods = await storage.getFoodsByCategory(category as string);
+      } else {
+        foods = await storage.getAllFoods();
+      }
+      
+      console.log(`Loaded ${foods.length} foods from database`);
+      
+      // Transform for frontend compatibility
+      const transformedFoods = foods.map(food => ({
+        id: food.id,
+        name: food.name,
+        category: food.category,
+        portion: food.portion,
+        calories: food.calories,
+        proteins: food.proteins,
+        carbohydrates: food.carbohydrates,
+        fats: food.fats,
+        fiber: food.fiber || 0,
+        sodium: food.sodium || 0,
+        relativeCost: food.relativeCost,
+        tag: food.tag,
+        isVegan: food.isVegan,
+        isVegetarian: food.isVegetarian,
+        isGlutenFree: food.isGlutenFree
+      }));
+      
+      res.json(transformedFoods);
+    } catch (error) {
+      console.error("Error fetching foods:", error);
+      res.status(500).json({ message: "Failed to fetch foods" });
+    }
+  });
+
+  app.get("/api/foods/:id", async (req: Request, res: Response) => {
+    try {
+      const id = parseInt(req.params.id);
+      const food = await storage.getFoodById(id);
+      
+      if (!food) {
+        return res.status(404).json({ message: "Food not found" });
+      }
+      
+      res.json(food);
+    } catch (error) {
+      console.error("Error fetching food:", error);
+      res.status(500).json({ message: "Failed to fetch food" });
+    }
+  });
+
+  app.post("/api/foods", isAuthenticated, async (req: Request, res: Response) => {
+    try {
+      const foodData = req.body;
+      const food = await storage.createFood(foodData);
+      res.status(201).json(food);
+    } catch (error) {
+      console.error("Error creating food:", error);
+      res.status(500).json({ message: "Failed to create food" });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }
