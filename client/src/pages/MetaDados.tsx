@@ -82,7 +82,7 @@ export default function MetaDados() {
           </div>
           
           <Button 
-            onClick={() => setLocation('/anamnese')}
+            onClick={() => setLocation('/anamnesis')}
             className="bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white font-medium px-6 py-2 rounded-xl backdrop-blur-sm border border-emerald-500/20 transition-all duration-200 hover:scale-105"
           >
             <Plus className="w-4 h-4 mr-2" />
@@ -115,7 +115,7 @@ export default function MetaDados() {
                 Crie sua primeira anamnese para começar a acompanhar seus dados de saúde
               </p>
               <Button 
-                onClick={() => setLocation('/anamnese')}
+                onClick={() => setLocation('/anamnesis')}
                 className="bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white font-medium px-6 py-2 rounded-xl"
               >
                 <Plus className="w-4 h-4 mr-2" />
