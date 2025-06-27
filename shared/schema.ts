@@ -191,6 +191,26 @@ export const insertFoodSchema = createInsertSchema(foods).omit({
   updatedAt: true,
 });
 
+// Saved meal plans table
+export const savedMealPlans = pgTable("saved_meal_plans", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull().references(() => users.id),
+  name: varchar("name", { length: 255 }).notNull(),
+  meals: jsonb("meals").notNull(), // Array of meal objects with foods
+  totalCalories: real("total_calories").notNull(),
+  totalProtein: real("total_protein").notNull(),
+  totalCarbs: real("total_carbs").notNull(),
+  totalFats: real("total_fats").notNull(),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const insertSavedMealPlanSchema = createInsertSchema(savedMealPlans).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
 export type LoginData = z.infer<typeof loginSchema>;
@@ -205,3 +225,5 @@ export type InsertReminderSettings = z.infer<typeof insertReminderSettingsSchema
 export type ReminderSettings = typeof reminderSettings.$inferSelect;
 export type InsertFood = z.infer<typeof insertFoodSchema>;
 export type Food = typeof foods.$inferSelect;
+export type InsertSavedMealPlan = z.infer<typeof insertSavedMealPlanSchema>;
+export type SavedMealPlan = typeof savedMealPlans.$inferSelect;

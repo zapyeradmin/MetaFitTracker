@@ -4,7 +4,7 @@ import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { apiRequest, queryClient } from "@/lib/queryClient";
-import { Plus, Clock, Trash2, GripVertical, Search, CheckCircle2 } from "lucide-react";
+import { Plus, Clock, Trash2, GripVertical, Search, CheckCircle2, Save, BookOpen } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -61,6 +61,8 @@ export default function MealPlans() {
   const [quantity, setQuantity] = useState("100");
   const [editingMealIndex, setEditingMealIndex] = useState<number | null>(null);
   const [editingMealName, setEditingMealName] = useState("");
+  const [isSavePlanModalOpen, setIsSavePlanModalOpen] = useState(false);
+  const [planName, setPlanName] = useState("");
 
 
 
@@ -242,6 +244,70 @@ export default function MealPlans() {
     setEditingMealName("");
   };
 
+  // Função para salvar plano alimentar
+  const saveMealPlan = async () => {
+    if (!planName.trim()) {
+      toast({
+        title: "Nome obrigatório",
+        description: "Digite um nome para o plano alimentar",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    if (mealPlan.length === 0 || mealPlan.every(meal => meal.items.length === 0)) {
+      toast({
+        title: "Plano vazio",
+        description: "Adicione alimentos ao plano antes de salvá-lo",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    try {
+      const planData = {
+        name: planName.trim(),
+        meals: mealPlan,
+        totalCalories: mealPlan.reduce((total, meal) => 
+          total + meal.items.reduce((mealTotal, item) => 
+            mealTotal + (item.food.calories * item.quantity / 100), 0
+          ), 0
+        ),
+        totalProtein: mealPlan.reduce((total, meal) => 
+          total + meal.items.reduce((mealTotal, item) => 
+            mealTotal + (item.food.protein * item.quantity / 100), 0
+          ), 0
+        ),
+        totalCarbs: mealPlan.reduce((total, meal) => 
+          total + meal.items.reduce((mealTotal, item) => 
+            mealTotal + (item.food.carbs * item.quantity / 100), 0
+          ), 0
+        ),
+        totalFats: mealPlan.reduce((total, meal) => 
+          total + meal.items.reduce((mealTotal, item) => 
+            mealTotal + (item.food.fats * item.quantity / 100), 0
+          ), 0
+        ),
+      };
+
+      await apiRequest("POST", "/api/saved-meal-plans", planData);
+      
+      toast({
+        title: "Plano salvo!",
+        description: `O plano "${planName}" foi salvo com sucesso`,
+      });
+
+      setPlanName("");
+      setIsSavePlanModalOpen(false);
+    } catch (error) {
+      toast({
+        title: "Erro ao salvar",
+        description: "Não foi possível salvar o plano alimentar",
+        variant: "destructive",
+      });
+    }
+  };
+
   const dailyTotals = calculateDailyTotals();
   const targets = getDailyTargets();
   const filteredFoods = foods?.filter(food =>
@@ -380,7 +446,7 @@ export default function MealPlans() {
                       size="sm"
                       onClick={cancelEditingMealName}
                       variant="outline"
-                      className="border-gray-400 hover:bg-white/10 px-2 py-1 h-8"
+                      className="border-gray-400 hover:bg-white/10 px-2 py-1 h-8 bg-[#081a27]"
                     >
                       ✕
                     </Button>
@@ -628,6 +694,94 @@ export default function MealPlans() {
           </div>
         ))}
       </div>
+
+      {/* Botão Salvar Plano Alimentar */}
+      <div className="mt-8 pb-8 flex justify-center">
+        <Dialog open={isSavePlanModalOpen} onOpenChange={setIsSavePlanModalOpen}>
+          <DialogTrigger asChild>
+            <Button 
+              className="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white px-8 py-3 text-lg font-bold rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+              disabled={mealPlan.length === 0 || mealPlan.every(meal => meal.items.length === 0)}
+            >
+              <Save className="h-5 w-5 mr-2" />
+              Salvar Plano Alimentar
+            </Button>
+          </DialogTrigger>
+          <DialogContent className="bg-gray-800/90 backdrop-blur-xl border-emerald-500/20">
+            <DialogHeader>
+              <DialogTitle className="text-2xl font-bold text-white">
+                Salvar Plano Alimentar
+              </DialogTitle>
+            </DialogHeader>
+            <div className="space-y-4">
+              <div>
+                <label className="text-sm font-medium text-emerald-400 mb-2 block">
+                  Nome do Plano:
+                </label>
+                <Input
+                  value={planName}
+                  onChange={(e) => setPlanName(e.target.value)}
+                  placeholder="Digite um nome para o plano..."
+                  className="bg-gray-700/50 border-gray-600 text-white placeholder-gray-400"
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') saveMealPlan();
+                  }}
+                />
+              </div>
+              
+              <div className="bg-gray-700/50 rounded-lg p-4">
+                <p className="text-sm text-emerald-400 mb-2">Resumo do plano:</p>
+                <div className="grid grid-cols-2 gap-4 text-sm text-gray-300">
+                  <div>Refeições: <span className="text-white font-semibold">{mealPlan.filter(meal => meal.items.length > 0).length}</span></div>
+                  <div>Total Calorias: <span className="text-white font-semibold">
+                    {Math.round(mealPlan.reduce((total, meal) => 
+                      total + meal.items.reduce((mealTotal, item) => 
+                        mealTotal + (item.food.calories * item.quantity / 100), 0
+                      ), 0
+                    ))} kcal
+                  </span></div>
+                  <div>Proteínas: <span className="text-white font-semibold">
+                    {Math.round(mealPlan.reduce((total, meal) => 
+                      total + meal.items.reduce((mealTotal, item) => 
+                        mealTotal + (item.food.protein * item.quantity / 100), 0
+                      ), 0
+                    ))}g
+                  </span></div>
+                  <div>Carboidratos: <span className="text-white font-semibold">
+                    {Math.round(mealPlan.reduce((total, meal) => 
+                      total + meal.items.reduce((mealTotal, item) => 
+                        mealTotal + (item.food.carbs * item.quantity / 100), 0
+                      ), 0
+                    ))}g
+                  </span></div>
+                </div>
+              </div>
+
+              <div className="flex gap-3 pt-4">
+                <Button
+                  onClick={() => {
+                    setPlanName("");
+                    setIsSavePlanModalOpen(false);
+                  }}
+                  variant="outline"
+                  className="flex-1 border-gray-600 text-gray-300 hover:bg-gray-700"
+                >
+                  Cancelar
+                </Button>
+                <Button
+                  onClick={saveMealPlan}
+                  disabled={!planName.trim()}
+                  className="flex-1 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 rounded-lg"
+                >
+                  <Save className="h-4 w-4 mr-2" />
+                  Salvar Plano
+                </Button>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+      </div>
+
       </div>
     </div>
   );
