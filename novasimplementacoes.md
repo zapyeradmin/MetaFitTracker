@@ -1111,6 +1111,34 @@ const exportToPDF = async (plan: SavedMealPlan) => {
 - **Renderização condicional**: Seção aparece apenas quando dados de anamnesis estão disponíveis
 - **Fallback**: "Não informado" para campos vazios ou indefinidos
 
+---
+
+## 5. Adição de Novo Alimento: Crepioca de Frango Desfiado
+
+#### Dados do Alimento:
+- **ID**: 771 (gerado automaticamente pelo banco)
+- **Nome**: Crepioca de Frango Desfiado, Sem Óleo
+- **Categoria**: Proteínas
+- **Porção**: 100g
+- **Calorias**: 299 kcal
+- **Proteínas**: 27.6g
+- **Carboidratos**: 18.8g
+- **Gorduras**: 12.4g
+- **Custo Relativo**: Baixo
+- **Tags**: científico, sem glúten (não vegano, não vegetariano)
+
+#### Inserção no Banco:
+```sql
+INSERT INTO foods (name, category, portion, calories, proteins, carbohydrates, fats, fiber, sodium, relative_cost, tag, is_vegan, is_vegetarian, is_gluten_free) 
+VALUES ('Crepioca de Frango Desfiado, Sem Óleo', 'Proteínas', '100g', 299, 27.6, 18.8, 12.4, 2.0, 50.0, 'Baixo', 'científico', false, false, true);
+```
+
+#### Verificação:
+- **Status**: ✅ Inserido com sucesso
+- **ID gerado**: 771
+- **Timestamp**: 2025-06-27 23:57:24
+- **Total de alimentos**: 586 (anteriormente 585)
+
 #### Estrutura Final do Header:
 ```
 [Logo MetaFit AI - 60px height]

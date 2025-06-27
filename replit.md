@@ -318,6 +318,9 @@ MetaFit is a comprehensive fitness and nutrition application that provides perso
 - June 27, 2025 - PDF agora inclui: Nome, Idade (calculada), Peso Atual, Objetivo, Meta de Peso e Altura do usuário
 - June 27, 2025 - Integração com useAnamnesis hook para dados em tempo real da anamnesis ativa
 - June 27, 2025 - Layout profissional com grid 3 colunas, bordas emerald e fallbacks para campos não preenchidos
+- June 27, 2025 - **NOVO ALIMENTO ADICIONADO**: Crepioca de Frango Desfiado, Sem Óleo (ID: 771)
+- June 27, 2025 - Categoria Proteínas: 299 kcal, 27.6g proteínas, 18.8g carboidratos, 12.4g gorduras
+- June 27, 2025 - Base de dados expandida para 586 alimentos científicos validados
 
 ## User Preferences
 
