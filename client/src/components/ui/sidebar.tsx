@@ -89,7 +89,7 @@ export const DesktopSidebar = ({
   return (
     <motion.div
       className={cn(
-        "h-screen fixed left-0 top-0 px-4 py-4 hidden md:flex md:flex-col bg-slate-900/90 backdrop-blur-xl border-r border-emerald-500/20 w-[280px] flex-shrink-0 shadow-lg z-50",
+        "h-screen fixed left-0 top-0 pl-4 pr-0 py-4 hidden md:flex md:flex-col bg-slate-900/90 backdrop-blur-xl w-[280px] flex-shrink-0 shadow-lg z-50",
         className
       )}
       animate={{

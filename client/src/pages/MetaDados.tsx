@@ -94,7 +94,7 @@ export default function MetaDados() {
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(16,185,129,0.1),transparent_50%)]" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,rgba(16,185,129,0.05),transparent_50%)]" />
         
-        <div className="relative z-10 pl-1 pr-6 py-6 lg:pl-2 lg:pr-8 lg:py-8">
+        <div className="relative z-10 pl-0 pr-6 py-6 lg:pr-8 lg:py-8">
           <div className="w-full max-w-none space-y-8">
             {/* Header */}
             <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 py-4">
