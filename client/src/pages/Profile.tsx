@@ -82,7 +82,7 @@ export default function Profile() {
   };
 
   const handleInputChange = (field: string, value: any) => {
-    setEditData(prev => ({ ...prev, [field]: value }));
+    setEditData((prev: any) => ({ ...prev, [field]: value }));
   };
 
   if (profileLoading) {

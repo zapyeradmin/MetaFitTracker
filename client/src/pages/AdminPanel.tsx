@@ -57,7 +57,7 @@ export default function AdminPanel() {
   });
 
   // Fetch system stats
-  const { data: stats, isLoading: statsLoading } = useQuery({
+  const { data: stats, isLoading: statsLoading } = useQuery<any>({
     queryKey: ["/api/admin/stats"],
     retry: false,
   });
