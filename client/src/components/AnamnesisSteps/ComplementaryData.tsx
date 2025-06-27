@@ -51,12 +51,12 @@ export default function ComplementaryData({ data, updateData }: ComplementaryDat
               <SelectValue placeholder="Selecione o número de refeições" />
             </SelectTrigger>
             <SelectContent className="bg-slate-800 border-emerald-400/30">
-              <SelectItem value="2" className="text-white hover:bg-emerald-600/20 data-[state=checked]:bg-emerald-600 data-[state=checked]:text-white">2 refeições</SelectItem>
-              <SelectItem value="3" className="text-white hover:bg-emerald-600/20 data-[state=checked]:bg-emerald-600 data-[state=checked]:text-white">3 refeições</SelectItem>
-              <SelectItem value="4" className="text-white hover:bg-emerald-600/20 data-[state=checked]:bg-emerald-600 data-[state=checked]:text-white">4 refeições</SelectItem>
-              <SelectItem value="5" className="text-white hover:bg-emerald-600/20 data-[state=checked]:bg-emerald-600 data-[state=checked]:text-white">5 refeições</SelectItem>
-              <SelectItem value="6" className="text-white hover:bg-emerald-600/20 data-[state=checked]:bg-emerald-600 data-[state=checked]:text-white">6 refeições</SelectItem>
-              <SelectItem value="7" className="text-white hover:bg-emerald-600/20 data-[state=checked]:bg-emerald-600 data-[state=checked]:text-white">7 ou mais refeições</SelectItem>
+              <SelectItem value="2" className="text-white hover:bg-emerald-600/30 focus:bg-emerald-600/30 data-[highlighted]:bg-emerald-600/30 data-[state=checked]:bg-emerald-600 data-[state=checked]:text-white">2 refeições</SelectItem>
+              <SelectItem value="3" className="text-white hover:bg-emerald-600/30 focus:bg-emerald-600/30 data-[highlighted]:bg-emerald-600/30 data-[state=checked]:bg-emerald-600 data-[state=checked]:text-white">3 refeições</SelectItem>
+              <SelectItem value="4" className="text-white hover:bg-emerald-600/30 focus:bg-emerald-600/30 data-[highlighted]:bg-emerald-600/30 data-[state=checked]:bg-emerald-600 data-[state=checked]:text-white">4 refeições</SelectItem>
+              <SelectItem value="5" className="text-white hover:bg-emerald-600/30 focus:bg-emerald-600/30 data-[highlighted]:bg-emerald-600/30 data-[state=checked]:bg-emerald-600 data-[state=checked]:text-white">5 refeições</SelectItem>
+              <SelectItem value="6" className="text-white hover:bg-emerald-600/30 focus:bg-emerald-600/30 data-[highlighted]:bg-emerald-600/30 data-[state=checked]:bg-emerald-600 data-[state=checked]:text-white">6 refeições</SelectItem>
+              <SelectItem value="7" className="text-white hover:bg-emerald-600/30 focus:bg-emerald-600/30 data-[highlighted]:bg-emerald-600/30 data-[state=checked]:bg-emerald-600 data-[state=checked]:text-white">7 ou mais refeições</SelectItem>
             </SelectContent>
           </Select>
         </div>

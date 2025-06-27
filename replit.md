@@ -255,6 +255,8 @@ MetaFit is a comprehensive fitness and nutrition application that provides perso
 - June 27, 2025 - Updated AnamnesisData interface and validation logic for new step
 - June 27, 2025 - Fixed meals per day dropdown selection color from orange to emerald green
 - June 27, 2025 - Updated SelectItem classes with data-[state=checked] selectors for proper emerald highlighting
+- June 27, 2025 - Fixed hover state colors in meals dropdown to use emerald green instead of orange
+- June 27, 2025 - Added data-[highlighted] and focus states for consistent emerald theming
 
 ## User Preferences
 
