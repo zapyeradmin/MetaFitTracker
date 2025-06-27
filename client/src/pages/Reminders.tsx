@@ -126,34 +126,31 @@ export default function Reminders() {
 
   return (
     <DashboardLayout>
-      <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950/30">
+      <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 relative overflow-hidden">
         {/* Background Effects */}
-        <div className="absolute inset-0 bg-gradient-radial from-emerald-500/10 via-transparent to-transparent"></div>
-        <div className="absolute top-20 left-20 w-72 h-72 bg-emerald-500/5 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-20 right-20 w-96 h-96 bg-emerald-600/5 rounded-full blur-3xl"></div>
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(16,185,129,0.1),transparent_50%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,rgba(16,185,129,0.05),transparent_50%)]" />
         
-        <div className="relative z-10 p-6">
-          <div className="max-w-4xl mx-auto space-y-8">
+        <div className="relative z-10 p-4 sm:p-6">
+          <div className="max-w-7xl mx-auto">
             {/* Header */}
-            <div className="backdrop-blur-sm bg-slate-900/20 rounded-2xl p-6 border border-emerald-500/20">
-              <div className="flex items-center justify-between">
-                <div>
-                  <h1 className="text-3xl font-bold bg-gradient-to-r from-white to-emerald-200 bg-clip-text text-transparent">
-                    Lembretes e Notificações
-                  </h1>
-                  <p className="text-slate-300 mt-2">Configure seus lembretes personalizados para manter seus hábitos em dia</p>
-                </div>
-                <div className="p-3 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-500">
-                  <Bell className="w-8 h-8 text-white" />
-                </div>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-6 sm:mb-8">
+              <div className="mb-4 sm:mb-0">
+                <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold font-[Poppins] bg-gradient-to-r from-white to-emerald-200 bg-clip-text text-transparent">
+                  Lembretes e Notificações
+                </h1>
+                <p className="text-slate-300 mt-2 text-base sm:text-lg">Configure seus lembretes personalizados para manter seus hábitos em dia</p>
+              </div>
+              <div className="p-3 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-500 shadow-lg">
+                <Bell className="w-8 h-8 text-white" />
               </div>
             </div>
 
             {/* Add New Reminder Button */}
-            <div className="flex justify-end">
+            <div className="flex justify-end mb-6 sm:mb-8">
               <Button
                 onClick={() => setShowAddForm(!showAddForm)}
-                className="bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white"
+                className="bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white shadow-lg hover:shadow-xl transition-all duration-200 px-6 py-3"
               >
                 <Plus className="w-4 h-4 mr-2" />
                 Novo Lembrete
@@ -162,15 +159,15 @@ export default function Reminders() {
 
             {/* Add Reminder Form */}
             {showAddForm && (
-              <Card className="backdrop-blur-sm bg-slate-900/40 border-emerald-500/20">
-                <CardHeader>
-                  <CardTitle className="text-white">Criar Novo Lembrete</CardTitle>
-                  <CardDescription className="text-slate-300">
-                    Configure um novo lembrete personalizado
+              <Card className="glass-card border-emerald-400/20 backdrop-blur-xl bg-slate-900/40 mb-6 sm:mb-8 shadow-xl">
+                <CardHeader className="p-4 sm:p-6">
+                  <CardTitle className="text-xl sm:text-2xl font-bold font-[Poppins] text-white">Criar Novo Lembrete</CardTitle>
+                  <CardDescription className="text-slate-300 text-base">
+                    Configure um novo lembrete personalizado para manter seus hábitos
                   </CardDescription>
                 </CardHeader>
-                <CardContent className="space-y-4">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <CardContent className="p-4 sm:p-6 space-y-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
                     <div>
                       <Label className="text-slate-300">Tipo de Lembrete</Label>
                       <Select value={newReminderType} onValueChange={setNewReminderType}>
@@ -272,22 +269,22 @@ export default function Reminders() {
             )}
 
             {/* Existing Reminders */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-4 sm:gap-6">
               {reminderTypes.map((type) => {
                 const settings = getSettingsByType(type.type);
                 const IconComponent = type.icon;
                 
                 return (
-                  <Card key={type.type} className="backdrop-blur-sm bg-slate-900/40 border-emerald-500/20 hover:border-emerald-500/40 transition-all duration-300">
-                    <CardHeader>
+                  <Card key={type.type} className="glass-card border-emerald-400/20 backdrop-blur-xl bg-slate-900/40 hover:border-emerald-500/40 transition-all duration-300 shadow-lg hover:shadow-xl">
+                    <CardHeader className="p-4 sm:p-6">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-3">
-                          <div className={`p-2 rounded-lg ${type.bgColor}`}>
-                            <IconComponent className={`w-5 h-5 ${type.color}`} />
+                          <div className={`p-3 rounded-xl ${type.bgColor} shadow-lg`}>
+                            <IconComponent className={`w-6 h-6 ${type.color}`} />
                           </div>
                           <div>
-                            <CardTitle className="text-white">{type.label}</CardTitle>
-                            <CardDescription className="text-slate-400">
+                            <CardTitle className="text-lg font-bold font-[Poppins] text-white">{type.label}</CardTitle>
+                            <CardDescription className="text-slate-400 text-sm">
                               {type.description}
                             </CardDescription>
                           </div>
@@ -296,40 +293,43 @@ export default function Reminders() {
                           <Switch
                             checked={settings.isEnabled}
                             onCheckedChange={(checked) => handleToggleReminder(settings.id, checked)}
+                            className="data-[state=checked]:bg-emerald-500"
                           />
                         )}
                       </div>
                     </CardHeader>
                     
                     {settings && (
-                      <CardContent>
-                        <div className="space-y-3">
+                      <CardContent className="p-4 sm:p-6 pt-0">
+                        <div className="space-y-4">
                           <div className="flex items-center gap-2">
-                            <Clock className="w-4 h-4 text-slate-400" />
-                            <span className="text-sm text-slate-300">
+                            <Clock className="w-4 h-4 text-emerald-400" />
+                            <span className="text-sm text-slate-300 font-medium">
                               {frequencyOptions.find(f => f.value === settings.frequency)?.label}
                             </span>
                           </div>
                           
-                          <div className="flex flex-wrap gap-1">
+                          <div className="flex flex-wrap gap-2">
                             {(settings.times as string[]).map((time, index) => (
-                              <Badge key={index} variant="secondary" className="bg-slate-700 text-slate-200">
+                              <Badge key={index} className="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-3 py-1">
                                 {time}
                               </Badge>
                             ))}
                           </div>
 
                           {settings.customMessage && (
-                            <p className="text-sm text-slate-300 italic border-l-2 border-emerald-500/50 pl-3">
-                              "{settings.customMessage}"
-                            </p>
+                            <div className="bg-slate-800/50 rounded-lg p-3 border-l-4 border-emerald-500">
+                              <p className="text-sm text-slate-300 italic">
+                                "{settings.customMessage}"
+                              </p>
+                            </div>
                           )}
 
                           <Button
                             variant="ghost"
                             size="sm"
                             onClick={() => handleDeleteReminder(settings.id)}
-                            className="text-red-400 hover:text-red-300 hover:bg-red-500/10 w-full mt-3"
+                            className="text-red-400 hover:text-red-300 hover:bg-red-500/10 w-full mt-4 border border-red-500/20 hover:border-red-500/40 transition-all duration-200"
                           >
                             <Trash2 className="w-4 h-4 mr-2" />
                             Remover Lembrete
@@ -339,10 +339,21 @@ export default function Reminders() {
                     )}
 
                     {!settings && (
-                      <CardContent>
-                        <p className="text-slate-400 text-sm text-center py-4">
-                          Nenhum lembrete configurado
-                        </p>
+                      <CardContent className="p-4 sm:p-6 pt-0">
+                        <div className="text-center py-6">
+                          <p className="text-slate-400 text-sm mb-4">
+                            Nenhum lembrete configurado
+                          </p>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => setShowAddForm(true)}
+                            className="text-emerald-400 hover:text-emerald-300 hover:bg-emerald-500/10 border border-emerald-500/20 hover:border-emerald-500/40 transition-all duration-200"
+                          >
+                            <Plus className="w-4 h-4 mr-2" />
+                            Configurar
+                          </Button>
+                        </div>
                       </CardContent>
                     )}
                   </Card>
