@@ -88,9 +88,14 @@ export default function MetaDados() {
   };
 
   return (
-    <DashboardLayout>
-      <div className="-ml-4 pl-4 pr-6 py-6">
-        <div className="max-w-7xl space-y-8">
+    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 relative overflow-hidden">
+      {/* Background Effects */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(16,185,129,0.1),transparent_50%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,rgba(16,185,129,0.05),transparent_50%)]" />
+      
+      <DashboardLayout>
+        <div className="relative z-10 -ml-4 pl-4 pr-6 py-6">
+          <div className="max-w-7xl space-y-8">
         {/* Header */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pt-4">
           <div>
