@@ -239,6 +239,10 @@ MetaFit is a comprehensive fitness and nutrition application that provides perso
 - June 27, 2025 - Removed Meta Dados page completely as requested by user
 - June 27, 2025 - Deleted MetaDados.tsx file, removed route from App.tsx, and cleaned up sidebar navigation
 - June 27, 2025 - Removed Database icon import from DashboardLayout components
+- June 27, 2025 - Removed Lembretes (Reminders) page completely as requested by user
+- June 27, 2025 - Deleted Reminders.tsx file, removed route from App.tsx, and cleaned up sidebar navigation
+- June 27, 2025 - Removed Bell icon import and NotificationLink component from DashboardLayout
+- June 27, 2025 - Removed notification system integration from sidebar navigation
 
 ## User Preferences
 
