@@ -11,6 +11,7 @@ import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { useLocation } from "wouter";
 import { useAuth } from "@/hooks/useAuth";
+import metafitLogo from "@assets/logo-metafit-ai_1751006854755.png";
 
 export default function AuthPage() {
   const [isLogin, setIsLogin] = useState(true);
@@ -161,9 +162,13 @@ export default function AuthPage() {
         <Card className="glass-card border-emerald-500/20 shadow-2xl overflow-hidden">
           <CardContent className="p-8">
             {/* Logo and header */}
-            <div className="text-center space-y-3 mb-8">
-              <div className="mx-auto w-12 h-12 rounded-full border border-emerald-400/30 flex items-center justify-center bg-emerald-500/10">
-                <span className="text-2xl font-bold text-emerald-400">M</span>
+            <div className="text-center space-y-4 mb-8">
+              <div className="mx-auto flex justify-center">
+                <img 
+                  src={metafitLogo} 
+                  alt="MetaFit AI" 
+                  className="h-16 w-auto object-contain"
+                />
               </div>
 
               <h1 className="text-2xl font-bold text-white">
