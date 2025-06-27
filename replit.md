@@ -141,6 +141,11 @@ MetaFit is a comprehensive fitness and nutrition application that provides perso
 - June 27, 2025 - Redesigned hydration tracking and chart sections with emerald accents and improved visual hierarchy
 - June 27, 2025 - Implemented custom GET rounding rule: round up only if decimal ≥ 0.5, otherwise truncate (e.g., 2583.5→2584, 2785.4→2785)
 - June 27, 2025 - Validated and accepted current calculation method: GET=2583, Meta Calórica=1983 for easier macronutrient distribution
+- June 27, 2025 - Implemented complete profile image upload functionality with 2MB limit, JPG/PNG support
+- June 27, 2025 - Integrated fixed sidebar with emerald green theme throughout authenticated pages
+- June 27, 2025 - Created responsive sidebar with hover expansion (70px→280px) and mobile hamburger menu
+- June 27, 2025 - Added dynamic navigation with Dashboard, Profile, Nutrition, Reports, Settings, and Admin Panel links
+- June 27, 2025 - Sidebar remains fixed on entire page with smooth animations and content area auto-adjustment
 
 ## User Preferences
 

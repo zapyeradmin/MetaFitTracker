@@ -72,7 +72,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
   }
 
   return (
-    <div className="flex flex-col md:flex-row bg-slate-950 w-full flex-1 min-h-screen overflow-hidden">
+    <div className="bg-slate-950 w-full min-h-screen">
       <Sidebar open={open} setOpen={setOpen}>
         <SidebarBody className="justify-between gap-10">
           <div className="flex flex-col flex-1 overflow-y-auto overflow-x-hidden">
@@ -122,9 +122,13 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
         </SidebarBody>
       </Sidebar>
       
-      {/* Main Content */}
-      <div className="flex flex-1 overflow-hidden">
-        <div className="flex-1 overflow-y-auto">
+      {/* Main Content with dynamic margin for fixed sidebar */}
+      <div 
+        className={`min-h-screen transition-all duration-300 ml-0 pt-16 md:pt-0 ${
+          open ? 'md:ml-[280px]' : 'md:ml-[70px]'
+        }`}
+      >
+        <div className="w-full overflow-y-auto">
           {children}
         </div>
       </div>
