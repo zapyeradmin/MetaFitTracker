@@ -142,7 +142,7 @@ export default function Reminders() {
                 <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold font-[Poppins] bg-gradient-to-r from-white to-emerald-200 bg-clip-text text-transparent mt-[20px] mb-[20px]">
                   Lembretes e Notificações
                 </h1>
-                <p className="text-slate-300 mt-2 text-base sm:text-lg">Configure seus lembretes personalizados para manter seus hábitos em dia</p>
+                <p className="text-slate-300 text-base sm:text-lg mt-[-11px] mb-[-11px]">Configure seus lembretes personalizados para manter seus hábitos em dia</p>
               </div>
             </div>
 
