@@ -31,7 +31,7 @@ export default function MetaDados() {
   const { user, isAuthenticated } = useAuth();
 
   // Fetch anamneses
-  const { data: anamneses = [], isLoading } = useQuery({
+  const { data: anamneses = [], isLoading } = useQuery<Anamnesis[]>({
     queryKey: ["/api/anamneses"],
     enabled: !!user,
   });
@@ -201,36 +201,181 @@ export default function MetaDados() {
                 </CardHeader>
                 
                 <CardContent className="pt-0">
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <div className="space-y-2">
-                      <div className="flex items-center gap-2 text-sm text-slate-300">
-                        <Target className="w-4 h-4" />
-                        <span>Objetivo</span>
-                      </div>
-                      <div className={`inline-flex px-3 py-1 rounded-full text-sm font-medium ${getObjectiveBadgeClass(anamnesis.objective)}`}>
-                        {anamnesis.objective}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {/* Dados Pessoais */}
+                    <div className="space-y-4">
+                      <h4 className="text-emerald-400 font-medium text-sm uppercase tracking-wider">Dados Pessoais</h4>
+                      
+                      <div className="space-y-3">
+                        <div className="space-y-1">
+                          <div className="flex items-center gap-2 text-xs text-slate-400">
+                            <Calendar className="w-3 h-3" />
+                            <span>Data de Nascimento</span>
+                          </div>
+                          <div className="text-white text-sm">
+                            {format(new Date(anamnesis.birthDate), "dd/MM/yyyy")}
+                          </div>
+                        </div>
+                        
+                        <div className="space-y-1">
+                          <div className="flex items-center gap-2 text-xs text-slate-400">
+                            <User className="w-3 h-3" />
+                            <span>Gênero</span>
+                          </div>
+                          <div className="text-white text-sm">
+                            {anamnesis.gender}
+                          </div>
+                        </div>
+                        
+                        <div className="space-y-1">
+                          <div className="flex items-center gap-2 text-xs text-slate-400">
+                            <Scale className="w-3 h-3" />
+                            <span>Altura</span>
+                          </div>
+                          <div className="text-white text-sm">
+                            {anamnesis.height} cm
+                          </div>
+                        </div>
                       </div>
                     </div>
-                    
-                    <div className="space-y-2">
-                      <div className="flex items-center gap-2 text-sm text-slate-300">
-                        <Activity className="w-4 h-4" />
-                        <span>Intensidade</span>
-                      </div>
-                      <div className={`inline-flex px-3 py-1 rounded-full text-sm font-medium ${getIntensityBadgeClass(anamnesis.intensity)}`}>
-                        {anamnesis.intensity}
+
+                    {/* Objetivos e Metas */}
+                    <div className="space-y-4">
+                      <h4 className="text-emerald-400 font-medium text-sm uppercase tracking-wider">Objetivos & Metas</h4>
+                      
+                      <div className="space-y-3">
+                        <div className="space-y-1">
+                          <div className="flex items-center gap-2 text-xs text-slate-400">
+                            <Target className="w-3 h-3" />
+                            <span>Objetivo</span>
+                          </div>
+                          <div className={`inline-flex px-3 py-1 rounded-full text-xs font-medium ${getObjectiveBadgeClass(anamnesis.objective)}`}>
+                            {anamnesis.objective}
+                          </div>
+                        </div>
+                        
+                        <div className="space-y-1">
+                          <div className="flex items-center gap-2 text-xs text-slate-400">
+                            <Activity className="w-3 h-3" />
+                            <span>Intensidade</span>
+                          </div>
+                          <div className={`inline-flex px-3 py-1 rounded-full text-xs font-medium ${getIntensityBadgeClass(anamnesis.intensity)}`}>
+                            {anamnesis.intensity}
+                          </div>
+                        </div>
+                        
+                        <div className="space-y-1">
+                          <div className="flex items-center gap-2 text-xs text-slate-400">
+                            <Scale className="w-3 h-3" />
+                            <span>Peso Atual → Meta</span>
+                          </div>
+                          <div className="text-white text-sm font-medium">
+                            {anamnesis.currentWeight}kg → {anamnesis.goalWeight}kg
+                          </div>
+                        </div>
+
+                        <div className="space-y-1">
+                          <div className="flex items-center gap-2 text-xs text-slate-400">
+                            <Activity className="w-3 h-3" />
+                            <span>Coeficiente de Atividade</span>
+                          </div>
+                          <div className="text-white text-sm">
+                            {anamnesis.activityFactor}
+                          </div>
+                        </div>
                       </div>
                     </div>
-                    
-                    <div className="space-y-2">
-                      <div className="flex items-center gap-2 text-sm text-slate-300">
-                        <Scale className="w-4 h-4" />
-                        <span>Peso</span>
-                      </div>
-                      <div className="text-white font-medium">
-                        {anamnesis.currentWeight}kg → {anamnesis.goalWeight}kg
+
+                    {/* Localização */}
+                    <div className="space-y-4">
+                      <h4 className="text-emerald-400 font-medium text-sm uppercase tracking-wider">Localização</h4>
+                      
+                      <div className="space-y-3">
+                        <div className="space-y-1">
+                          <div className="flex items-center gap-2 text-xs text-slate-400">
+                            <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+                              <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
+                            </svg>
+                            <span>País</span>
+                          </div>
+                          <div className="text-white text-sm">
+                            {anamnesis.country}
+                          </div>
+                        </div>
+                        
+                        <div className="space-y-1">
+                          <div className="flex items-center gap-2 text-xs text-slate-400">
+                            <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+                              <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
+                            </svg>
+                            <span>Estado</span>
+                          </div>
+                          <div className="text-white text-sm">
+                            {anamnesis.state}
+                          </div>
+                        </div>
+                        
+                        <div className="space-y-1">
+                          <div className="flex items-center gap-2 text-xs text-slate-400">
+                            <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+                              <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
+                            </svg>
+                            <span>Cidade</span>
+                          </div>
+                          <div className="text-white text-sm">
+                            {anamnesis.city}
+                          </div>
+                        </div>
                       </div>
                     </div>
+
+                    {/* Macronutrientes Personalizados */}
+                    {anamnesis.customMacros && (
+                      <div className="col-span-full space-y-4 mt-6 pt-6 border-t border-emerald-500/20">
+                        <h4 className="text-emerald-400 font-medium text-sm uppercase tracking-wider">Macronutrientes Personalizados</h4>
+                        
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                          <div className="space-y-1">
+                            <div className="flex items-center gap-2 text-xs text-slate-400">
+                              <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M10 12a2 2 0 100-4 2 2 0 000 4z"/>
+                                <path fillRule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clipRule="evenodd"/>
+                              </svg>
+                              <span>Proteínas</span>
+                            </div>
+                            <div className="text-white text-sm">
+                              {typeof anamnesis.customMacros === 'object' && anamnesis.customMacros?.protein ? `${anamnesis.customMacros.protein}%` : 'Não definido'}
+                            </div>
+                          </div>
+                          
+                          <div className="space-y-1">
+                            <div className="flex items-center gap-2 text-xs text-slate-400">
+                              <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M10 12a2 2 0 100-4 2 2 0 000 4z"/>
+                                <path fillRule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clipRule="evenodd"/>
+                              </svg>
+                              <span>Carboidratos</span>
+                            </div>
+                            <div className="text-white text-sm">
+                              {typeof anamnesis.customMacros === 'object' && anamnesis.customMacros?.carbs ? `${anamnesis.customMacros.carbs}%` : 'Não definido'}
+                            </div>
+                          </div>
+                          
+                          <div className="space-y-1">
+                            <div className="flex items-center gap-2 text-xs text-slate-400">
+                              <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M10 12a2 2 0 100-4 2 2 0 000 4z"/>
+                                <path fillRule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clipRule="evenodd"/>
+                              </svg>
+                              <span>Gorduras</span>
+                            </div>
+                            <div className="text-white text-sm">
+                              {typeof anamnesis.customMacros === 'object' && anamnesis.customMacros?.fats ? `${anamnesis.customMacros.fats}%` : 'Não definido'}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    )}
                   </div>
                 </CardContent>
               </Card>
