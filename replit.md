@@ -189,6 +189,9 @@ MetaFit is a comprehensive fitness and nutrition application that provides perso
 - June 27, 2025 - Built complete Reminders page for configuring meal, water, workout, and progress notifications
 - June 27, 2025 - Integrated notification scheduler for automatic browser notifications and app reminders
 - June 27, 2025 - Added notification management hooks with React Query for real-time data synchronization
+- June 27, 2025 - Connected reminder system to notification database - lembretes now automatically create notifications
+- June 27, 2025 - Updated notification scheduler with async methods and real-time cache invalidation
+- June 27, 2025 - Aligned Reminders page layout with Dashboard design patterns for visual consistency
 
 ## User Preferences
 

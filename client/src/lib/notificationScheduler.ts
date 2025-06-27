@@ -123,8 +123,8 @@ export class NotificationScheduler {
     const delay = nextOccurrence.getTime() - Date.now();
     
     if (delay > 0) {
-      const timer = setTimeout(() => {
-        this.triggerNotification(type, customMessage);
+      const timer = setTimeout(async () => {
+        await this.triggerNotification(type, customMessage);
         // Reschedule for next occurrence
         this.scheduleRecurringNotification(id, config);
       }, delay);
@@ -159,7 +159,7 @@ export class NotificationScheduler {
   }
 
   // Trigger a notification (in a real app, this would show a browser notification)
-  private triggerNotification(type: string, customMessage?: string) {
+  private async triggerNotification(type: string, customMessage?: string) {
     const template = this.getNotificationTemplate(type);
     
     if ('Notification' in window && Notification.permission === 'granted') {
@@ -170,8 +170,8 @@ export class NotificationScheduler {
       });
     }
     
-    // Also create a notification in the app
-    this.createAppNotification(type, template.title, customMessage || template.message);
+    // Also create a notification in the app database
+    await this.createAppNotification(type, template.title, customMessage || template.message);
   }
 
   // Create a notification within the app
@@ -192,7 +192,16 @@ export class NotificationScheduler {
       
       if (!response.ok) {
         console.error('Failed to create notification');
+        return;
       }
+
+      // Import queryClient dynamically to invalidate cache
+      const { queryClient } = await import('@/lib/queryClient');
+      
+      // Invalidate notification queries to update UI
+      queryClient.invalidateQueries({ queryKey: ["/api/notifications"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/notifications/unread"] });
+      
     } catch (error) {
       console.error('Error creating notification:', error);
     }
