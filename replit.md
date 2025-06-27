@@ -257,6 +257,12 @@ MetaFit is a comprehensive fitness and nutrition application that provides perso
 - June 27, 2025 - Updated SelectItem classes with data-[state=checked] selectors for proper emerald highlighting
 - June 27, 2025 - Fixed hover state colors in meals dropdown to use emerald green instead of orange
 - June 27, 2025 - Added data-[highlighted] and focus states for consistent emerald theming
+- June 27, 2025 - Implemented complete anamnesis-profile integration system
+- June 27, 2025 - Expanded userProfiles schema with all health and fitness data fields
+- June 27, 2025 - Created syncAnamnesisToProfile function for automatic data synchronization
+- June 27, 2025 - Updated createAnamnesis to automatically sync data to user profile
+- June 27, 2025 - Added PUT endpoint for updating anamnesis with profile sync
+- June 27, 2025 - Enhanced activate anamnesis endpoint to sync data when switching active anamnesis
 
 ## User Preferences
 
