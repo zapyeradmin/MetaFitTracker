@@ -41,11 +41,6 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
       icon: <LayoutDashboard className="h-5 w-5 flex-shrink-0" />,
     },
     {
-      label: "Perfil",
-      href: "/profile",
-      icon: <User className="h-5 w-5 flex-shrink-0" />,
-    },
-    {
       label: "Nutrição",
       href: "/nutrition",
       icon: <Utensils className="h-5 w-5 flex-shrink-0" />,
@@ -61,15 +56,6 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
       icon: <Settings className="h-5 w-5 flex-shrink-0" />,
     },
   ];
-
-  // Add admin link if user has admin privileges
-  if (user?.role === 'admin' || user?.role === 'superadmin') {
-    links.push({
-      label: "Admin Panel",
-      href: "/admin",
-      icon: <Shield className="h-5 w-5 flex-shrink-0" />,
-    });
-  }
 
   return (
     <div className="bg-slate-950 w-full min-h-screen">
@@ -103,6 +89,20 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
                 }}
               />
             </div>
+            
+            {/* Admin Panel - Only visible to admins */}
+            {(user?.role === 'admin' || user?.role === 'superadmin') && (
+              <div className="mb-4">
+                <SidebarLink
+                  link={{
+                    label: "Admin Panel",
+                    href: "/admin",
+                    icon: <Shield className="h-5 w-5 flex-shrink-0 text-orange-400" />,
+                  }}
+                />
+              </div>
+            )}
+            
             <button
               onClick={handleLogout}
               className="flex items-center justify-start gap-3 group/sidebar py-3 px-3 rounded-lg hover:bg-red-500/10 transition-all duration-200 cursor-pointer border border-transparent hover:border-red-500/20 w-full"
