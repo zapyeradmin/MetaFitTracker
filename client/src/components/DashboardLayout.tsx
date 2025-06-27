@@ -10,7 +10,6 @@ import {
   Shield,
   Utensils,
   BarChart3,
-  Database,
   Bell,
   Menu,
   X
@@ -49,11 +48,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
       href: "/",
       icon: <LayoutDashboard className="h-6 w-6 flex-shrink-0" />,
     },
-    {
-      label: "Meta Dados",
-      href: "/meta-dados",
-      icon: <Database className="h-6 w-6 flex-shrink-0" />,
-    },
+
     {
       label: "Nutrição",
       href: "/nutrition",

@@ -236,6 +236,9 @@ MetaFit is a comprehensive fitness and nutrition application that provides perso
 - June 27, 2025 - Simplified badge colors using standard Tailwind color scheme (red, blue, green, yellow, orange)
 - June 27, 2025 - Maintained responsive layout and DashboardLayout integration
 - June 27, 2025 - Page now moves properly with sidebar expansion/collapse through container margin behavior
+- June 27, 2025 - Removed Meta Dados page completely as requested by user
+- June 27, 2025 - Deleted MetaDados.tsx file, removed route from App.tsx, and cleaned up sidebar navigation
+- June 27, 2025 - Removed Database icon import from DashboardLayout components
 
 ## User Preferences
 
