@@ -17,15 +17,7 @@ function customRound(value: number): number {
   }
 }
 
-// Test function for custom rounding (can be removed after verification)
-export function testCustomRounding() {
-  console.log('Testing custom rounding:');
-  console.log('2583.5 → ', customRound(2583.5)); // Should be 2584
-  console.log('2785.4 → ', customRound(2785.4)); // Should be 2785
-  console.log('1500.6 → ', customRound(1500.6)); // Should be 1501
-  console.log('1500.3 → ', customRound(1500.3)); // Should be 1500
-  console.log('1500.5 → ', customRound(1500.5)); // Should be 1501
-}
+
 
 export interface MacronutrientData {
   protein: { grams: number; calories: number; percentage: number };
