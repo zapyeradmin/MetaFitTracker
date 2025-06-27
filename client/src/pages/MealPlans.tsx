@@ -8,7 +8,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Checkbox } from "@/components/ui/checkbox";
-import { calculateTMB, calculateGET, calculateDailyCalories, calculateMacronutrients } from "@/lib/calculations";
+import { calculateTMB, calculateGET, calculateDailyCalories, calculateMacronutrients, calculateAge } from "@/lib/calculations";
 
 interface Food {
   id: number;
@@ -71,33 +71,48 @@ export default function MealPlans() {
 
   // Calcular metas diárias baseadas na anamnesis
   const getDailyTargets = () => {
-    if (!activeAnamnesis) return { calories: 2000, protein: 150, carbs: 200, fats: 65 };
+    if (!activeAnamnesis) {
+      return { calories: 2000, protein: 150, carbs: 200, fats: 65 };
+    }
     
     const anamnesis = activeAnamnesis as any;
     
-    // Calcular TMB
-    const tmb = calculateTMB(
-      anamnesis.currentWeight,
-      anamnesis.height,
-      anamnesis.age,
-      anamnesis.gender
-    );
+    // Calcular idade a partir da data de nascimento
+    const age = calculateAge(anamnesis.birthDate);
     
-    // Calcular GET
-    const get = calculateGET(tmb, anamnesis.activityFactor);
+    // Verificar campos obrigatórios
+    if (!anamnesis.currentWeight || !anamnesis.height || !anamnesis.birthDate || !anamnesis.gender) {
+      return { calories: 2000, protein: 150, carbs: 200, fats: 65 };
+    }
     
-    // Calcular Meta Calórica Diária
-    const dailyCalories = calculateDailyCalories(get, anamnesis.objective, anamnesis.intensity);
-    
-    // Calcular distribuição de macronutrientes
-    const macros = calculateMacronutrients(dailyCalories, anamnesis);
-    
-    return {
-      calories: Math.round(dailyCalories),
-      protein: Math.round(macros.protein.grams),
-      carbs: Math.round(macros.carbs.grams),
-      fats: Math.round(macros.fats.grams)
-    };
+    try {
+      // Calcular TMB
+      const tmb = calculateTMB(
+        anamnesis.currentWeight,
+        anamnesis.height,
+        age,
+        anamnesis.gender
+      );
+      
+      // Calcular GET
+      const get = calculateGET(tmb, anamnesis.activityFactor);
+      
+      // Calcular Meta Calórica Diária
+      const dailyCalories = calculateDailyCalories(get, anamnesis.objective, anamnesis.intensity);
+      
+      // Calcular distribuição de macronutrientes
+      const macros = calculateMacronutrients(dailyCalories, anamnesis);
+      
+      return {
+        calories: Math.round(dailyCalories),
+        protein: Math.round(macros.protein.grams),
+        carbs: Math.round(macros.carbs.grams),
+        fats: Math.round(macros.fats.grams)
+      };
+    } catch (error) {
+      console.error("Erro ao calcular metas:", error);
+      return { calories: 2000, protein: 150, carbs: 200, fats: 65 };
+    }
   };
 
   // Inicializar plano padrão

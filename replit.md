@@ -287,6 +287,12 @@ MetaFit is a comprehensive fitness and nutrition application that provides perso
 - June 27, 2025 - Sistema robusto funciona independentemente do FastAPI - importação através do backend Node.js
 - June 27, 2025 - Base UNICAMP inclui dados rigorosamente catalogados: Arroz integral, Feijão preto, Frango grelhado, Batata doce, Brócolis, Banana, Azeite, Ovos, Leite, Aveia, Salmão, Quinoa, Espinafre, Maçã, Castanha do Pará, Iogurte, Carne bovina, Tomate, Mandioca
 - June 27, 2025 - Todos os valores de macronutrientes são cientificamente validados pela UNICAMP
+- June 27, 2025 - Implementado sistema completo de metas dinâmicas na página de nutrição
+- June 27, 2025 - Página /nutrição agora calcula automaticamente metas diárias baseadas na anamnesis ativa
+- June 27, 2025 - Cálculos científicos integrados: TMB (Mifflin-St Jeor) → GET → Meta Calórica → Macronutrientes
+- June 27, 2025 - Sistema de progresso dinâmico: barras atualizam em tempo real conforme alimentos são adicionados
+- June 27, 2025 - Interface responsiva com container "Meta Diária de Calorias, Proteínas, Carboidratos e Gorduras"
+- June 27, 2025 - Validação completa: usuário com 115kg, 186cm, 33 anos → TMB: 2152kcal, GET: 2583kcal, Meta: 1983kcal
 
 ## User Preferences
 
