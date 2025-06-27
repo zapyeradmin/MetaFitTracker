@@ -272,7 +272,7 @@ export default function MealPlans() {
       </header>
       {/* Meta Diária */}
       <div className="bg-gray-800/70 backdrop-blur-xl border border-emerald-500/20 rounded-2xl p-6 hover:border-emerald-400/40 transition-all duration-300 hover:shadow-lg hover:shadow-emerald-500/10">
-        <h2 className="text-2xl font-bold mb-4 text-white">Meta Diária de Calorias, Proteínas, Carboidratos e Gorduras</h2>
+        <h2 className="text-2xl font-bold mb-4 text-white">Meta Diária de Calorias e Macronutrientes</h2>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
           <ProgressBar
             label="Calorias"
