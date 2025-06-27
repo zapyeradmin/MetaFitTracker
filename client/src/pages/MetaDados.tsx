@@ -71,105 +71,107 @@ export default function MetaDados() {
 
   const getObjectiveBadgeClass = (objective: string) => {
     switch (objective) {
-      case 'Emagrecimento': return 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20';
-      case 'Hipertrofia': return 'bg-emerald-600/10 text-emerald-300 border-emerald-600/20';
-      case 'Manutenção': return 'bg-teal-500/10 text-teal-400 border-teal-500/20';
-      default: return 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20';
+      case 'Emagrecimento': return 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30';
+      case 'Hipertrofia': return 'bg-emerald-600/20 text-emerald-200 border-emerald-600/30';
+      case 'Manutenção': return 'bg-teal-500/20 text-teal-300 border-teal-500/30';
+      default: return 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30';
     }
   };
 
   const getIntensityBadgeClass = (intensity: string) => {
     switch (intensity) {
-      case 'Baixa': return 'bg-emerald-400/10 text-emerald-300 border-emerald-400/20';
-      case 'Moderada': return 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20';
-      case 'Alta': return 'bg-emerald-600/10 text-emerald-500 border-emerald-600/20';
-      default: return 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20';
+      case 'Baixa': return 'bg-emerald-400/20 text-emerald-200 border-emerald-400/30';
+      case 'Moderada': return 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30';
+      case 'Alta': return 'bg-emerald-600/20 text-emerald-400 border-emerald-600/30';
+      default: return 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30';
     }
   };
 
   return (
     <DashboardLayout>
-      <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 relative overflow-hidden">
+      <div className="min-h-screen w-full bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 relative">
         {/* Background Effects */}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(16,185,129,0.1),transparent_50%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,rgba(16,185,129,0.05),transparent_50%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(16,185,129,0.15),transparent_60%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,rgba(16,185,129,0.1),transparent_60%)]" />
+        <div className="absolute inset-0 bg-[conic-gradient(from_90deg_at_50%_50%,transparent_0deg,rgba(16,185,129,0.03)_60deg,transparent_120deg)]" />
         
-        <div className="relative z-10 pl-0 pr-6 py-6 lg:pr-8 lg:py-8">
-          <div className="w-full max-w-none space-y-4">
+        {/* Content */}
+        <div className="relative z-10 w-full h-full">
+          <div className="container mx-auto px-6 py-8 max-w-none">
             {/* Header */}
-            <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 py-2">
-              <div className="flex-1">
-                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-[Poppins] bg-gradient-to-r from-white to-emerald-200 bg-clip-text text-transparent mb-3">
-                  Meta Dados
-                </h1>
-                <p className="text-slate-300 text-lg sm:text-xl lg:text-2xl font-light">
-                  Histórico completo das suas anamnesis
-                </p>
+            <div className="mb-8">
+              <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
+                <div className="flex-1">
+                  <h1 className="text-4xl lg:text-6xl font-bold font-[Poppins] bg-gradient-to-r from-white via-emerald-100 to-emerald-300 bg-clip-text text-transparent mb-4">
+                    Meta Dados
+                  </h1>
+                  <p className="text-slate-300 text-xl lg:text-2xl font-light max-w-2xl">
+                    Histórico completo das suas anamnesis com dados detalhados de saúde e fitness
+                  </p>
+                </div>
+                
+                <Button 
+                  onClick={() => setLocation('/anamnesis')}
+                  className="w-full lg:w-auto bg-gradient-to-r from-emerald-500 via-emerald-600 to-emerald-700 hover:from-emerald-600 hover:via-emerald-700 hover:to-emerald-800 text-white font-bold px-8 py-4 text-lg rounded-2xl backdrop-blur-sm border border-emerald-500/30 transition-all duration-300 hover:scale-105 shadow-xl shadow-emerald-500/25 hover:shadow-emerald-500/40"
+                >
+                  <Plus className="w-6 h-6 mr-3" />
+                  Nova Anamnesis
+                </Button>
               </div>
-              
-              <Button 
-                onClick={() => setLocation('/anamnesis')}
-                className="w-full lg:w-auto bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white font-semibold px-8 py-4 text-lg rounded-xl backdrop-blur-sm border border-emerald-500/20 transition-all duration-200 hover:scale-105 shadow-lg shadow-emerald-500/25"
-                size="lg"
-              >
-                <Plus className="w-5 h-5 mr-3" />
-                Nova Anamnesis
-              </Button>
             </div>
 
             {/* Anamneses List */}
             {isLoading ? (
               <div className="space-y-6">
                 {[...Array(3)].map((_, i) => (
-                  <Card key={i} className="backdrop-blur-sm bg-slate-900/40 border-emerald-500/20 hover:border-emerald-500/40 transition-all duration-300">
+                  <Card key={i} className="backdrop-blur-xl bg-slate-900/60 border-emerald-500/30 hover:border-emerald-400/50 transition-all duration-300 shadow-2xl shadow-emerald-500/10">
                     <CardContent className="p-8">
                       <div className="animate-pulse">
-                        <div className="h-8 bg-emerald-700/30 rounded mb-6"></div>
-                        <div className="h-6 bg-emerald-700/20 rounded w-3/4 mb-4"></div>
-                        <div className="h-4 bg-emerald-700/20 rounded w-1/2"></div>
+                        <div className="h-8 bg-emerald-700/30 rounded-xl mb-6"></div>
+                        <div className="h-6 bg-emerald-700/20 rounded-lg w-3/4 mb-4"></div>
+                        <div className="h-4 bg-emerald-700/20 rounded-lg w-1/2"></div>
                       </div>
                     </CardContent>
                   </Card>
                 ))}
               </div>
             ) : anamneses.length === 0 ? (
-              <Card className="backdrop-blur-sm bg-slate-900/40 border-emerald-500/20 hover:border-emerald-500/40 transition-all duration-300">
-                <CardContent className="p-12 text-center">
-                  <div className="w-24 h-24 mx-auto mb-8 rounded-full bg-emerald-500/10 flex items-center justify-center">
-                    <User className="w-12 h-12 text-emerald-400" />
+              <Card className="backdrop-blur-xl bg-slate-900/60 border-emerald-500/30 hover:border-emerald-400/50 transition-all duration-300 shadow-2xl shadow-emerald-500/10">
+                <CardContent className="p-16 text-center">
+                  <div className="w-32 h-32 mx-auto mb-8 rounded-full bg-gradient-to-br from-emerald-500/20 to-emerald-600/20 flex items-center justify-center backdrop-blur-sm border border-emerald-500/30">
+                    <User className="w-16 h-16 text-emerald-400" />
                   </div>
-                  <h3 className="text-2xl lg:text-3xl font-bold text-white mb-4">
+                  <h3 className="text-3xl lg:text-4xl font-bold text-white mb-6 font-[Poppins]">
                     Nenhuma anamnesis encontrada
                   </h3>
-                  <p className="text-slate-300 mb-8 text-xl lg:text-2xl font-light max-w-2xl mx-auto">
-                    Crie sua primeira anamnesis para começar a acompanhar seus dados de saúde
+                  <p className="text-slate-300 mb-10 text-xl lg:text-2xl font-light max-w-3xl mx-auto leading-relaxed">
+                    Crie sua primeira anamnesis para começar a acompanhar seus dados de saúde e transformar seus objetivos fitness em realidade
                   </p>
                   <Button 
                     onClick={() => setLocation('/anamnesis')}
-                    className="bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white font-semibold px-8 py-4 text-lg rounded-xl shadow-lg shadow-emerald-500/25"
-                    size="lg"
+                    className="bg-gradient-to-r from-emerald-500 via-emerald-600 to-emerald-700 hover:from-emerald-600 hover:via-emerald-700 hover:to-emerald-800 text-white font-bold px-10 py-5 text-xl rounded-2xl shadow-xl shadow-emerald-500/25 hover:shadow-emerald-500/40 transition-all duration-300 hover:scale-105"
                   >
-                    <Plus className="w-5 h-5 mr-3" />
+                    <Plus className="w-6 h-6 mr-3" />
                     Criar primeira anamnesis
                   </Button>
                 </CardContent>
               </Card>
             ) : (
-              <div className="space-y-4">
+              <div className="space-y-8">
                 {anamneses.map((anamnesis: Anamnesis) => (
-                  <Card key={anamnesis.id} className="backdrop-blur-sm bg-slate-900/40 border-emerald-500/20 hover:border-emerald-400/40 transition-all duration-200 hover:shadow-emerald-500/10 shadow-lg">
-                    <CardHeader className="pb-4 px-6 pt-6">
+                  <Card key={anamnesis.id} className="backdrop-blur-xl bg-slate-900/60 border-emerald-500/30 hover:border-emerald-400/50 transition-all duration-300 shadow-2xl shadow-emerald-500/10 hover:shadow-emerald-500/20 hover:bg-slate-900/70">
+                    <CardHeader className="pb-6 px-8 pt-8">
                       <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
-                        <div className="flex items-center gap-4">
-                          <div className="w-14 h-14 rounded-full bg-emerald-500/10 flex items-center justify-center">
-                            <User className="w-7 h-7 text-emerald-400" />
+                        <div className="flex items-center gap-6">
+                          <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-emerald-600/20 flex items-center justify-center backdrop-blur-sm border border-emerald-500/30">
+                            <User className="w-10 h-10 text-emerald-400" />
                           </div>
                           <div>
-                            <CardTitle className="text-white text-xl lg:text-2xl font-bold">
+                            <CardTitle className="text-white text-2xl lg:text-3xl font-bold font-[Poppins] mb-2">
                               {(anamnesis as any)?.fullName}
                             </CardTitle>
-                            <div className="flex items-center gap-2 text-base text-slate-300 mt-2">
-                              <Calendar className="w-5 h-5" />
+                            <div className="flex items-center gap-3 text-base text-slate-300">
+                              <Calendar className="w-5 h-5 text-emerald-400" />
                               <span>
                                 Criada em {format(new Date((anamnesis as any)?.createdAt!), "dd 'de' MMM 'de' yyyy", { locale: ptBR })}
                               </span>
@@ -177,28 +179,27 @@ export default function MetaDados() {
                           </div>
                         </div>
                         
-                        <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-4">
                           {(anamnesis as any)?.isActive && (
-                            <Badge className="bg-emerald-500/10 text-emerald-400 border-emerald-500/20 hover:bg-emerald-500/20">
-                              <Clock className="w-3 h-3 mr-1" />
+                            <Badge className="bg-emerald-500/20 text-emerald-300 border-emerald-500/30 hover:bg-emerald-500/30 px-4 py-2 text-sm font-semibold">
+                              <Clock className="w-4 h-4 mr-2" />
                               Ativa
                             </Badge>
                           )}
                           {!(anamnesis as any)?.isActive && (
                             <Button
-                              size="sm"
                               onClick={() => activateAnamnesisMutation.mutate((anamnesis as any)?.id)}
                               disabled={activateAnamnesisMutation.isPending}
-                              className="bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/20"
+                              className="bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/30 hover:border-emerald-500/50 px-6 py-3"
                             >
                               {activateAnamnesisMutation.isPending ? (
                                 <>
-                                  <Loader2 className="w-3 h-3 mr-1 animate-spin" />
+                                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
                                   Ativando...
                                 </>
                               ) : (
                                 <>
-                                  <Check className="w-3 h-3 mr-1" />
+                                  <Check className="w-4 h-4 mr-2" />
                                   Ativar
                                 </>
                               )}
@@ -208,39 +209,41 @@ export default function MetaDados() {
                       </div>
                     </CardHeader>
                     
-                    <CardContent className="pt-0 px-6 pb-6">
-                      <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
+                    <CardContent className="px-8 pb-8">
+                      <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-8">
                         {/* Dados Pessoais */}
-                        <div className="space-y-4">
-                          <h4 className="text-emerald-400 font-semibold text-sm uppercase tracking-wider border-b border-emerald-500/20 pb-2">Dados Pessoais</h4>
+                        <div className="space-y-6">
+                          <h4 className="text-emerald-400 font-bold text-lg uppercase tracking-wider border-b border-emerald-500/30 pb-3 font-[Poppins]">
+                            Dados Pessoais
+                          </h4>
                           
-                          <div className="space-y-4">
-                            <div className="space-y-2">
-                              <div className="flex items-center gap-3 text-sm text-slate-400">
+                          <div className="space-y-5">
+                            <div className="p-4 rounded-xl bg-slate-800/50 border border-emerald-500/20 backdrop-blur-sm">
+                              <div className="flex items-center gap-3 text-sm text-emerald-400 mb-2">
                                 <Calendar className="w-4 h-4" />
-                                <span>Data de Nascimento</span>
+                                <span className="font-semibold">Data de Nascimento</span>
                               </div>
-                              <div className="text-white text-lg font-medium">
+                              <div className="text-white text-lg font-bold">
                                 {format(new Date((anamnesis as any)?.birthDate), "dd/MM/yyyy")}
                               </div>
                             </div>
                             
-                            <div className="space-y-2">
-                              <div className="flex items-center gap-3 text-sm text-slate-400">
+                            <div className="p-4 rounded-xl bg-slate-800/50 border border-emerald-500/20 backdrop-blur-sm">
+                              <div className="flex items-center gap-3 text-sm text-emerald-400 mb-2">
                                 <User className="w-4 h-4" />
-                                <span>Gênero</span>
+                                <span className="font-semibold">Gênero</span>
                               </div>
-                              <div className="text-white text-lg font-medium">
+                              <div className="text-white text-lg font-bold">
                                 {(anamnesis as any)?.gender}
                               </div>
                             </div>
                             
-                            <div className="space-y-2">
-                              <div className="flex items-center gap-3 text-sm text-slate-400">
+                            <div className="p-4 rounded-xl bg-slate-800/50 border border-emerald-500/20 backdrop-blur-sm">
+                              <div className="flex items-center gap-3 text-sm text-emerald-400 mb-2">
                                 <Scale className="w-4 h-4" />
-                                <span>Altura</span>
+                                <span className="font-semibold">Altura</span>
                               </div>
-                              <div className="text-white text-lg font-medium">
+                              <div className="text-white text-lg font-bold">
                                 {(anamnesis as any)?.height} cm
                               </div>
                             </div>
@@ -248,46 +251,48 @@ export default function MetaDados() {
                         </div>
 
                         {/* Objetivos e Metas */}
-                        <div className="space-y-4">
-                          <h4 className="text-emerald-400 font-semibold text-sm uppercase tracking-wider border-b border-emerald-500/20 pb-2">Objetivos & Metas</h4>
+                        <div className="space-y-6">
+                          <h4 className="text-emerald-400 font-bold text-lg uppercase tracking-wider border-b border-emerald-500/30 pb-3 font-[Poppins]">
+                            Objetivos & Metas
+                          </h4>
                           
-                          <div className="space-y-4">
-                            <div className="space-y-2">
-                              <div className="flex items-center gap-3 text-sm text-slate-400">
+                          <div className="space-y-5">
+                            <div className="p-4 rounded-xl bg-slate-800/50 border border-emerald-500/20 backdrop-blur-sm">
+                              <div className="flex items-center gap-3 text-sm text-emerald-400 mb-3">
                                 <Target className="w-4 h-4" />
-                                <span>Objetivo</span>
+                                <span className="font-semibold">Objetivo</span>
                               </div>
-                              <div className={`inline-flex px-4 py-2 rounded-full text-sm font-semibold ${getObjectiveBadgeClass((anamnesis as any)?.objective)}`}>
+                              <div className={`inline-flex px-4 py-2 rounded-xl text-sm font-bold border ${getObjectiveBadgeClass((anamnesis as any)?.objective)}`}>
                                 {(anamnesis as any)?.objective}
                               </div>
                             </div>
                             
-                            <div className="space-y-2">
-                              <div className="flex items-center gap-3 text-sm text-slate-400">
+                            <div className="p-4 rounded-xl bg-slate-800/50 border border-emerald-500/20 backdrop-blur-sm">
+                              <div className="flex items-center gap-3 text-sm text-emerald-400 mb-3">
                                 <Activity className="w-4 h-4" />
-                                <span>Intensidade</span>
+                                <span className="font-semibold">Intensidade</span>
                               </div>
-                              <div className={`inline-flex px-4 py-2 rounded-full text-sm font-semibold ${getIntensityBadgeClass((anamnesis as any)?.intensity)}`}>
+                              <div className={`inline-flex px-4 py-2 rounded-xl text-sm font-bold border ${getIntensityBadgeClass((anamnesis as any)?.intensity)}`}>
                                 {(anamnesis as any)?.intensity}
                               </div>
                             </div>
                             
-                            <div className="space-y-2">
-                              <div className="flex items-center gap-3 text-sm text-slate-400">
+                            <div className="p-4 rounded-xl bg-slate-800/50 border border-emerald-500/20 backdrop-blur-sm">
+                              <div className="flex items-center gap-3 text-sm text-emerald-400 mb-2">
                                 <Scale className="w-4 h-4" />
-                                <span>Peso Atual → Meta</span>
+                                <span className="font-semibold">Peso Atual → Meta</span>
                               </div>
                               <div className="text-white text-lg font-bold">
                                 {(anamnesis as any)?.currentWeight}kg → {(anamnesis as any)?.goalWeight}kg
                               </div>
                             </div>
 
-                            <div className="space-y-2">
-                              <div className="flex items-center gap-3 text-sm text-slate-400">
+                            <div className="p-4 rounded-xl bg-slate-800/50 border border-emerald-500/20 backdrop-blur-sm">
+                              <div className="flex items-center gap-3 text-sm text-emerald-400 mb-2">
                                 <Activity className="w-4 h-4" />
-                                <span>Coeficiente de Atividade</span>
+                                <span className="font-semibold">Coeficiente de Atividade</span>
                               </div>
-                              <div className="text-white text-lg font-medium">
+                              <div className="text-white text-lg font-bold">
                                 {String((anamnesis as any)?.activityFactor)}
                               </div>
                             </div>
@@ -295,42 +300,44 @@ export default function MetaDados() {
                         </div>
 
                         {/* Localização */}
-                        <div className="space-y-4">
-                          <h4 className="text-emerald-400 font-semibold text-sm uppercase tracking-wider border-b border-emerald-500/20 pb-2">Localização</h4>
+                        <div className="space-y-6">
+                          <h4 className="text-emerald-400 font-bold text-lg uppercase tracking-wider border-b border-emerald-500/30 pb-3 font-[Poppins]">
+                            Localização
+                          </h4>
                           
-                          <div className="space-y-4">
-                            <div className="space-y-2">
-                              <div className="flex items-center gap-3 text-sm text-slate-400">
+                          <div className="space-y-5">
+                            <div className="p-4 rounded-xl bg-slate-800/50 border border-emerald-500/20 backdrop-blur-sm">
+                              <div className="flex items-center gap-3 text-sm text-emerald-400 mb-2">
                                 <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
                                   <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
                                 </svg>
-                                <span>País</span>
+                                <span className="font-semibold">País</span>
                               </div>
-                              <div className="text-white text-lg font-medium">
+                              <div className="text-white text-lg font-bold">
                                 {(anamnesis as any)?.country}
                               </div>
                             </div>
                             
-                            <div className="space-y-2">
-                              <div className="flex items-center gap-3 text-sm text-slate-400">
+                            <div className="p-4 rounded-xl bg-slate-800/50 border border-emerald-500/20 backdrop-blur-sm">
+                              <div className="flex items-center gap-3 text-sm text-emerald-400 mb-2">
                                 <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
                                   <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
                                 </svg>
-                                <span>Estado</span>
+                                <span className="font-semibold">Estado</span>
                               </div>
-                              <div className="text-white text-lg font-medium">
+                              <div className="text-white text-lg font-bold">
                                 {(anamnesis as any)?.state}
                               </div>
                             </div>
                             
-                            <div className="space-y-2">
-                              <div className="flex items-center gap-3 text-sm text-slate-400">
+                            <div className="p-4 rounded-xl bg-slate-800/50 border border-emerald-500/20 backdrop-blur-sm">
+                              <div className="flex items-center gap-3 text-sm text-emerald-400 mb-2">
                                 <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
                                   <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
                                 </svg>
-                                <span>Cidade</span>
+                                <span className="font-semibold">Cidade</span>
                               </div>
-                              <div className="text-white text-lg font-medium">
+                              <div className="text-white text-lg font-bold">
                                 {(anamnesis as any)?.city}
                               </div>
                             </div>
