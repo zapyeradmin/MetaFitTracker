@@ -368,7 +368,7 @@ export default function SavedMealPlans() {
                       </div>
                       <div className="text-slate-300 text-sm">Carboidratos</div>
                     </div>
-                    <div className="bg-orange-500/10 p-4 rounded-lg text-center">
+                    <div className="bg-transparent border border-orange-500/20 p-4 rounded-lg text-center">
                       <div className="text-orange-400 text-2xl font-bold">
                         {selectedPlan.totalFats?.toFixed(1) || 0}g
                       </div>
