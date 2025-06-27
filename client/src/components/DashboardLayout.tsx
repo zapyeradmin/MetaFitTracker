@@ -16,7 +16,7 @@ import {
 import { motion } from "framer-motion";
 import logoExpanded from "@assets/logo-metafit-ai_1750995020911.png";
 import logoCollapsed from "@assets/logo-recolhida_1750995020912.png";
-import NotificationBell from "./NotificationBell";
+import NotificationLink from "./NotificationLink";
 
 interface DashboardLayoutProps {
   children: React.ReactNode;
@@ -121,7 +121,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
             
             {/* Notifications */}
             <div className="mb-4">
-              <NotificationBell open={open} />
+              <NotificationLink open={open} />
             </div>
             
             <button
