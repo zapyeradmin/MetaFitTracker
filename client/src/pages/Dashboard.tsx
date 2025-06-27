@@ -73,18 +73,18 @@ export default function Dashboard() {
     }
   }, [error, toast]);
 
-  // Redirect to anamnesis if no profile
+  // Redirect to anamnesis if no active anamnesis
   useEffect(() => {
-    if (!profileLoading && !profile && !error) {
+    if (!anamnesisLoading && !activeAnamnesis && !error) {
       setLocation("/anamnesis");
     }
-  }, [profile, profileLoading, error, setLocation]);
+  }, [activeAnamnesis, anamnesisLoading, error, setLocation]);
 
   const handleLogout = () => {
     window.location.href = "/api/logout";
   };
 
-  if (isLoading || profileLoading) {
+  if (isLoading || profileLoading || anamnesisLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950">
         <div className="w-12 h-12 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin"></div>
@@ -92,13 +92,13 @@ export default function Dashboard() {
     );
   }
 
-  if (!profile) {
+  if (!activeAnamnesis) {
     return null; // Will redirect to anamnesis
   }
 
-  const age = calculateAge(profile.birthDate);
-  const calculations = calculateMetabolics(profile, age);
-  const macronutrients = calculateMacronutrients(calculations.dailyCalories, profile);
+  const age = calculateAge(activeAnamnesis.birthDate);
+  const calculations = calculateMetabolics(activeAnamnesis, age);
+  const macronutrients = calculateMacronutrients(calculations.dailyCalories, activeAnamnesis);
 
   // Validate that macros sum to exact daily calories
   const isValidMacroCalc = validateMacroCalculation(macronutrients, calculations.dailyCalories);
@@ -175,7 +175,7 @@ export default function Dashboard() {
                   }}
                 />
                 <div className="flex-1">
-                  <h2 className="text-3xl font-bold font-[Poppins] text-white mb-4">{profile.fullName}</h2>
+                  <h2 className="text-3xl font-bold font-[Poppins] text-white mb-4">{activeAnamnesis.fullName}</h2>
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
                     <div className="text-center">
                       <p className="text-emerald-300 text-sm font-medium mb-1">Idade</p>
@@ -183,17 +183,17 @@ export default function Dashboard() {
                     </div>
                     <div className="text-center">
                       <p className="text-emerald-300 text-sm font-medium mb-1">Altura</p>
-                      <p className="text-white text-xl font-bold">{profile.height} cm</p>
+                      <p className="text-white text-xl font-bold">{activeAnamnesis.height} cm</p>
                     </div>
                     <div className="text-center">
                       <p className="text-emerald-300 text-sm font-medium mb-1">Peso Atual</p>
-                      <p className="text-white text-xl font-bold">{profile.currentWeight} kg</p>
+                      <p className="text-white text-xl font-bold">{activeAnamnesis.currentWeight} kg</p>
                     </div>
                     <div className="text-center">
                       <p className="text-emerald-300 text-sm font-medium mb-1">Objetivo</p>
                       <Badge className="bg-emerald-600/30 text-emerald-300 border-emerald-400/50 hover:bg-emerald-600/40">
-                        {profile.objective === 'emagrecimento' ? 'Emagrecimento' :
-                         profile.objective === 'hipertrofia' ? 'Hipertrofia' : 'Manutenção'}
+                        {activeAnamnesis.objective === 'perder_peso' ? 'Emagrecimento' :
+                         activeAnamnesis.objective === 'ganhar_massa' ? 'Hipertrofia' : 'Manutenção'}
                       </Badge>
                     </div>
                   </div>

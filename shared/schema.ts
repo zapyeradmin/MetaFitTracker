@@ -57,11 +57,18 @@ export const userProfiles = pgTable("user_profiles", {
 export const anamnesis = pgTable("anamnesis", {
   id: varchar("id").primaryKey().notNull(),
   userId: varchar("user_id").notNull().references(() => users.id),
+  fullName: varchar("full_name").notNull(),
+  birthDate: varchar("birth_date").notNull(),
+  height: real("height").notNull(), // cm
+  gender: varchar("gender").notNull(),
   currentWeight: real("current_weight").notNull(), // kg
   goalWeight: real("goal_weight").notNull(), // kg
   objective: varchar("objective").notNull(), // emagrecimento/hipertrofia/manutencao
   intensity: varchar("intensity").notNull(),
   activityFactor: real("activity_factor").notNull(),
+  country: varchar("country").notNull(),
+  state: varchar("state").notNull(),
+  city: varchar("city").notNull(),
   customMacros: jsonb("custom_macros"), // {protein: number, carbs: number, fats: number}
   isActive: boolean("is_active").default(false).notNull(), // Current active anamnesis
   createdAt: timestamp("created_at").defaultNow(),
