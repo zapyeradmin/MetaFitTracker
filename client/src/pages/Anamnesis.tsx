@@ -180,7 +180,7 @@ export default function Anamnesis() {
     "Dados Físicos", 
     "Objetivos",
     "Intensidade do seu Objetivo",
-    "Atividade",
+    "Coeficiente de Atividade Física | CAF",
     "Localização"
   ];
 
