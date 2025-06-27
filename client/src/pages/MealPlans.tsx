@@ -8,6 +8,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Checkbox } from "@/components/ui/checkbox";
+import { calculateTMB, calculateGET, calculateDailyCalories, calculateMacronutrients } from "@/lib/calculations";
 
 interface Food {
   id: number;
@@ -72,15 +73,30 @@ export default function MealPlans() {
   const getDailyTargets = () => {
     if (!activeAnamnesis) return { calories: 2000, protein: 150, carbs: 200, fats: 65 };
     
-    // Usar dados da anamnesis para calcular metas
-    const customMacros = (activeAnamnesis as any).customMacros;
-    const targetCalories = (activeAnamnesis as any).targetCalories || 2000;
+    const anamnesis = activeAnamnesis as any;
+    
+    // Calcular TMB
+    const tmb = calculateTMB(
+      anamnesis.weight,
+      anamnesis.height,
+      anamnesis.age,
+      anamnesis.gender
+    );
+    
+    // Calcular GET
+    const get = calculateGET(tmb, anamnesis.activityLevel);
+    
+    // Calcular Meta Calórica Diária
+    const dailyCalories = calculateDailyCalories(get, anamnesis.objective, anamnesis.intensity);
+    
+    // Calcular distribuição de macronutrientes
+    const macros = calculateMacronutrients(dailyCalories, anamnesis);
     
     return {
-      calories: targetCalories,
-      protein: customMacros?.protein?.grams || Math.round(targetCalories * 0.3 / 4),
-      carbs: customMacros?.carbs?.grams || Math.round(targetCalories * 0.4 / 4),
-      fats: customMacros?.fats?.grams || Math.round(targetCalories * 0.3 / 9)
+      calories: Math.round(dailyCalories),
+      protein: Math.round(macros.protein.grams),
+      carbs: Math.round(macros.carbs.grams),
+      fats: Math.round(macros.fats.grams)
     };
   };
 
