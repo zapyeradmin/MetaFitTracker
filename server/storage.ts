@@ -2,12 +2,18 @@ import {
   users,
   userProfiles,
   anamnesis,
+  notifications,
+  reminderSettings,
   type User,
   type InsertUser,
   type UserProfile,
   type InsertUserProfile,
   type Anamnesis,
   type InsertAnamnesis,
+  type Notification,
+  type InsertNotification,
+  type ReminderSettings,
+  type InsertReminderSettings,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, and, desc } from "drizzle-orm";
@@ -41,6 +47,19 @@ export interface IStorage {
   createAnamnesis(anamnesis: InsertAnamnesis): Promise<Anamnesis>;
   setActiveAnamnesis(userId: string, anamnesisId: string): Promise<void>;
   updateActiveAnamnesisCustomMacros(userId: string, customMacros: any): Promise<Anamnesis | undefined>;
+  
+  // Notification operations
+  getUserNotifications(userId: string): Promise<Notification[]>;
+  getUnreadNotifications(userId: string): Promise<Notification[]>;
+  createNotification(notification: InsertNotification): Promise<Notification>;
+  markNotificationAsRead(notificationId: string): Promise<void>;
+  deleteNotification(notificationId: string): Promise<void>;
+  
+  // Reminder settings operations
+  getUserReminderSettings(userId: string): Promise<ReminderSettings[]>;
+  createReminderSettings(settings: InsertReminderSettings): Promise<ReminderSettings>;
+  updateReminderSettings(settingsId: string, settings: Partial<InsertReminderSettings>): Promise<ReminderSettings | undefined>;
+  deleteReminderSettings(settingsId: string): Promise<void>;
 }
 
 export class DatabaseStorage implements IStorage {

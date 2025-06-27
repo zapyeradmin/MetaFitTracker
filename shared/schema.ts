@@ -75,6 +75,32 @@ export const anamnesis = pgTable("anamnesis", {
   updatedAt: timestamp("updated_at").defaultNow(),
 });
 
+// Notifications and reminders system
+export const notifications = pgTable("notifications", {
+  id: varchar("id").primaryKey().notNull(),
+  userId: varchar("user_id").notNull().references(() => users.id),
+  type: varchar("type").notNull(), // meal, water, workout, progress, custom
+  title: varchar("title").notNull(),
+  message: text("message").notNull(),
+  scheduledFor: timestamp("scheduled_for").notNull(),
+  isRead: boolean("is_read").notNull().default(false),
+  isActive: boolean("is_active").notNull().default(true),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// Reminder templates and user preferences
+export const reminderSettings = pgTable("reminder_settings", {
+  id: varchar("id").primaryKey().notNull(),
+  userId: varchar("user_id").notNull().references(() => users.id),
+  type: varchar("type").notNull(), // meal, water, workout, progress
+  isEnabled: boolean("is_enabled").notNull().default(true),
+  frequency: varchar("frequency").notNull(), // daily, weekly, custom
+  times: jsonb("times").notNull(), // Array of time strings ["08:00", "12:00", "18:00"]
+  customMessage: text("custom_message"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
 export const insertUserProfileSchema = createInsertSchema(userProfiles).omit({
   id: true,
   createdAt: true,
@@ -108,6 +134,18 @@ export const registerSchema = z.object({
   role: z.enum(["user", "admin", "superadmin"]).optional().default("user"),
 });
 
+// Notification schemas
+export const insertNotificationSchema = createInsertSchema(notifications).omit({
+  id: true,
+  createdAt: true,
+});
+
+export const insertReminderSettingsSchema = createInsertSchema(reminderSettings).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
 export type LoginData = z.infer<typeof loginSchema>;
@@ -116,3 +154,7 @@ export type InsertUserProfile = z.infer<typeof insertUserProfileSchema>;
 export type UserProfile = typeof userProfiles.$inferSelect;
 export type InsertAnamnesis = z.infer<typeof insertAnamnesisSchema>;
 export type Anamnesis = typeof anamnesis.$inferSelect;
+export type InsertNotification = z.infer<typeof insertNotificationSchema>;
+export type Notification = typeof notifications.$inferSelect;
+export type InsertReminderSettings = z.infer<typeof insertReminderSettingsSchema>;
+export type ReminderSettings = typeof reminderSettings.$inferSelect;
