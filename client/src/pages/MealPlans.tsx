@@ -268,23 +268,24 @@ export default function MealPlans() {
 
       <div className="relative z-10 w-full space-y-6 p-4 sm:p-6">
         {/* Header */}
-      <header className="flex flex-wrap justify-between items-center gap-4">
-        <div>
-          <h1 className="text-3xl md:text-4xl font-bold text-white mb-2">
-            Meu Plano Alimentar
-          </h1>
-          <p className="text-lg text-gray-400">
-            Construa e organize a sua dieta diária
-          </p>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-6 sm:mb-8">
+          <div className="mb-4 sm:mb-0">
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold font-[Poppins] bg-gradient-to-r from-white to-emerald-200 bg-clip-text text-transparent">
+              Meu Plano Alimentar
+            </h1>
+            <p className="text-slate-300 mt-2 text-base sm:text-lg">
+              Construa e organize a sua dieta diária
+            </p>
+          </div>
+          
+          <Button
+            onClick={addNewMeal}
+            className="bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-700 hover:to-emerald-800 text-white border-0 px-6 py-2 h-auto font-semibold shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+          >
+            <Plus className="h-4 w-4 mr-2" />
+            Adicionar Refeição
+          </Button>
         </div>
-        <Button
-          onClick={addNewMeal}
-          className="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold py-2 px-6 rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-emerald-500/25"
-        >
-          <Plus className="h-4 w-4 mr-2" />
-          Adicionar Refeição
-        </Button>
-      </header>
       {/* Meta Diária */}
       <div className="bg-gray-800/70 backdrop-blur-xl border border-emerald-500/20 rounded-2xl p-6 hover:border-emerald-400/40 transition-all duration-300 hover:shadow-lg hover:shadow-emerald-500/10">
         <h2 className="text-2xl font-bold mb-4 text-white">Meta Diária de Calorias e Macronutrientes</h2>
