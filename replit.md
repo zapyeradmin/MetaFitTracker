@@ -153,6 +153,8 @@ MetaFit is a comprehensive fitness and nutrition application that provides perso
 - June 27, 2025 - Login checks for completed anamnesis - redirects to Dashboard if complete, Anamnesis if incomplete
 - June 27, 2025 - Registration always redirects to Anamnesis (mandatory first-time setup)
 - June 27, 2025 - Updated sidebar Admin Panel visibility - only shows for admin/superadmin users with orange accent
+- June 27, 2025 - Authentication flow fully tested and validated by user - working as expected
+- June 27, 2025 - Anamnese successfully enforced as mandatory on first access for all new users
 
 ## User Preferences
 

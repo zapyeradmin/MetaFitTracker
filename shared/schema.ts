@@ -8,6 +8,7 @@ import {
   integer,
   real,
   date,
+  boolean,
 } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
@@ -37,7 +38,7 @@ export const users = pgTable("users", {
   updatedAt: timestamp("updated_at").defaultNow(),
 });
 
-// User profiles with anamnesis data
+// User profiles with basic data (not changing frequently)
 export const userProfiles = pgTable("user_profiles", {
   id: varchar("id").primaryKey().notNull(),
   userId: varchar("user_id").notNull().references(() => users.id),
@@ -45,21 +46,37 @@ export const userProfiles = pgTable("user_profiles", {
   birthDate: date("birth_date").notNull(),
   height: integer("height").notNull(), // cm
   gender: varchar("gender").notNull(), // masculino/feminino
+  country: varchar("country").notNull(),
+  state: varchar("state").notNull(),
+  city: varchar("city").notNull(),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// Anamnesis history - multiple records per user
+export const anamnesis = pgTable("anamnesis", {
+  id: varchar("id").primaryKey().notNull(),
+  userId: varchar("user_id").notNull().references(() => users.id),
   currentWeight: real("current_weight").notNull(), // kg
   goalWeight: real("goal_weight").notNull(), // kg
   objective: varchar("objective").notNull(), // emagrecimento/hipertrofia/manutencao
   intensity: varchar("intensity").notNull(),
   activityFactor: real("activity_factor").notNull(),
-  country: varchar("country").notNull(),
-  state: varchar("state").notNull(),
-  city: varchar("city").notNull(),
   customMacros: jsonb("custom_macros"), // {protein: number, carbs: number, fats: number}
+  isActive: boolean("is_active").default(false).notNull(), // Current active anamnesis
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
 
 export const insertUserProfileSchema = createInsertSchema(userProfiles).omit({
   id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export const insertAnamnesisSchema = createInsertSchema(anamnesis).omit({
+  id: true,
+  isActive: true,
   createdAt: true,
   updatedAt: true,
 });
@@ -90,3 +107,5 @@ export type LoginData = z.infer<typeof loginSchema>;
 export type RegisterData = z.infer<typeof registerSchema>;
 export type InsertUserProfile = z.infer<typeof insertUserProfileSchema>;
 export type UserProfile = typeof userProfiles.$inferSelect;
+export type InsertAnamnesis = z.infer<typeof insertAnamnesisSchema>;
+export type Anamnesis = typeof anamnesis.$inferSelect;
