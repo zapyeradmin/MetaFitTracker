@@ -3,7 +3,7 @@ import { useLocation } from "wouter";
 import { useMutation } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/useAuth";
-import { apiRequest } from "@/lib/queryClient";
+import { apiRequest, queryClient } from "@/lib/queryClient";
 import { isUnauthorizedError } from "@/lib/authUtils";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
@@ -54,7 +54,7 @@ export default function Anamnesis() {
     }
   }, [isAuthenticated, isLoading, toast]);
 
-  const saveProfileMutation = useMutation({
+  const saveAnamnesiseMutation = useMutation({
     mutationFn: async (data: AnamnesisData) => {
       const payload = {
         fullName: data.fullName,
@@ -71,13 +71,21 @@ export default function Anamnesis() {
         city: data.city,
       };
       
-      await apiRequest("POST", "/api/profile", payload);
+      const response = await apiRequest("POST", "/api/anamneses", payload);
+      return response.json();
     },
     onSuccess: () => {
+      // Invalidate relevant caches to ensure fresh data
+      queryClient.invalidateQueries({ queryKey: ['/api/anamneses'] });
+      queryClient.invalidateQueries({ queryKey: ['/api/anamneses/active'] });
+      queryClient.invalidateQueries({ queryKey: ['/api/profile'] });
+      
       toast({
         title: "Sucesso!",
-        description: "Seu perfil foi salvo com sucesso.",
+        description: "Sua anamnese foi salva com sucesso. Redirecionando para o Dashboard...",
       });
+      
+      // Redirect to Dashboard
       setLocation("/");
     },
     onError: (error) => {
@@ -146,7 +154,7 @@ export default function Anamnesis() {
 
   const finishAnamnesis = () => {
     if (validateCurrentStep()) {
-      saveProfileMutation.mutate(anamnesisData);
+      saveAnamnesiseMutation.mutate(anamnesisData);
     } else {
       toast({
         title: "Campos obrigatórios",
@@ -266,11 +274,11 @@ export default function Anamnesis() {
               {currentStep === TOTAL_STEPS ? (
                 <Button
                   onClick={finishAnamnesis}
-                  disabled={saveProfileMutation.isPending || !validateCurrentStep()}
+                  disabled={saveAnamnesiseMutation.isPending || !validateCurrentStep()}
                   size="lg"
                   className="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-semibold px-8 disabled:opacity-50"
                 >
-                  {saveProfileMutation.isPending ? (
+                  {saveAnamnesiseMutation.isPending ? (
                     <>
                       <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin mr-2" />
                       Finalizando...
