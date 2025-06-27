@@ -388,8 +388,9 @@ export default function MetaDados() {
             ))}
           </div>
         )}
+          </div>
         </div>
-      </div>
-    </DashboardLayout>
+      </DashboardLayout>
+    </div>
   );
 }
