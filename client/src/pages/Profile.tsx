@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/useAuth";
-import { useAnamnesis } from "@/hooks/useAnamnesis";
+
 import { useLocation } from "wouter";
 import { 
   User, 
@@ -31,7 +31,7 @@ import type { UserProfile } from "@shared/schema";
 
 export default function Profile() {
   const { user } = useAuth();
-  const { activeAnamnesis: anamnesis, isLoading: anamnesisLoading } = useAnamnesis();
+
   const { toast } = useToast();
   const queryClient = useQueryClient();
   const [, setLocation] = useLocation();
@@ -292,7 +292,7 @@ export default function Profile() {
                       placeholder="kg"
                     />
                   ) : (
-                    <p className="text-white text-lg">{(anamnesis as any)?.currentWeight || 'Não definido'} kg</p>
+                    <p className="text-white text-lg">{profile.currentWeight || 'Não definido'} kg</p>
                   )}
                 </div>
 
@@ -311,7 +311,7 @@ export default function Profile() {
                       placeholder="kg"
                     />
                   ) : (
-                    <p className="text-white text-lg">{(anamnesis as any)?.goalWeight || 'Não definido'} kg</p>
+                    <p className="text-white text-lg">{profile.goalWeight || 'Não definido'} kg</p>
                   )}
                 </div>
 
@@ -329,7 +329,7 @@ export default function Profile() {
                     </select>
                   ) : (
                     <Badge className="bg-emerald-500/20 text-emerald-400 border-emerald-400/30 capitalize">
-                      {(anamnesis as any)?.objective || 'Não definido'}
+                      {profile.objective || 'Não definido'}
                     </Badge>
                   )}
                 </div>
@@ -350,7 +350,7 @@ export default function Profile() {
                       <option value="alta">Alta</option>
                     </select>
                   ) : (
-                    <p className="text-white text-lg capitalize">{(anamnesis as any)?.intensity || 'Não definido'}</p>
+                    <p className="text-white text-lg capitalize">{profile.intensity || 'Não definido'}</p>
                   )}
                 </div>
               </CardContent>
@@ -379,6 +379,54 @@ export default function Profile() {
                   <div>
                     <Label className="text-slate-300 mb-2 block">Cidade</Label>
                     <p className="text-white text-lg">{profile.city}</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Contact & Health Information */}
+            <Card className="glass-card border-emerald-400/20 backdrop-blur-xl bg-slate-900/40 lg:col-span-3">
+              <CardHeader>
+                <CardTitle className="text-white flex items-center">
+                  <User className="h-5 w-5 mr-2 text-emerald-400" />
+                  Informações de Contato e Saúde
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="p-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  <div>
+                    <Label className="text-slate-300 mb-2 block">Telefone</Label>
+                    <p className="text-white text-lg">{profile.phone || 'Não informado'}</p>
+                  </div>
+
+                  <div>
+                    <Label className="text-slate-300 mb-2 block">Refeições por Dia</Label>
+                    <p className="text-white text-lg">{profile.mealsPerDay || 'Não definido'}</p>
+                  </div>
+
+                  <div>
+                    <Label className="text-slate-300 mb-2 block">Fator de Atividade</Label>
+                    <p className="text-white text-lg">{profile.activityFactor || 'Não definido'}</p>
+                  </div>
+
+                  <div>
+                    <Label className="text-slate-300 mb-2 block">Restrições Alimentares</Label>
+                    <p className="text-white text-lg">{profile.dietaryRestrictions || 'Nenhuma'}</p>
+                  </div>
+
+                  <div>
+                    <Label className="text-slate-300 mb-2 block">Alergias</Label>
+                    <p className="text-white text-lg">{profile.allergies || 'Nenhuma'}</p>
+                  </div>
+
+                  <div>
+                    <Label className="text-slate-300 mb-2 block">Aversões Alimentares</Label>
+                    <p className="text-white text-lg">{profile.foodAversions || 'Nenhuma'}</p>
+                  </div>
+
+                  <div className="md:col-span-2 lg:col-span-3">
+                    <Label className="text-slate-300 mb-2 block">Condições Médicas</Label>
+                    <p className="text-white text-lg">{profile.medicalConditions || 'Nenhuma'}</p>
                   </div>
                 </div>
               </CardContent>
