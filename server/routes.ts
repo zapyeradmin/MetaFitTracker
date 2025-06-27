@@ -774,6 +774,77 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Saved meal plans endpoints
+  app.get("/api/saved-meal-plans", isAuthenticated, async (req: any, res: Response) => {
+    try {
+      const userId = req.user.id;
+      const plans = await storage.getUserSavedMealPlans(userId);
+      res.json(plans);
+    } catch (error) {
+      console.error("Error fetching saved meal plans:", error);
+      res.status(500).json({ message: "Failed to fetch saved meal plans" });
+    }
+  });
+
+  app.get("/api/saved-meal-plans/:id", isAuthenticated, async (req: Request, res: Response) => {
+    try {
+      const id = parseInt(req.params.id);
+      const plan = await storage.getSavedMealPlanById(id);
+      
+      if (!plan) {
+        return res.status(404).json({ message: "Meal plan not found" });
+      }
+      
+      res.json(plan);
+    } catch (error) {
+      console.error("Error fetching saved meal plan:", error);
+      res.status(500).json({ message: "Failed to fetch saved meal plan" });
+    }
+  });
+
+  app.post("/api/saved-meal-plans", isAuthenticated, async (req: any, res: Response) => {
+    try {
+      const userId = req.user.id;
+      const planData = {
+        ...req.body,
+        userId,
+      };
+      const plan = await storage.createSavedMealPlan(planData);
+      res.status(201).json(plan);
+    } catch (error) {
+      console.error("Error creating saved meal plan:", error);
+      res.status(500).json({ message: "Failed to create saved meal plan" });
+    }
+  });
+
+  app.put("/api/saved-meal-plans/:id", isAuthenticated, async (req: Request, res: Response) => {
+    try {
+      const id = parseInt(req.params.id);
+      const planData = req.body;
+      const plan = await storage.updateSavedMealPlan(id, planData);
+      
+      if (!plan) {
+        return res.status(404).json({ message: "Meal plan not found" });
+      }
+      
+      res.json(plan);
+    } catch (error) {
+      console.error("Error updating saved meal plan:", error);
+      res.status(500).json({ message: "Failed to update saved meal plan" });
+    }
+  });
+
+  app.delete("/api/saved-meal-plans/:id", isAuthenticated, async (req: Request, res: Response) => {
+    try {
+      const id = parseInt(req.params.id);
+      await storage.deleteSavedMealPlan(id);
+      res.status(204).send();
+    } catch (error) {
+      console.error("Error deleting saved meal plan:", error);
+      res.status(500).json({ message: "Failed to delete saved meal plan" });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }

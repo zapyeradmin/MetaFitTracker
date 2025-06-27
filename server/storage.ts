@@ -5,6 +5,7 @@ import {
   notifications,
   reminderSettings,
   foods,
+  savedMealPlans,
   type User,
   type InsertUser,
   type UserProfile,
@@ -17,6 +18,8 @@ import {
   type InsertReminderSettings,
   type Food,
   type InsertFood,
+  type SavedMealPlan,
+  type InsertSavedMealPlan,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, and, desc, sql } from "drizzle-orm";
@@ -73,6 +76,13 @@ export interface IStorage {
   createFood(food: InsertFood): Promise<Food>;
   updateFood(id: number, food: Partial<InsertFood>): Promise<Food | undefined>;
   deleteFood(id: number): Promise<void>;
+  
+  // Saved meal plans operations
+  getUserSavedMealPlans(userId: string): Promise<SavedMealPlan[]>;
+  getSavedMealPlanById(id: number): Promise<SavedMealPlan | undefined>;
+  createSavedMealPlan(plan: InsertSavedMealPlan): Promise<SavedMealPlan>;
+  updateSavedMealPlan(id: number, plan: Partial<InsertSavedMealPlan>): Promise<SavedMealPlan | undefined>;
+  deleteSavedMealPlan(id: number): Promise<void>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -402,6 +412,41 @@ export class DatabaseStorage implements IStorage {
 
   async deleteFood(id: number): Promise<void> {
     await db.delete(foods).where(eq(foods.id, id));
+  }
+
+  // Saved meal plans operations
+  async getUserSavedMealPlans(userId: string): Promise<SavedMealPlan[]> {
+    return await db
+      .select()
+      .from(savedMealPlans)
+      .where(eq(savedMealPlans.userId, userId))
+      .orderBy(desc(savedMealPlans.createdAt));
+  }
+
+  async getSavedMealPlanById(id: number): Promise<SavedMealPlan | undefined> {
+    const [plan] = await db
+      .select()
+      .from(savedMealPlans)
+      .where(eq(savedMealPlans.id, id));
+    return plan;
+  }
+
+  async createSavedMealPlan(planData: InsertSavedMealPlan): Promise<SavedMealPlan> {
+    const [plan] = await db.insert(savedMealPlans).values(planData).returning();
+    return plan;
+  }
+
+  async updateSavedMealPlan(id: number, planData: Partial<InsertSavedMealPlan>): Promise<SavedMealPlan | undefined> {
+    const [plan] = await db
+      .update(savedMealPlans)
+      .set({ ...planData, updatedAt: new Date() })
+      .where(eq(savedMealPlans.id, id))
+      .returning();
+    return plan;
+  }
+
+  async deleteSavedMealPlan(id: number): Promise<void> {
+    await db.delete(savedMealPlans).where(eq(savedMealPlans.id, id));
   }
 }
 
