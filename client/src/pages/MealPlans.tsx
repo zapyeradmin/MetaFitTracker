@@ -363,7 +363,7 @@ export default function MealPlans() {
                 >
                   <DialogTrigger asChild>
                     <Button
-                      className="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-sm font-bold py-1 px-3 rounded-full"
+                      className="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-sm font-bold py-1 px-3 rounded-lg"
                     >
                       <Plus className="h-3 w-3 mr-1" />
                       Adicionar
@@ -493,7 +493,7 @@ export default function MealPlans() {
                                 }
                               }}
                               disabled={!quantity || parseInt(quantity) <= 0}
-                              className="flex-1 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700"
+                              className="flex-1 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 rounded-lg"
                             >
                               Adicionar à Refeição
                             </Button>
