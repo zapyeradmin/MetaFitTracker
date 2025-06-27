@@ -126,6 +126,31 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Sync active anamnesis to profile manually
+  app.post('/api/profile/sync', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.session.userId;
+      
+      // Get active anamnesis
+      const activeAnamnesis = await storage.getActiveAnamnesis(userId);
+      
+      if (!activeAnamnesis) {
+        return res.status(404).json({ message: "No active anamnesis found" });
+      }
+      
+      // Sync anamnesis data to profile
+      const syncedProfile = await storage.syncAnamnesisToProfile(userId, activeAnamnesis);
+      
+      res.json({
+        message: "Profile synced successfully",
+        profile: syncedProfile
+      });
+    } catch (error) {
+      console.error("Error syncing profile:", error);
+      res.status(500).json({ message: "Failed to sync profile" });
+    }
+  });
+
   app.patch('/api/anamneses/active/macros', isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.session.userId;
