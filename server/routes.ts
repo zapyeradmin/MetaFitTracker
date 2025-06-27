@@ -3,7 +3,7 @@ import { createServer, type Server } from "http";
 import express from "express";
 import { storage } from "./storage";
 import { setupAuth, isAuthenticated, requireAdmin, requireSuperAdmin } from "./auth";
-import { insertUserProfileSchema } from "@shared/schema";
+import { insertUserProfileSchema, insertAnamnesisSchema } from "@shared/schema";
 import { z } from "zod";
 import multer from "multer";
 import path from "path";
@@ -341,14 +341,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post('/api/anamneses', isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.session.userId;
-      const anamnesisData = {
+      
+      // Validate request body with schema
+      const validatedData = insertAnamnesisSchema.parse({
         ...req.body,
         userId
-      };
+      });
 
-      const newAnamnesis = await storage.createAnamnesis(anamnesisData);
+      const newAnamnesis = await storage.createAnamnesis(validatedData);
       res.status(201).json(newAnamnesis);
     } catch (error) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ 
+          message: "Validation error", 
+          errors: error.errors 
+        });
+      }
+      
       console.error("Error creating anamnesis:", error);
       res.status(500).json({ message: "Failed to create anamnesis" });
     }

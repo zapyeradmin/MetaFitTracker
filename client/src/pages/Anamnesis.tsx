@@ -76,6 +76,12 @@ export default function Anamnesis() {
         country: data.country,
         state: data.state,
         city: data.city,
+        phone: data.phone || null,
+        mealsPerDay: data.mealsPerDay || null,
+        dietaryRestrictions: data.dietaryRestrictions || null,
+        allergies: data.allergies || null,
+        foodAversions: data.foodAversions || null,
+        medicalConditions: data.medicalConditions || null,
       };
       
       const response = await apiRequest("POST", "/api/anamneses", payload);
