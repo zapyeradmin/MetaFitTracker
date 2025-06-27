@@ -123,9 +123,9 @@ export function calculateMacronutrients(dailyCalories: number, data: Anamnesis):
   const macroPercentages = data.customMacros || getDefaultMacroPercentages(data.objective);
 
   // Step 1: Calculate target calories for each macro (preserve one decimal)
-  const exactProteinCalories = (dailyCalories * macroPercentages.protein) / 100;
-  const exactCarbsCalories = (dailyCalories * macroPercentages.carbs) / 100;
-  const exactFatsCalories = (dailyCalories * macroPercentages.fats) / 100;
+  const exactProteinCalories = (dailyCalories * (macroPercentages as any).protein) / 100;
+  const exactCarbsCalories = (dailyCalories * (macroPercentages as any).carbs) / 100;
+  const exactFatsCalories = (dailyCalories * (macroPercentages as any).fats) / 100;
 
   // Step 2: Calculate precise grams (one decimal place for accuracy)
   const preciseProteinGrams = Math.round(exactProteinCalories / 4 * 10) / 10; // 4 kcal/g
@@ -151,17 +151,17 @@ export function calculateMacronutrients(dailyCalories: number, data: Anamnesis):
     protein: {
       grams: preciseProteinGrams,
       calories: calculatedProteinCalories,
-      percentage: macroPercentages.protein
+      percentage: (macroPercentages as any).protein
     },
     carbs: {
       grams: finalCarbsGrams,
       calories: calculatedCarbsCalories,
-      percentage: macroPercentages.carbs
+      percentage: (macroPercentages as any).carbs
     },
     fats: {
       grams: preciseFatsGrams,
       calories: calculatedFatsCalories,
-      percentage: macroPercentages.fats
+      percentage: (macroPercentages as any).fats
     }
   };
 }
