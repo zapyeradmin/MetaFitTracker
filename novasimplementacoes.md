@@ -941,6 +941,133 @@ Arquivo `client/src/index.css` continha regra problemática nas linhas 244-249:
 
 ---
 
+## 27/06/2025 - Implementação de Exportação PDF Nativa
+
+### 🎯 **Objetivo**
+Substituir a exportação HTML por exportação PDF nativa usando bibliotecas especializadas para gerar arquivos PDF diretamente no navegador.
+
+### 📚 **Bibliotecas Instaladas**
+```bash
+npm install jspdf html2canvas
+```
+- **jsPDF**: Biblioteca para geração de PDFs no frontend
+- **html2canvas**: Renderização de HTML para canvas para posterior conversão
+
+### 🔧 **Implementação Técnica**
+
+#### Processo de Geração PDF:
+1. **Criação de Elemento HTML Temporário**: Elemento oculto com conteúdo formatado
+2. **Renderização para Canvas**: Uso do html2canvas para capturar o HTML
+3. **Conversão para PDF**: jsPDF converte canvas em documento PDF
+4. **Download Automático**: Arquivo PDF baixado automaticamente
+
+#### Código Implementado:
+```typescript
+const exportToPDF = async (plan: SavedMealPlan) => {
+  try {
+    const { jsPDF } = await import('jspdf');
+    const html2canvas = await import('html2canvas');
+
+    // Criação de div temporária com conteúdo formatado
+    const printDiv = document.createElement('div');
+    printDiv.style.position = 'absolute';
+    printDiv.style.left = '-9999px';
+    printDiv.style.width = '800px';
+    printDiv.style.backgroundColor = 'white';
+    printDiv.style.fontFamily = 'Arial, sans-serif';
+
+    // HTML formatado com estilos inline
+    printDiv.innerHTML = `[conteúdo do plano]`;
+
+    document.body.appendChild(printDiv);
+
+    // Conversão HTML -> Canvas
+    const canvas = await html2canvas.default(printDiv, {
+      scale: 2,
+      useCORS: true,
+      allowTaint: true,
+      backgroundColor: '#ffffff'
+    });
+
+    // Criação do PDF
+    const pdf = new jsPDF('p', 'mm', 'a4');
+    const imgData = canvas.toDataURL('image/png');
+    
+    // Adição de imagem ao PDF com paginação automática
+    pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+    
+    // Download do arquivo
+    const fileName = `plano-alimentar-${plan.name}.pdf`;
+    pdf.save(fileName);
+
+  } catch (error) {
+    // Tratamento de erros com toast
+  } finally {
+    // Limpeza do elemento temporário
+  }
+};
+```
+
+### 🎨 **Formatação do PDF**
+
+#### Estrutura Visual:
+- **Header**: Logo MetaFit, nome do plano, data de geração
+- **Resumo Nutricional**: Grid 4 colunas com macronutrientes
+- **Refeições**: Seções organizadas por tipo de refeição
+- **Footer**: Informações do sistema
+
+#### Estilos Aplicados:
+```css
+- Fontes: Arial, sans-serif
+- Cores: Emerald green (#10b981) para destaques
+- Layout: Grid responsivo para macronutrientes
+- Bordas: Cards com bordas arredondadas
+- Fundo: Branco para impressão
+- Tamanho: A4 (210x295mm)
+```
+
+### 📄 **Funcionalidades**
+
+#### Paginação Automática:
+- Detecção de conteúdo que excede uma página
+- Criação automática de páginas adicionais
+- Quebras de página inteligentes
+
+#### Conteúdo Incluído:
+- ✅ Nome do plano personalizado
+- ✅ Data de geração
+- ✅ Resumo nutricional completo (calorias, proteínas, carboidratos, gorduras)
+- ✅ Lista detalhada de todas as refeições
+- ✅ Informações nutricionais por alimento
+- ✅ Quantidades especificadas
+- ✅ Branding MetaFit
+
+### 🎯 **Vantagens da Nova Implementação**
+
+#### Antes (HTML):
+- ❌ Usuário precisava abrir HTML e imprimir manualmente
+- ❌ Dependia do navegador para formatação
+- ❌ Inconsistência visual entre dispositivos
+- ❌ Processo em duas etapas
+
+#### Agora (PDF Nativo):
+- ✅ Download direto do arquivo PDF
+- ✅ Formatação consistente e profissional
+- ✅ Pronto para impressão
+- ✅ Processo em uma etapa única
+- ✅ Compatibilidade universal
+
+### 🚀 **Resultado Final**
+- **Arquivo gerado**: `plano-alimentar-[nome-do-plano].pdf`
+- **Qualidade**: Alta resolução (scale: 2)
+- **Formato**: A4 padrão
+- **Toast de confirmação**: Feedback imediato ao usuário
+- **Tratamento de erros**: Mensagens informativas
+
+**Status**: ✅ Exportação PDF nativa implementada e funcional
+
+---
+
 ## 7.1. Otimizações de Layout Responsivo (27 de Junho, 2025)
 
 ### 🎯 **Objetivo**

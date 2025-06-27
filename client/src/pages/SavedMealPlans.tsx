@@ -70,125 +70,134 @@ export default function SavedMealPlans() {
   };
 
   // Função para exportar para PDF
-  const exportToPDF = (plan: SavedMealPlan) => {
-    // Criar conteúdo HTML para o PDF
-    const htmlContent = `
-      <!DOCTYPE html>
-      <html>
-        <head>
-          <title>Plano Alimentar - ${plan.name}</title>
-          <style>
-            body {
-              font-family: Arial, sans-serif;
-              margin: 20px;
-              line-height: 1.6;
-            }
-            .header {
-              text-align: center;
-              margin-bottom: 30px;
-            }
-            .macros {
-              display: grid;
-              grid-template-columns: repeat(4, 1fr);
-              gap: 15px;
-              margin-bottom: 30px;
-            }
-            .macro-card {
-              background: #f5f5f5;
-              padding: 15px;
-              border-radius: 8px;
-              text-align: center;
-            }
-            .meals {
-              margin-top: 30px;
-            }
-            .meal {
-              margin-bottom: 20px;
-              page-break-inside: avoid;
-            }
-            .meal-title {
-              font-size: 18px;
-              font-weight: bold;
-              margin-bottom: 10px;
-              color: #059669;
-            }
-            .food-item {
-              margin: 5px 0;
-              padding: 8px;
-              background: #f9f9f9;
-              border-left: 3px solid #059669;
-            }
-          </style>
-        </head>
-        <body>
-          <div class="header">
-            <h1>MetaFit - Plano Alimentar</h1>
-            <h2>${plan.name}</h2>
-            <p>Gerado em: ${new Date().toLocaleDateString("pt-BR")}</p>
+  const exportToPDF = async (plan: SavedMealPlan) => {
+    try {
+      const { jsPDF } = await import('jspdf');
+      const html2canvas = await import('html2canvas');
+
+      // Create a hidden div with the content to be converted to PDF
+      const printDiv = document.createElement('div');
+      printDiv.style.position = 'absolute';
+      printDiv.style.left = '-9999px';
+      printDiv.style.width = '800px';
+      printDiv.style.padding = '20px';
+      printDiv.style.backgroundColor = 'white';
+      printDiv.style.fontFamily = 'Arial, sans-serif';
+      printDiv.style.color = '#333';
+      printDiv.style.lineHeight = '1.6';
+
+      printDiv.innerHTML = `
+        <div style="text-align: center; margin-bottom: 30px; border-bottom: 2px solid #10b981; padding-bottom: 20px;">
+          <h1 style="color: #10b981; margin: 0 0 10px 0; font-size: 28px;">MetaFit - Plano Alimentar</h1>
+          <h2 style="margin: 0 0 10px 0; font-size: 22px;">${plan.name}</h2>
+          <p style="margin: 0; color: #6b7280; font-size: 14px;">Gerado em: ${new Date().toLocaleDateString('pt-BR')}</p>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin: 20px 0; background: #f8f9fa; padding: 20px; border-radius: 8px;">
+          <div style="text-align: center; padding: 10px;">
+            <h3 style="margin: 0; color: #10b981; font-size: 14px;">Calorias</h3>
+            <p style="margin: 5px 0 0 0; font-size: 18px; font-weight: bold;">${(plan.totalCalories || 0).toFixed(0)} kcal</p>
           </div>
-          
-          <div class="macros">
-            <div class="macro-card">
-              <h3>Calorias</h3>
-              <p>${(plan.totalCalories || 0).toFixed(0)} kcal</p>
-            </div>
-            <div class="macro-card">
-              <h3>Proteínas</h3>
-              <p>${(plan.totalProtein || 0).toFixed(1)}g</p>
-            </div>
-            <div class="macro-card">
-              <h3>Carboidratos</h3>
-              <p>${(plan.totalCarbs || 0).toFixed(1)}g</p>
-            </div>
-            <div class="macro-card">
-              <h3>Gorduras</h3>
-              <p>${(plan.totalFats || 0).toFixed(1)}g</p>
-            </div>
+          <div style="text-align: center; padding: 10px;">
+            <h3 style="margin: 0; color: #10b981; font-size: 14px;">Proteínas</h3>
+            <p style="margin: 5px 0 0 0; font-size: 18px; font-weight: bold;">${(plan.totalProtein || 0).toFixed(1)}g</p>
           </div>
-          
-          <div class="meals">
-            ${(plan.meals || []).map((meal: any, index: number) => `
-              <div class="meal">
-                <div class="meal-title">${meal.name || `Refeição ${index + 1}`}</div>
-                ${(meal.items || meal.foods || []).map((item: any) => {
-                  const food = item.food || item;
-                  const quantity = item.quantity || 100;
-                  const calories = Math.round((food.calories * quantity) / 100);
-                  const protein = ((food.protein || food.proteins || 0) * quantity / 100).toFixed(1);
-                  const carbs = ((food.carbs || food.carbohydrates || 0) * quantity / 100).toFixed(1);
-                  const fats = ((food.fats || 0) * quantity / 100).toFixed(1);
-                  
-                  return `
-                    <div class="food-item">
-                      <strong>${food.name || 'Alimento'}</strong> - ${quantity}g
-                      <br>
-                      Calorias: ${calories}kcal | 
-                      Proteínas: ${protein}g | 
-                      Carbs: ${carbs}g | 
-                      Gorduras: ${fats}g
-                    </div>
-                  `;
-                }).join("")}
+          <div style="text-align: center; padding: 10px;">
+            <h3 style="margin: 0; color: #10b981; font-size: 14px;">Carboidratos</h3>
+            <p style="margin: 5px 0 0 0; font-size: 18px; font-weight: bold;">${(plan.totalCarbs || 0).toFixed(1)}g</p>
+          </div>
+          <div style="text-align: center; padding: 10px;">
+            <h3 style="margin: 0; color: #10b981; font-size: 14px;">Gorduras</h3>
+            <p style="margin: 5px 0 0 0; font-size: 18px; font-weight: bold;">${(plan.totalFats || 0).toFixed(1)}g</p>
+          </div>
+        </div>
+        
+        <div style="margin-top: 30px;">
+          ${(plan.meals || []).map((meal: any, index: number) => `
+            <div style="margin-bottom: 25px; border: 1px solid #e5e7eb; border-radius: 8px; padding: 15px; page-break-inside: avoid;">
+              <div style="font-size: 18px; font-weight: bold; color: #10b981; margin-bottom: 10px; border-bottom: 1px solid #e5e7eb; padding-bottom: 5px;">
+                ${meal.name || `Refeição ${index + 1}`}
               </div>
-            `).join("")}
-          </div>
-        </body>
-      </html>
-    `;
+              ${(meal.items || meal.foods || []).map((item: any) => {
+                const food = item.food || item;
+                const quantity = item.quantity || 100;
+                const calories = Math.round((food.calories * quantity) / 100);
+                const protein = ((food.protein || food.proteins || 0) * quantity / 100).toFixed(1);
+                const carbs = ((food.carbs || food.carbohydrates || 0) * quantity / 100).toFixed(1);
+                const fats = ((food.fats || 0) * quantity / 100).toFixed(1);
+                
+                return `
+                  <div style="margin: 8px 0; padding: 8px; background: #f9fafb; border-radius: 4px; font-size: 14px; border-left: 3px solid #10b981;">
+                    <strong>${food.name || 'Alimento'}</strong> - ${quantity}g<br>
+                    Calorias: ${calories}kcal | Proteínas: ${protein}g | Carbs: ${carbs}g | Gorduras: ${fats}g
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          `).join("")}
+        </div>
+        
+        <div style="margin-top: 40px; text-align: center; font-size: 12px; color: #6b7280; border-top: 1px solid #e5e7eb; padding-top: 20px;">
+          <p style="margin: 5px 0;">Plano gerado pelo MetaFit - Sistema de Nutrição Personalizada</p>
+          <p style="margin: 5px 0;">Este plano foi criado com base em suas informações pessoais e objetivos.</p>
+        </div>
+      `;
 
-    // Criar blob e download
-    const blob = new Blob([htmlContent], { type: "text/html" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `plano-alimentar-${plan.name.replace(/[^a-zA-Z0-9]/g, "-")}.html`;
-    a.click();
-    URL.revokeObjectURL(url);
+      document.body.appendChild(printDiv);
 
-    toast({
-      title: "PDF exportado!",
-      description: "O arquivo HTML foi baixado. Abra em seu navegador e imprima como PDF.",
-    });
+      // Convert HTML to canvas
+      const canvas = await html2canvas.default(printDiv, {
+        scale: 2,
+        useCORS: true,
+        allowTaint: true,
+        backgroundColor: '#ffffff'
+      });
+
+      // Create PDF
+      const pdf = new jsPDF('p', 'mm', 'a4');
+      const imgWidth = 210; // A4 width in mm
+      const pageHeight = 295; // A4 height in mm
+      const imgHeight = (canvas.height * imgWidth) / canvas.width;
+      let heightLeft = imgHeight;
+
+      const imgData = canvas.toDataURL('image/png');
+      let position = 0;
+
+      // Add first page
+      pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+      heightLeft -= pageHeight;
+
+      // Add additional pages if needed
+      while (heightLeft >= 0) {
+        position = heightLeft - imgHeight;
+        pdf.addPage();
+        pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+        heightLeft -= pageHeight;
+      }
+
+      // Save the PDF
+      const fileName = `plano-alimentar-${plan.name.replace(/[^a-zA-Z0-9]/g, "-")}.pdf`;
+      pdf.save(fileName);
+
+      toast({
+        title: "PDF exportado com sucesso!",
+        description: `O arquivo ${fileName} foi baixado.`,
+      });
+
+    } catch (error) {
+      console.error('Erro ao gerar PDF:', error);
+      toast({
+        title: "Erro ao exportar PDF",
+        description: "Não foi possível gerar o arquivo PDF. Tente novamente.",
+        variant: "destructive",
+      });
+    } finally {
+      // Remove the temporary div if it exists
+      const tempDiv = document.querySelector('div[style*="position: absolute"][style*="left: -9999px"]');
+      if (tempDiv) {
+        document.body.removeChild(tempDiv);
+      }
+    }
   };
 
   // Função para deletar plano
