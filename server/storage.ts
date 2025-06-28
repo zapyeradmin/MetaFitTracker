@@ -552,7 +552,54 @@ export class DatabaseStorage implements IStorage {
       // Aplicar bônus de diversidade de sabor para proteínas
       let diversityBonus = 0;
       if (primaryMacro === 'proteins') {
-        diversityBonus = this.calculateFlavorDiversityBonusMethod(originalFood, candidate);
+        // Calcular bônus de diversidade baseado no tipo de proteína
+        const originalName = originalFood.name.toLowerCase();
+        const candidateName = candidate.name.toLowerCase();
+        
+        // Mapeamento de tipos de proteína
+        const proteinTypes = {
+          beef: ['bovina', 'boi', 'vaca', 'carne', 'patinho', 'alcatra', 'picanha', 'músculo'],
+          chicken: ['frango', 'galinha', 'ave', 'peito', 'coxa', 'asa'],
+          fish: ['peixe', 'salmão', 'tilápia', 'sardinha', 'atum', 'bacalhau', 'linguado'],
+          pork: ['suína', 'porco', 'presunto', 'bacon', 'costela'],
+          eggs: ['ovo', 'clara', 'gema'],
+          dairy: ['leite', 'queijo', 'iogurte', 'requeijão', 'cottage'],
+          supplements: ['whey', 'albumina', 'proteína', 'suplemento', 'isolado', 'concentrado']
+        };
+
+        // Identificar tipos
+        let originalType = 'other';
+        let candidateType = 'other';
+
+        for (const [type, keywords] of Object.entries(proteinTypes)) {
+          if (keywords.some(keyword => originalName.includes(keyword))) {
+            originalType = type;
+          }
+          if (keywords.some(keyword => candidateName.includes(keyword))) {
+            candidateType = type;
+          }
+        }
+
+        // Calcular bônus baseado na diversidade
+        if (originalType !== candidateType && originalType !== 'other' && candidateType !== 'other') {
+          // Priorizar certas transições específicas
+          if (originalType === 'beef' && (candidateType === 'chicken' || candidateType === 'fish')) {
+            diversityBonus = 0.3; // Bônus alto para carne → frango/peixe
+          } else if (originalType === 'eggs' && (candidateType === 'supplements' || candidateType === 'beef' || candidateType === 'chicken')) {
+            diversityBonus = 0.25; // Bônus alto para ovos → whey/carne
+          } else if (originalType === 'chicken' && candidateType === 'fish') {
+            diversityBonus = 0.2; // Bônus médio para frango → peixe
+          } else {
+            diversityBonus = 0.15; // Bônus padrão para outras mudanças de tipo
+          }
+        } else if (originalType === candidateType && originalType !== 'other') {
+          diversityBonus = 0.05; // Bônus menor para variações dentro do mesmo tipo
+        }
+
+        // Bônus extra para suplementos quando o original não é suplemento
+        if (originalType !== 'supplements' && candidateType === 'supplements') {
+          diversityBonus += 0.1;
+        }
       }
 
       // Pesos: Calorias são importantes, macros também, diversidade dá bônus
@@ -623,106 +670,7 @@ export class DatabaseStorage implements IStorage {
     return 'calories';
   }
 
-  // Método para buscar variedade de proteínas (diferentes sabores)
-  private async getProteinVarietyCandidatesMethod(originalFood: Food): Promise<Food[]> {
-    // Buscar em categorias de proteínas para diversidade de sabores
-    const proteinCategories = [
-      'Proteínas', 'Carne', 'Carnes', 'Aves', 'Frango', 
-      'Peixe', 'Peixes', 'Ovos', 'Laticínios', 'Leite',
-      'Queijo', 'Iogurte', 'Suplementos'
-    ];
 
-    let allCandidates: Food[] = [];
-    
-    for (const category of proteinCategories) {
-      try {
-        const categoryFoods = await this.getFoodsByCategory(category);
-        allCandidates.push(...categoryFoods);
-      } catch (error) {
-        // Continue se categoria não existir
-        continue;
-      }
-    }
-
-    // Também incluir busca por nomes que indicam proteínas
-    try {
-      const proteinNames = await db.select().from(foods).where(
-        sql`${foods.name} ILIKE '%whey%' OR 
-            ${foods.name} ILIKE '%albumina%' OR 
-            ${foods.name} ILIKE '%proteína%' OR
-            ${foods.proteins} > 15`
-      );
-      allCandidates.push(...proteinNames);
-    } catch (error) {
-      console.log('Erro ao buscar proteínas por nome:', error);
-    }
-
-    // Remover duplicatas baseado no ID
-    const uniqueCandidates = allCandidates.filter((food, index, self) => 
-      index === self.findIndex(f => f.id === food.id)
-    );
-
-    return uniqueCandidates;
-  }
-
-  // Método para calcular bônus de diversidade de sabor
-  private calculateFlavorDiversityBonusMethod(originalFood: Food, candidateFood: Food): number {
-    const originalName = originalFood.name.toLowerCase();
-    const candidateName = candidateFood.name.toLowerCase();
-    
-    // Mapeamento de tipos de proteína
-    const proteinTypes = {
-      beef: ['bovina', 'boi', 'vaca', 'carne', 'patinho', 'alcatra', 'picanha', 'músculo'],
-      chicken: ['frango', 'galinha', 'ave', 'peito', 'coxa', 'asa'],
-      fish: ['peixe', 'salmão', 'tilápia', 'sardinha', 'atum', 'bacalhau', 'linguado'],
-      pork: ['suína', 'porco', 'presunto', 'bacon', 'costela'],
-      eggs: ['ovo', 'clara', 'gema'],
-      dairy: ['leite', 'queijo', 'iogurte', 'requeijão', 'cottage'],
-      supplements: ['whey', 'albumina', 'proteína', 'suplemento', 'isolado', 'concentrado']
-    };
-
-    // Identificar tipo da proteína original
-    let originalType = 'other';
-    let candidateType = 'other';
-
-    for (const [type, keywords] of Object.entries(proteinTypes)) {
-      if (keywords.some(keyword => originalName.includes(keyword))) {
-        originalType = type;
-      }
-      if (keywords.some(keyword => candidateName.includes(keyword))) {
-        candidateType = type;
-      }
-    }
-
-    // Calcular bônus baseado na diversidade
-    let bonus = 0;
-
-    // Bônus máximo para mudança completa de tipo (ex: carne bovina → frango)
-    if (originalType !== candidateType && originalType !== 'other' && candidateType !== 'other') {
-      // Priorizar certas transições específicas
-      if (originalType === 'beef' && (candidateType === 'chicken' || candidateType === 'fish')) {
-        bonus = 0.3; // Bônus alto para carne → frango/peixe
-      } else if (originalType === 'eggs' && (candidateType === 'supplements' || candidateType === 'beef' || candidateType === 'chicken')) {
-        bonus = 0.25; // Bônus alto para ovos → whey/carne
-      } else if (originalType === 'chicken' && candidateType === 'fish') {
-        bonus = 0.2; // Bônus médio para frango → peixe
-      } else {
-        bonus = 0.15; // Bônus padrão para outras mudanças de tipo
-      }
-    }
-
-    // Bônus menor para variações dentro do mesmo tipo
-    else if (originalType === candidateType && originalType !== 'other') {
-      bonus = 0.05;
-    }
-
-    // Bônus extra para suplementos quando o original não é suplemento
-    if (originalType !== 'supplements' && candidateType === 'supplements') {
-      bonus += 0.1;
-    }
-
-    return bonus;
-  }
 
   // Saved meal plans operations
   async getUserSavedMealPlans(userId: string): Promise<SavedMealPlan[]> {
