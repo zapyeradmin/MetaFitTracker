@@ -1174,6 +1174,27 @@ VALUES ('Crepioca de Carne Moída, Sem Óleo', 'Proteínas', '100g', 313, 25.1, 
 - **Características**: Alto em proteína, sem glúten, baixo custo
 - **Disponibilidade**: ✅ Imediatamente disponível na página /nutrição
 
+---
+
+## 📦 **Terceiro Alimento Adicionado - 28/06/2025**
+
+### Crepioca de Sardinha, Sem Óleo (ID: 773)
+
+#### Dados Nutricionais:
+```sql
+INSERT INTO foods (name, category, portion, calories, proteins, carbohydrates, fats, fiber, sodium, relative_cost, tag, is_vegan, is_vegetarian, is_gluten_free) 
+VALUES ('Crepioca de Sardinha, Sem Óleo', 'Proteínas', '100g', 305, 22.1, 18.8, 16.5, 2.0, 50.0, 'Baixo', 'científico', false, false, true);
+```
+
+#### Verificação:
+- **Status**: ✅ Inserido com sucesso
+- **ID gerado**: 773
+- **Timestamp**: 2025-06-28 00:11:16
+- **Total de alimentos**: 520 (anteriormente 519)
+- **Categoria**: Proteínas
+- **Características**: Rico em ômega-3, sem glúten, baixo custo
+- **Disponibilidade**: ✅ Imediatamente disponível na página /nutrição
+
 #### Estrutura Final do Header:
 ```
 [Logo MetaFit AI - 60px height]

@@ -325,7 +325,9 @@ MetaFit is a comprehensive fitness and nutrition application that provides perso
 - June 28, 2025 - Resolvido problema de sincronização entre banco de dados e frontend - novos alimentos agora aparecem imediatamente
 - June 28, 2025 - **SEGUNDO ALIMENTO ADICIONADO**: Crepioca de Carne Moída, Sem Óleo (ID: 772)
 - June 28, 2025 - Categoria Proteínas: 313 kcal, 25.1g proteínas, 18.8g carboidratos, 16.6g gorduras
-- June 28, 2025 - Base de dados expandida para 519 alimentos científicos validados
+- June 28, 2025 - **TERCEIRO ALIMENTO ADICIONADO**: Crepioca de Sardinha, Sem Óleo (ID: 773)
+- June 28, 2025 - Categoria Proteínas: 305 kcal, 22.1g proteínas, 18.8g carboidratos, 16.5g gorduras
+- June 28, 2025 - Base de dados expandida para 520 alimentos científicos validados
 
 ## User Preferences
 
