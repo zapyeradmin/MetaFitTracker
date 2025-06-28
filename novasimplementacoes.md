@@ -1150,8 +1150,29 @@ VALUES ('Crepioca de Frango Desfiado, Sem Óleo', 'Proteínas', '100g', 299, 27.
 - **Problema identificado**: Endpoint `/api/foods` estava usando AIService (arquivo JSON) em vez do PostgreSQL
 - **Solução**: Modificado endpoint para usar `storage.getAllFoods()` diretamente do banco
 - **Mapeamento corrigido**: Campos transformados corretamente para compatibilidade frontend
-- **Status**: ✅ Endpoint agora conectado ao PostgreSQL com 518 alimentos
+- **Status**: ✅ Endpoint agora conectado ao PostgreSQL com 519 alimentos
 - **Resultado**: Crepioca de Frango Desfiado (ID 771) agora disponível na lista
+
+---
+
+## 📦 **Segundo Alimento Adicionado - 28/06/2025**
+
+### Crepioca de Carne Moída, Sem Óleo (ID: 772)
+
+#### Dados Nutricionais:
+```sql
+INSERT INTO foods (name, category, portion, calories, proteins, carbohydrates, fats, fiber, sodium, relative_cost, tag, is_vegan, is_vegetarian, is_gluten_free) 
+VALUES ('Crepioca de Carne Moída, Sem Óleo', 'Proteínas', '100g', 313, 25.1, 18.8, 16.6, 2.0, 50.0, 'Baixo', 'científico', false, false, true);
+```
+
+#### Verificação:
+- **Status**: ✅ Inserido com sucesso
+- **ID gerado**: 772
+- **Timestamp**: 2025-06-28 00:08:21
+- **Total de alimentos**: 519 (anteriormente 518)
+- **Categoria**: Proteínas
+- **Características**: Alto em proteína, sem glúten, baixo custo
+- **Disponibilidade**: ✅ Imediatamente disponível na página /nutrição
 
 #### Estrutura Final do Header:
 ```
