@@ -77,7 +77,6 @@ export default function MealPlans() {
   const [isSavePlanModalOpen, setIsSavePlanModalOpen] = useState(false);
   const [planName, setPlanName] = useState("");
   const [equivalents, setEquivalents] = useState<Record<string, FoodEquivalent[]>>({});
-  const [selectedEquivalents, setSelectedEquivalents] = useState<Record<string, number>>({});
 
 
 
@@ -756,60 +755,37 @@ export default function MealPlans() {
                           </div>
                           
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                            {foodEquivalents.map((equivalent, eqIndex) => {
-                              const isSelected = (selectedEquivalents[foodItemId] || 0) === eqIndex;
-                              
-                              return (
-                                <div 
-                                  key={eqIndex} 
-                                  className={`p-3 rounded-lg border-2 transition-all cursor-pointer ${
-                                    isSelected 
-                                      ? 'bg-emerald-600/20 border-emerald-500 shadow-emerald-500/20 shadow-lg' 
-                                      : 'bg-slate-700/30 border-slate-600/50 hover:border-emerald-500/50'
-                                  }`}
-                                  onClick={() => {
-                                    setSelectedEquivalents(prev => ({
-                                      ...prev,
-                                      [foodItemId]: eqIndex
-                                    }));
-                                  }}
-                                >
-                                  <div className="flex items-center justify-between mb-2">
-                                    <div className={`text-xs font-bold tracking-wider ${
-                                      isSelected ? 'text-emerald-300' : 'text-slate-400'
-                                    }`}>
-                                      {eqIndex === 0 ? '1ª OPÇÃO' : '2ª OPÇÃO'}
-                                    </div>
-                                    <div className={`w-3 h-3 rounded-full border-2 ${
-                                      isSelected 
-                                        ? 'bg-emerald-500 border-emerald-500' 
-                                        : 'border-slate-500'
-                                    }`} />
-                                  </div>
-                                  
-                                  <div className="text-sm text-slate-300">
-                                    <span className="font-semibold text-white">{equivalent.calculatedPortion}g</span>
-                                    {' '}de{' '}
-                                    <span className={isSelected ? 'text-emerald-200' : 'text-slate-200'}>
-                                      {equivalent.food.name}
-                                    </span>
-                                  </div>
-                                  
-                                  <div className="text-xs text-slate-400 mt-2">
-                                    {Math.round(equivalent.nutritionalComparison.calories.equivalent)} kcal |{' '}
-                                    P:{Math.round(equivalent.nutritionalComparison.proteins.equivalent)}g{' '}
-                                    C:{Math.round(equivalent.nutritionalComparison.carbohydrates.equivalent)}g{' '}
-                                    G:{Math.round(equivalent.nutritionalComparison.fats.equivalent)}g
-                                  </div>
-                                  
-                                  <div className={`text-xs mt-1 ${
-                                    isSelected ? 'text-emerald-400' : 'text-slate-500'
-                                  }`}>
-                                    Score: {equivalent.score.toFixed(2)}
+                            {foodEquivalents.map((equivalent, eqIndex) => (
+                              <div 
+                                key={eqIndex} 
+                                className="p-3 rounded-lg bg-slate-700/30 border border-slate-600/50"
+                              >
+                                <div className="mb-2">
+                                  <div className="text-xs font-bold tracking-wider text-emerald-300">
+                                    {eqIndex === 0 ? '1ª OPÇÃO' : '2ª OPÇÃO'}
                                   </div>
                                 </div>
-                              );
-                            })}
+                                
+                                <div className="text-sm text-slate-300">
+                                  <span className="font-semibold text-white">{equivalent.calculatedPortion}g</span>
+                                  {' '}de{' '}
+                                  <span className="text-emerald-200">
+                                    {equivalent.food.name}
+                                  </span>
+                                </div>
+                                
+                                <div className="text-xs text-slate-400 mt-2">
+                                  {Math.round(equivalent.nutritionalComparison.calories.equivalent)} kcal |{' '}
+                                  P:{Math.round(equivalent.nutritionalComparison.proteins.equivalent)}g{' '}
+                                  C:{Math.round(equivalent.nutritionalComparison.carbohydrates.equivalent)}g{' '}
+                                  G:{Math.round(equivalent.nutritionalComparison.fats.equivalent)}g
+                                </div>
+                                
+                                <div className="text-xs mt-1 text-emerald-400">
+                                  Score: {equivalent.score.toFixed(2)}
+                                </div>
+                              </div>
+                            ))}
                           </div>
                         </div>
                       )}
