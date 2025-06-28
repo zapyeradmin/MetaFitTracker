@@ -50,6 +50,18 @@ interface DailyTotals {
   fats: number;
 }
 
+interface FoodEquivalent {
+  food: Food;
+  calculatedPortion: number;
+  score: number;
+  nutritionalComparison: {
+    calories: { original: number; equivalent: number; diff: number };
+    proteins: { original: number; equivalent: number; diff: number };
+    carbohydrates: { original: number; equivalent: number; diff: number };
+    fats: { original: number; equivalent: number; diff: number };
+  };
+}
+
 export default function MealPlans() {
   const { toast } = useToast();
   const [mealPlan, setMealPlan] = useState<Meal[]>([]);
@@ -63,6 +75,7 @@ export default function MealPlans() {
   const [editingMealName, setEditingMealName] = useState("");
   const [isSavePlanModalOpen, setIsSavePlanModalOpen] = useState(false);
   const [planName, setPlanName] = useState("");
+  const [equivalents, setEquivalents] = useState<Record<string, FoodEquivalent[]>>({});
 
 
 
@@ -194,17 +207,49 @@ export default function MealPlans() {
   };
 
   // Adicionar alimento à refeição
-  const addFoodToMeal = (foodId: number, quantity: number) => {
+  const addFoodToMeal = async (foodId: number, quantity: number) => {
     if (mealToAddTo === null) return;
     
     const food = foods?.find(f => f.id === foodId);
     if (!food) return;
 
     const updatedPlan = [...mealPlan];
+    const itemIndex = updatedPlan[mealToAddTo].items.length; // Índice do novo item
     updatedPlan[mealToAddTo].items.push({ food, quantity });
     savePlan(updatedPlan);
     setIsModalOpen(false);
     setMealToAddTo(null);
+    
+    // Gerar ID único para este item (usando mesmo padrão da renderização)
+    const foodItemId = `${mealToAddTo}-${foodId}-${itemIndex}`;
+    
+    // Buscar equivalências para este alimento
+    try {
+      console.log(`Buscando equivalências para ${food.name} (${quantity}g)`);
+      
+      const response = await fetch('/api/foods/equivalents', {
+        method: 'POST',
+        headers: { 
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ foodId, quantity })
+      });
+
+      if (response.ok) {
+        const suggestions: FoodEquivalent[] = await response.json();
+        console.log(`Encontradas ${suggestions.length} sugestões para ${food.name}`);
+        
+        // Armazenar as sugestões no estado, associadas ao ID do item
+        setEquivalents(prev => ({ 
+          ...prev, 
+          [foodItemId]: suggestions 
+        }));
+      } else {
+        console.log('Nenhuma equivalência encontrada ou erro na requisição');
+      }
+    } catch (error) {
+      console.error('Erro ao buscar equivalências:', error);
+    }
     
     toast({
       title: "Alimento adicionado",
@@ -652,35 +697,70 @@ export default function MealPlans() {
             
             <div className="space-y-2">
               {meal.items.length > 0 ? (
-                meal.items.map((item, itemIndex) => (
-                  <div
-                    key={itemIndex}
-                    className="flex justify-between items-center p-2 bg-gray-800/50 rounded-md"
-                  >
-                    <div>
-                      <span className="font-semibold text-white">{item.food.name}</span>
-                      <span className="text-sm text-gray-400 ml-2">({item.quantity}g)</span>
-                    </div>
-                    <div className="flex items-center gap-3">
-                      <div className="text-right text-sm text-gray-300">
-                        <div>{Math.round(item.food.calories * item.quantity / 100)} kcal</div>
-                        <div className="text-xs">
-                          P:{Math.round(item.food.protein * item.quantity / 100)}g{' '}
-                          C:{Math.round(item.food.carbs * item.quantity / 100)}g{' '}
-                          G:{Math.round(item.food.fats * item.quantity / 100)}g
+                meal.items.map((item, itemIndex) => {
+                  // Gerar ID único para este item (baseado em informações disponíveis)
+                  const foodItemId = `${mealIndex}-${item.food.id}-${itemIndex}`;
+                  const foodEquivalents = equivalents[foodItemId] || [];
+                  
+                  return (
+                    <div key={itemIndex} className="space-y-3">
+                      {/* Item principal do alimento */}
+                      <div className="flex justify-between items-center p-2 bg-gray-800/50 rounded-md">
+                        <div>
+                          <span className="font-semibold text-white">{item.food.name}</span>
+                          <span className="text-sm text-gray-400 ml-2">({item.quantity}g)</span>
+                        </div>
+                        <div className="flex items-center gap-3">
+                          <div className="text-right text-sm text-gray-300">
+                            <div>{Math.round(item.food.calories * item.quantity / 100)} kcal</div>
+                            <div className="text-xs">
+                              P:{Math.round(item.food.protein * item.quantity / 100)}g{' '}
+                              C:{Math.round(item.food.carbs * item.quantity / 100)}g{' '}
+                              G:{Math.round(item.food.fats * item.quantity / 100)}g
+                            </div>
+                          </div>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => removeFoodFromMeal(mealIndex, itemIndex)}
+                            className="text-red-400 hover:text-red-300 hover:bg-red-500/10"
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </Button>
                         </div>
                       </div>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => removeFoodFromMeal(mealIndex, itemIndex)}
-                        className="text-red-400 hover:text-red-300 hover:bg-red-500/10"
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </Button>
+
+                      {/* Seção de Equivalências */}
+                      {foodEquivalents.length > 0 && (
+                        <div className="ml-4 p-3 bg-slate-800/50 border-l-2 border-emerald-500 rounded-r-lg">
+                          <div className="flex items-center gap-2 mb-2">
+                            <div className="h-4 w-4 text-emerald-400">
+                              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M4 12H20M20 12L16 8M20 12L16 16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                              </svg>
+                            </div>
+                            <h5 className="text-xs font-bold text-emerald-300 tracking-wider">SUGESTÕES DE TROCA</h5>
+                          </div>
+                          <div className="space-y-1">
+                            {foodEquivalents.map((equivalent, eqIndex) => (
+                              <div key={eqIndex} className="text-sm text-slate-300">
+                                <span className="font-semibold text-white">{equivalent.calculatedPortion}g</span>
+                                {' '}de{' '}
+                                <span className="text-emerald-200">{equivalent.food.name}</span>
+                                <div className="text-xs text-slate-400 mt-1">
+                                  {Math.round(equivalent.nutritionalComparison.calories.equivalent)} kcal |{' '}
+                                  P:{Math.round(equivalent.nutritionalComparison.proteins.equivalent)}g{' '}
+                                  C:{Math.round(equivalent.nutritionalComparison.carbohydrates.equivalent)}g{' '}
+                                  G:{Math.round(equivalent.nutritionalComparison.fats.equivalent)}g
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
                     </div>
-                  </div>
-                ))
+                  );
+                })
               ) : (
                 <div className="text-gray-500 italic text-center py-4">
                   Nenhum alimento adicionado
