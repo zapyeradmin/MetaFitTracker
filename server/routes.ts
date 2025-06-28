@@ -808,6 +808,37 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Food equivalences endpoint
+  app.post("/api/foods/equivalents", isAuthenticated, async (req: Request, res: Response) => {
+    try {
+      const { foodId, quantity } = req.body;
+
+      if (!foodId || !quantity) {
+        return res.status(400).json({ message: "foodId e quantity são obrigatórios." });
+      }
+
+      if (typeof foodId !== 'number' || typeof quantity !== 'number') {
+        return res.status(400).json({ message: "foodId e quantity devem ser números." });
+      }
+
+      if (foodId <= 0 || quantity <= 0) {
+        return res.status(400).json({ message: "foodId e quantity devem ser valores positivos." });
+      }
+
+      console.log(`Buscando equivalências para alimento ID: ${foodId}, quantidade: ${quantity}g`);
+
+      // Chamada da lógica de equivalência implementada no storage
+      const equivalents = await storage.getEquivalentFoods(foodId, quantity);
+
+      console.log(`Encontradas ${equivalents.length} equivalências para o alimento ${foodId}`);
+
+      res.json(equivalents);
+    } catch (error) {
+      console.error("Erro ao buscar equivalentes:", error);
+      res.status(500).json({ message: "Falha ao buscar alimentos equivalentes." });
+    }
+  });
+
   // Saved meal plans endpoints
   app.get("/api/saved-meal-plans", isAuthenticated, async (req: any, res: Response) => {
     try {

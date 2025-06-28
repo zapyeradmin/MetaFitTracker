@@ -225,5 +225,28 @@ export type InsertReminderSettings = z.infer<typeof insertReminderSettingsSchema
 export type ReminderSettings = typeof reminderSettings.$inferSelect;
 export type InsertFood = z.infer<typeof insertFoodSchema>;
 export type Food = typeof foods.$inferSelect;
+
+// Food Equivalence Types
+export interface FoodEquivalent {
+  food: Food;
+  calculatedPortion: number;
+  score: number;
+  nutritionalComparison: {
+    calories: { original: number; equivalent: number; diff: number };
+    proteins: { original: number; equivalent: number; diff: number };
+    carbohydrates: { original: number; equivalent: number; diff: number };
+    fats: { original: number; equivalent: number; diff: number };
+  };
+}
+
+export interface EquivalenceRequest {
+  foodId: number;
+  quantity: number;
+}
+
+export const equivalenceRequestSchema = z.object({
+  foodId: z.number().positive(),
+  quantity: z.number().positive(),
+});
 export type InsertSavedMealPlan = z.infer<typeof insertSavedMealPlanSchema>;
 export type SavedMealPlan = typeof savedMealPlans.$inferSelect;

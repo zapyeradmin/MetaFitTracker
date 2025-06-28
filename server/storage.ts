@@ -76,6 +76,17 @@ export interface IStorage {
   createFood(food: InsertFood): Promise<Food>;
   updateFood(id: number, food: Partial<InsertFood>): Promise<Food | undefined>;
   deleteFood(id: number): Promise<void>;
+  getEquivalentFoods(foodId: number, quantity: number): Promise<Array<{
+    food: Food;
+    calculatedPortion: number;
+    score: number;
+    nutritionalComparison: {
+      calories: { original: number; equivalent: number; diff: number };
+      proteins: { original: number; equivalent: number; diff: number };
+      carbohydrates: { original: number; equivalent: number; diff: number };
+      fats: { original: number; equivalent: number; diff: number };
+    };
+  }>>;
   
   // Saved meal plans operations
   getUserSavedMealPlans(userId: string): Promise<SavedMealPlan[]>;
@@ -412,6 +423,154 @@ export class DatabaseStorage implements IStorage {
 
   async deleteFood(id: number): Promise<void> {
     await db.delete(foods).where(eq(foods.id, id));
+  }
+
+  // Food equivalence logic implementation
+  async getEquivalentFoods(foodId: number, quantity: number): Promise<Array<{
+    food: Food;
+    calculatedPortion: number;
+    score: number;
+    nutritionalComparison: {
+      calories: { original: number; equivalent: number; diff: number };
+      proteins: { original: number; equivalent: number; diff: number };
+      carbohydrates: { original: number; equivalent: number; diff: number };
+      fats: { original: number; equivalent: number; diff: number };
+    };
+  }>> {
+    // Passo 1: Obter dados do alimento original
+    const originalFood = await this.getFoodById(foodId);
+    if (!originalFood) {
+      return [];
+    }
+
+    // Calcular valores alvo baseados na quantidade
+    const targetCalories = (originalFood.calories / 100) * quantity;
+    const targetProteins = (originalFood.proteins / 100) * quantity;
+    const targetCarbs = (originalFood.carbohydrates / 100) * quantity;
+    const targetFats = (originalFood.fats / 100) * quantity;
+
+    // Passo 2: Filtrar candidatos da mesma categoria (excluindo o original)
+    const candidates = await this.getFoodsByCategory(originalFood.category);
+    const filteredCandidates = candidates.filter(food => food.id !== originalFood.id);
+
+    const scoredCandidates: Array<{
+      food: Food;
+      calculatedPortion: number;
+      score: number;
+      nutritionalComparison: {
+        calories: { original: number; equivalent: number; diff: number };
+        proteins: { original: number; equivalent: number; diff: number };
+        carbohydrates: { original: number; equivalent: number; diff: number };
+        fats: { original: number; equivalent: number; diff: number };
+      };
+    }> = [];
+
+    for (const candidate of filteredCandidates) {
+      // Passo 3: Determinar macronutriente principal por categoria
+      let newPortion = 100;
+      const primaryMacro = this.getPrimaryMacroForCategory(originalFood.category);
+      let targetMacroValue: number;
+      let candidateMacroValuePer100g: number;
+
+      // Define os valores alvo baseado no macro principal
+      if (primaryMacro === 'proteins' && candidate.proteins > 0) {
+        targetMacroValue = targetProteins;
+        candidateMacroValuePer100g = candidate.proteins;
+      } else if (primaryMacro === 'carbohydrates' && candidate.carbohydrates > 0) {
+        targetMacroValue = targetCarbs;
+        candidateMacroValuePer100g = candidate.carbohydrates;
+      } else if (primaryMacro === 'fats' && candidate.fats > 0) {
+        targetMacroValue = targetFats;
+        candidateMacroValuePer100g = candidate.fats;
+      } else {
+        // Fallback para calorias
+        targetMacroValue = targetCalories;
+        candidateMacroValuePer100g = candidate.calories;
+      }
+
+      // Calcula a nova porção para equiparar o macro principal
+      if (candidateMacroValuePer100g > 0) {
+        newPortion = (targetMacroValue / candidateMacroValuePer100g) * 100;
+      }
+
+      // Passo 4: Calcular valores nutricionais com a nova porção
+      const newCalories = (candidate.calories / 100) * newPortion;
+      const newProteins = (candidate.proteins / 100) * newPortion;
+      const newCarbs = (candidate.carbohydrates / 100) * newPortion;
+      const newFats = (candidate.fats / 100) * newPortion;
+
+      // Passo 5: Calcular score de similaridade (menor é melhor)
+      const diffCalories = targetCalories > 0 ? Math.abs(newCalories - targetCalories) / targetCalories : 0;
+      const diffProteins = targetProteins > 0 ? Math.abs(newProteins - targetProteins) / targetProteins : 0;
+      const diffCarbs = targetCarbs > 0 ? Math.abs(newCarbs - targetCarbs) / targetCarbs : 0;
+      const diffFats = targetFats > 0 ? Math.abs(newFats - targetFats) / targetFats : 0;
+
+      // Pesos: Calorias são importantes, macros também
+      const score = (diffCalories * 0.4) + (diffProteins * 0.2) + (diffCarbs * 0.2) + (diffFats * 0.2);
+
+      // Filtrar apenas porções razoáveis (entre 10g e 500g)
+      if (newPortion >= 10 && newPortion <= 500 && !isNaN(score) && score < 2) {
+        scoredCandidates.push({
+          food: candidate,
+          calculatedPortion: Math.round(newPortion),
+          score: score,
+          nutritionalComparison: {
+            calories: { 
+              original: Math.round(targetCalories * 10) / 10, 
+              equivalent: Math.round(newCalories * 10) / 10, 
+              diff: Math.round(diffCalories * 1000) / 10 
+            },
+            proteins: { 
+              original: Math.round(targetProteins * 10) / 10, 
+              equivalent: Math.round(newProteins * 10) / 10, 
+              diff: Math.round(diffProteins * 1000) / 10 
+            },
+            carbohydrates: { 
+              original: Math.round(targetCarbs * 10) / 10, 
+              equivalent: Math.round(newCarbs * 10) / 10, 
+              diff: Math.round(diffCarbs * 1000) / 10 
+            },
+            fats: { 
+              original: Math.round(targetFats * 10) / 10, 
+              equivalent: Math.round(newFats * 10) / 10, 
+              diff: Math.round(diffFats * 1000) / 10 
+            },
+          },
+        });
+      }
+    }
+
+    // Passo 6: Retornar os 2 melhores candidatos
+    return scoredCandidates
+      .sort((a, b) => a.score - b.score)
+      .slice(0, 2);
+  }
+
+  // Método auxiliar para determinar macronutriente principal por categoria
+  private getPrimaryMacroForCategory(category: string): 'proteins' | 'carbohydrates' | 'fats' | 'calories' {
+    const lowerCategory = category.toLowerCase();
+    
+    // Categorias com foco em proteínas
+    if (lowerCategory.includes('proteína') || lowerCategory.includes('carne') || 
+        lowerCategory.includes('laticínio') || lowerCategory.includes('ovo')) {
+      return 'proteins';
+    }
+    
+    // Categorias com foco em carboidratos
+    if (lowerCategory.includes('carboidrato') || lowerCategory.includes('cereal') || 
+        lowerCategory.includes('grão') || lowerCategory.includes('raiz') || 
+        lowerCategory.includes('fruta') || lowerCategory.includes('açúcar')) {
+      return 'carbohydrates';
+    }
+    
+    // Categorias com foco em gorduras
+    if (lowerCategory.includes('gordura') || lowerCategory.includes('óleo') || 
+        lowerCategory.includes('oleaginosa') || lowerCategory.includes('semente')) {
+      return 'fats';
+    }
+    
+    // Fallback para calorias (verduras, bebidas, etc.)
+    return 'calories';
   }
 
   // Saved meal plans operations
