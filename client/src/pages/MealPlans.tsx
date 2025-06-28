@@ -73,10 +73,20 @@ export default function MealPlans() {
   });
 
   // Buscar lista de alimentos UNICAMP
-  const { data: foods } = useQuery<Food[]>({
+  const { data: foods, refetch: refetchFoods } = useQuery<Food[]>({
     queryKey: ["/api/foods"],
     retry: false,
   });
+
+  // Função para recarregar lista de alimentos
+  const handleRefreshFoods = () => {
+    queryClient.invalidateQueries({ queryKey: ["/api/foods"] });
+    refetchFoods();
+    toast({
+      title: "Lista atualizada",
+      description: "A lista de alimentos foi recarregada com sucesso.",
+    });
+  };
 
   // Calcular metas diárias baseadas na anamnesis
   const getDailyTargets = () => {
@@ -367,13 +377,22 @@ export default function MealPlans() {
             </p>
           </div>
           
-          <Button
-            onClick={addNewMeal}
-            className="bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-700 hover:to-emerald-800 text-white border-0 px-6 py-2 h-auto font-semibold shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
-          >
-            <Plus className="h-4 w-4 mr-2" />
-            Adicionar Refeição
-          </Button>
+          <div className="flex flex-col sm:flex-row gap-3">
+            <Button
+              onClick={handleRefreshFoods}
+              className="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white border-0 px-4 py-2 h-auto font-semibold shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+            >
+              <BookOpen className="h-4 w-4 mr-2" />
+              Atualizar Lista
+            </Button>
+            <Button
+              onClick={addNewMeal}
+              className="bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-700 hover:to-emerald-800 text-white border-0 px-6 py-2 h-auto font-semibold shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+            >
+              <Plus className="h-4 w-4 mr-2" />
+              Adicionar Refeição
+            </Button>
+          </div>
         </div>
       {/* Meta Diária */}
       <div className="bg-gray-800/70 backdrop-blur-xl border border-emerald-500/20 rounded-2xl p-6 hover:border-emerald-400/40 transition-all duration-300 hover:shadow-lg hover:shadow-emerald-500/10">

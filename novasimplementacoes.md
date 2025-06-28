@@ -1139,6 +1139,13 @@ VALUES ('Crepioca de Frango Desfiado, Sem Óleo', 'Proteínas', '100g', 299, 27.
 - **Timestamp**: 2025-06-27 23:57:24
 - **Total de alimentos**: 586 (anteriormente 585)
 
+#### Sistema de Atualização de Cache:
+- **Botão "Atualizar Lista"**: Adicionado no header da página /nutrição
+- **Função**: `handleRefreshFoods()` - invalida cache e recarrega dados
+- **Posição**: Header da página, ao lado do botão "Adicionar Refeição"
+- **Estilo**: Gradient azul, ícone BookOpen, hover effects
+- **Feedback**: Toast notification confirmando atualização
+
 #### Estrutura Final do Header:
 ```
 [Logo MetaFit AI - 60px height]
