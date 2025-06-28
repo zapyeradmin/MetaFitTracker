@@ -327,7 +327,9 @@ MetaFit is a comprehensive fitness and nutrition application that provides perso
 - June 28, 2025 - Categoria Proteínas: 313 kcal, 25.1g proteínas, 18.8g carboidratos, 16.6g gorduras
 - June 28, 2025 - **TERCEIRO ALIMENTO ADICIONADO**: Crepioca de Sardinha, Sem Óleo (ID: 773)
 - June 28, 2025 - Categoria Proteínas: 305 kcal, 22.1g proteínas, 18.8g carboidratos, 16.5g gorduras
-- June 28, 2025 - Base de dados expandida para 520 alimentos científicos validados
+- June 28, 2025 - **QUARTO ALIMENTO ADICIONADO**: Pipoca sem Óleo (ID: 774)
+- June 28, 2025 - Categoria Carboidratos: 377 kcal, 10.7g proteínas, 74.4g carboidratos, 4.3g gorduras
+- June 28, 2025 - Base de dados expandida para 521 alimentos científicos validados
 
 ## User Preferences
 

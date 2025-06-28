@@ -1195,6 +1195,27 @@ VALUES ('Crepioca de Sardinha, Sem Óleo', 'Proteínas', '100g', 305, 22.1, 18.8
 - **Características**: Rico em ômega-3, sem glúten, baixo custo
 - **Disponibilidade**: ✅ Imediatamente disponível na página /nutrição
 
+---
+
+## 📦 **Quarto Alimento Adicionado - 28/06/2025**
+
+### Pipoca sem Óleo (ID: 774)
+
+#### Dados Nutricionais:
+```sql
+INSERT INTO foods (name, category, portion, calories, proteins, carbohydrates, fats, fiber, sodium, relative_cost, tag, is_vegan, is_vegetarian, is_gluten_free) 
+VALUES ('Pipoca sem Óleo', 'Carboidratos', '100g', 377, 10.7, 74.4, 4.3, 15.0, 5.0, 'Baixo', 'científico', true, true, true);
+```
+
+#### Verificação:
+- **Status**: ✅ Inserido com sucesso
+- **ID gerado**: 774
+- **Timestamp**: 2025-06-28 01:13:11
+- **Total de alimentos**: 521 (anteriormente 520)
+- **Categoria**: Carboidratos
+- **Características**: Vegano, vegetariano, sem glúten, rico em fibras, baixo custo
+- **Disponibilidade**: ✅ Imediatamente disponível na página /nutrição
+
 #### Estrutura Final do Header:
 ```
 [Logo MetaFit AI - 60px height]
