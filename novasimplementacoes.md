@@ -1279,6 +1279,27 @@ VALUES ('Macaxeira, Cozida, Sem Óleo', 'Raiz', '100g', 125, 0.6, 30, 0.3, 3.5, 
 - **Características**: Vegano, vegetariano, sem glúten, rico em carboidratos, custo médio
 - **Disponibilidade**: ✅ Imediatamente disponível na página /nutrição
 
+---
+
+## 🐟 **Oitavo Alimento Adicionado - 28/06/2025**
+
+### Peixe Tilápia, Filé, Grelhado (ID: 778)
+
+#### Dados Nutricionais:
+```sql
+INSERT INTO foods (name, category, portion, calories, proteins, carbohydrates, fats, fiber, sodium, relative_cost, tag, is_vegan, is_vegetarian, is_gluten_free) 
+VALUES ('Peixe Tilápia, Filé, Grelhado', 'Carne', '100g', 128, 26.2, 0, 2.7, 0, 50.0, 'Alto', 'científico', false, false, true);
+```
+
+#### Verificação:
+- **Status**: ✅ Inserido com sucesso
+- **ID gerado**: 778
+- **Timestamp**: 2025-06-28 01:52:20
+- **Total de alimentos**: 525 (anteriormente 524)
+- **Categoria**: Carne
+- **Características**: Sem glúten, alto custo, rica em proteínas, zero carboidratos, baixa gordura
+- **Disponibilidade**: ✅ Imediatamente disponível na página /nutrição
+
 #### Estrutura Final do Header:
 ```
 [Logo MetaFit AI - 60px height]

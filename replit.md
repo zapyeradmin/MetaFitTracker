@@ -335,7 +335,9 @@ MetaFit is a comprehensive fitness and nutrition application that provides perso
 - June 28, 2025 - Categoria Carne: 192 kcal, 27.6g proteínas, 0g carboidratos, 8.8g gorduras
 - June 28, 2025 - **SÉTIMO ALIMENTO ADICIONADO**: Macaxeira, Cozida, Sem Óleo (ID: 777)
 - June 28, 2025 - Categoria Raiz: 125 kcal, 0.6g proteínas, 30g carboidratos, 0.3g gorduras
-- June 28, 2025 - Base de dados expandida para 524 alimentos científicos validados
+- June 28, 2025 - **OITAVO ALIMENTO ADICIONADO**: Peixe Tilápia, Filé, Grelhado (ID: 778)
+- June 28, 2025 - Categoria Carne: 128 kcal, 26.2g proteínas, 0g carboidratos, 2.7g gorduras
+- June 28, 2025 - Base de dados expandida para 525 alimentos científicos validados
 
 ## User Preferences
 
