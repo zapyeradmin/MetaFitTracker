@@ -1146,6 +1146,13 @@ VALUES ('Crepioca de Frango Desfiado, Sem Óleo', 'Proteínas', '100g', 299, 27.
 - **Estilo**: Gradient azul, ícone BookOpen, hover effects
 - **Feedback**: Toast notification confirmando atualização
 
+#### Correção da API de Alimentos:
+- **Problema identificado**: Endpoint `/api/foods` estava usando AIService (arquivo JSON) em vez do PostgreSQL
+- **Solução**: Modificado endpoint para usar `storage.getAllFoods()` diretamente do banco
+- **Mapeamento corrigido**: Campos transformados corretamente para compatibilidade frontend
+- **Status**: ✅ Endpoint agora conectado ao PostgreSQL com 518 alimentos
+- **Resultado**: Crepioca de Frango Desfiado (ID 771) agora disponível na lista
+
 #### Estrutura Final do Header:
 ```
 [Logo MetaFit AI - 60px height]

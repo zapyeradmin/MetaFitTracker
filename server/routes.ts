@@ -611,11 +611,45 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // List all foods
+  // List all foods from PostgreSQL database
   app.get('/api/foods', isAuthenticated, async (req: any, res) => {
     try {
-      const foods = await AIService.getAllFoods();
-      res.json(foods);
+      const { category, search } = req.query;
+      
+      let foods;
+      if (search) {
+        foods = await storage.searchFoods(search as string);
+      } else if (category) {
+        foods = await storage.getFoodsByCategory(category as string);
+      } else {
+        foods = await storage.getAllFoods();
+      }
+      
+      console.log(`Loaded ${foods.length} foods from database`);
+      
+      // Transform for frontend compatibility
+      const transformedFoods = foods.map(food => ({
+        id: food.id,
+        name: food.name,
+        category: food.category,
+        portion: food.portion,
+        calories: food.calories,
+        protein: food.proteins,
+        carbs: food.carbohydrates,
+        fats: food.fats,
+        fiber: food.fiber || 0,
+        sodium: food.sodium || 0,
+        is_vegan: food.isVegan,
+        is_vegetarian: food.isVegetarian,
+        is_gluten_free: food.isGlutenFree,
+        cost_relative: food.relativeCost,
+        density_score: 0, // Calculated on frontend if needed
+        allergens: [],
+        preparation_tip: null,
+        alternative_suggestion: null
+      }));
+      
+      res.json(transformedFoods);
     } catch (error) {
       console.error("Error fetching foods:", error);
       res.status(500).json({ message: "Failed to fetch foods" });

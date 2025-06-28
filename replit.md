@@ -320,7 +320,10 @@ MetaFit is a comprehensive fitness and nutrition application that provides perso
 - June 27, 2025 - Layout profissional com grid 3 colunas, bordas emerald e fallbacks para campos não preenchidos
 - June 27, 2025 - **NOVO ALIMENTO ADICIONADO**: Crepioca de Frango Desfiado, Sem Óleo (ID: 771)
 - June 27, 2025 - Categoria Proteínas: 299 kcal, 27.6g proteínas, 18.8g carboidratos, 12.4g gorduras
-- June 27, 2025 - Base de dados expandida para 586 alimentos científicos validados
+- June 27, 2025 - Base de dados expandida para 518 alimentos científicos validados
+- June 28, 2025 - **CORREÇÃO CRÍTICA API FOODS**: Corrigido endpoint /api/foods para usar PostgreSQL em vez de arquivo JSON
+- June 28, 2025 - Implementado botão "Atualizar Lista" na página de nutrição para invalidar cache React Query
+- June 28, 2025 - Resolvido problema de sincronização entre banco de dados e frontend - novos alimentos agora aparecem imediatamente
 
 ## User Preferences
 
