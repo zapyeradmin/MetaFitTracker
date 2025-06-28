@@ -1216,6 +1216,27 @@ VALUES ('Pipoca sem Óleo', 'Carboidratos', '100g', 377, 10.7, 74.4, 4.3, 15.0, 
 - **Características**: Vegano, vegetariano, sem glúten, rico em fibras, baixo custo
 - **Disponibilidade**: ✅ Imediatamente disponível na página /nutrição
 
+---
+
+## 📦 **Quinto Alimento Adicionado - 28/06/2025**
+
+### Semente de Abóbora (ID: 775)
+
+#### Dados Nutricionais:
+```sql
+INSERT INTO foods (name, category, portion, calories, proteins, carbohydrates, fats, fiber, sodium, relative_cost, tag, is_vegan, is_vegetarian, is_gluten_free) 
+VALUES ('Semente de Abóbora', 'Sementes', '20g', 114, 5.8, 2.2, 9.3, 1.1, 5.0, 'Baixo', 'científico', true, true, true);
+```
+
+#### Verificação:
+- **Status**: ✅ Inserido com sucesso
+- **ID gerado**: 775
+- **Timestamp**: 2025-06-28 01:16:19
+- **Total de alimentos**: 522 (anteriormente 521)
+- **Categoria**: Sementes (nova categoria)
+- **Características**: Vegano, vegetariano, sem glúten, rico em gorduras boas, baixo custo
+- **Disponibilidade**: ✅ Imediatamente disponível na página /nutrição
+
 #### Estrutura Final do Header:
 ```
 [Logo MetaFit AI - 60px height]
