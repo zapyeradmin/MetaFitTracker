@@ -260,8 +260,75 @@ export default function MealPlans() {
   // Remover alimento da refeição
   const removeFoodFromMeal = (mealIndex: number, itemIndex: number) => {
     const updatedPlan = [...mealPlan];
+    
+    // Remover equivalências associadas ao item removido
+    const foodItemId = `${mealIndex}-${updatedPlan[mealIndex].items[itemIndex].food.id}-${itemIndex}`;
+    setEquivalents(prev => {
+      const updated = { ...prev };
+      delete updated[foodItemId];
+      return updated;
+    });
+    
     updatedPlan[mealIndex].items.splice(itemIndex, 1);
     savePlan(updatedPlan);
+  };
+
+  // Substituir alimento por equivalente
+  const replaceWithEquivalent = async (mealIndex: number, itemIndex: number, equivalent: FoodEquivalent) => {
+    const updatedPlan = [...mealPlan];
+    const originalItem = updatedPlan[mealIndex].items[itemIndex];
+    
+    // Substituir o alimento pela equivalência com a porção calculada
+    updatedPlan[mealIndex].items[itemIndex] = {
+      food: equivalent.food,
+      quantity: equivalent.calculatedPortion
+    };
+    
+    savePlan(updatedPlan);
+    
+    // Remover equivalências antigas e gerar ID para o novo item
+    const oldFoodItemId = `${mealIndex}-${originalItem.food.id}-${itemIndex}`;
+    const newFoodItemId = `${mealIndex}-${equivalent.food.id}-${itemIndex}`;
+    
+    setEquivalents(prev => {
+      const updated = { ...prev };
+      delete updated[oldFoodItemId];
+      return updated;
+    });
+    
+    // Buscar novas equivalências para o alimento substituído
+    try {
+      console.log(`Buscando novas equivalências para ${equivalent.food.name} (${equivalent.calculatedPortion}g)`);
+      
+      const response = await fetch('/api/foods/equivalents', {
+        method: 'POST',
+        headers: { 
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ 
+          foodId: equivalent.food.id, 
+          quantity: equivalent.calculatedPortion 
+        })
+      });
+
+      if (response.ok) {
+        const newSuggestions: FoodEquivalent[] = await response.json();
+        console.log(`Encontradas ${newSuggestions.length} novas sugestões para ${equivalent.food.name}`);
+        
+        // Armazenar as novas sugestões
+        setEquivalents(prev => ({ 
+          ...prev, 
+          [newFoodItemId]: newSuggestions 
+        }));
+      }
+    } catch (error) {
+      console.error('Erro ao buscar novas equivalências:', error);
+    }
+    
+    toast({
+      title: "Alimento substituído",
+      description: `${originalItem.food.name} foi substituído por ${equivalent.food.name}`,
+    });
   };
 
   // Marcar refeição como completa
@@ -741,18 +808,35 @@ export default function MealPlans() {
                             </div>
                             <h5 className="text-xs font-bold text-emerald-300 tracking-wider">SUGESTÕES DE TROCA</h5>
                           </div>
-                          <div className="space-y-1">
+                          <div className="space-y-2">
                             {foodEquivalents.map((equivalent, eqIndex) => (
-                              <div key={eqIndex} className="text-sm text-slate-300">
-                                <span className="font-semibold text-white">{equivalent.calculatedPortion}g</span>
-                                {' '}de{' '}
-                                <span className="text-emerald-200">{equivalent.food.name}</span>
-                                <div className="text-xs text-slate-400 mt-1">
-                                  {Math.round(equivalent.nutritionalComparison.calories.equivalent)} kcal |{' '}
-                                  P:{Math.round(equivalent.nutritionalComparison.proteins.equivalent)}g{' '}
-                                  C:{Math.round(equivalent.nutritionalComparison.carbohydrates.equivalent)}g{' '}
-                                  G:{Math.round(equivalent.nutritionalComparison.fats.equivalent)}g
+                              <div key={eqIndex} className="flex items-center justify-between p-2 bg-slate-700/30 rounded-lg hover:bg-slate-700/50 transition-colors">
+                                <div className="flex-1">
+                                  <div className="text-sm text-slate-300">
+                                    <span className="font-semibold text-white">{equivalent.calculatedPortion}g</span>
+                                    {' '}de{' '}
+                                    <span className="text-emerald-200">{equivalent.food.name}</span>
+                                  </div>
+                                  <div className="text-xs text-slate-400 mt-1">
+                                    {Math.round(equivalent.nutritionalComparison.calories.equivalent)} kcal |{' '}
+                                    P:{Math.round(equivalent.nutritionalComparison.proteins.equivalent)}g{' '}
+                                    C:{Math.round(equivalent.nutritionalComparison.carbohydrates.equivalent)}g{' '}
+                                    G:{Math.round(equivalent.nutritionalComparison.fats.equivalent)}g
+                                  </div>
+                                  <div className="text-xs text-emerald-400 mt-1">
+                                    {eqIndex === 0 ? '1ª opção' : '2ª opção'} • Score: {equivalent.score.toFixed(2)}
+                                  </div>
                                 </div>
+                                <Button
+                                  size="sm"
+                                  onClick={() => replaceWithEquivalent(mealIndex, itemIndex, equivalent)}
+                                  className="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1 text-xs rounded-md transition-colors"
+                                >
+                                  <svg className="h-3 w-3 mr-1" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M4 12H20M20 12L16 8M20 12L16 16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                                  </svg>
+                                  Trocar
+                                </Button>
                               </div>
                             ))}
                           </div>
