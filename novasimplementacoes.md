@@ -1258,6 +1258,27 @@ VALUES ('Carne Bovina, Músculo, Moido, Sem Óleo', 'Carne', '100g', 192, 27.6, 
 - **Características**: Sem glúten, alto custo, rica em proteínas, zero carboidratos
 - **Disponibilidade**: ✅ Imediatamente disponível na página /nutrição
 
+---
+
+## 🥔 **Sétimo Alimento Adicionado - 28/06/2025**
+
+### Macaxeira, Cozida, Sem Óleo (ID: 777)
+
+#### Dados Nutricionais:
+```sql
+INSERT INTO foods (name, category, portion, calories, proteins, carbohydrates, fats, fiber, sodium, relative_cost, tag, is_vegan, is_vegetarian, is_gluten_free) 
+VALUES ('Macaxeira, Cozida, Sem Óleo', 'Raiz', '100g', 125, 0.6, 30, 0.3, 3.5, 2.0, 'Médio', 'científico', true, true, true);
+```
+
+#### Verificação:
+- **Status**: ✅ Inserido com sucesso
+- **ID gerado**: 777
+- **Timestamp**: 2025-06-28 01:38:34
+- **Total de alimentos**: 524 (anteriormente 523)
+- **Categoria**: Raiz (nova categoria)
+- **Características**: Vegano, vegetariano, sem glúten, rico em carboidratos, custo médio
+- **Disponibilidade**: ✅ Imediatamente disponível na página /nutrição
+
 #### Estrutura Final do Header:
 ```
 [Logo MetaFit AI - 60px height]
