@@ -331,7 +331,9 @@ MetaFit is a comprehensive fitness and nutrition application that provides perso
 - June 28, 2025 - Categoria Carboidratos: 377 kcal, 10.7g proteínas, 74.4g carboidratos, 4.3g gorduras
 - June 28, 2025 - **QUINTO ALIMENTO ADICIONADO**: Semente de Abóbora (ID: 775)
 - June 28, 2025 - Categoria Sementes: 114 kcal, 5.8g proteínas, 2.2g carboidratos, 9.3g gorduras (porção 20g)
-- June 28, 2025 - Base de dados expandida para 522 alimentos científicos validados
+- June 28, 2025 - **SEXTO ALIMENTO ADICIONADO**: Carne Bovina, Músculo, Moido, Sem Óleo (ID: 776)
+- June 28, 2025 - Categoria Carne: 192 kcal, 27.6g proteínas, 0g carboidratos, 8.8g gorduras
+- June 28, 2025 - Base de dados expandida para 523 alimentos científicos validados
 
 ## User Preferences
 

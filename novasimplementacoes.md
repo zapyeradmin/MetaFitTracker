@@ -1237,6 +1237,27 @@ VALUES ('Semente de Abóbora', 'Sementes', '20g', 114, 5.8, 2.2, 9.3, 1.1, 5.0, 
 - **Características**: Vegano, vegetariano, sem glúten, rico em gorduras boas, baixo custo
 - **Disponibilidade**: ✅ Imediatamente disponível na página /nutrição
 
+---
+
+## 🥩 **Sexto Alimento Adicionado - 28/06/2025**
+
+### Carne Bovina, Músculo, Moido, Sem Óleo (ID: 776)
+
+#### Dados Nutricionais:
+```sql
+INSERT INTO foods (name, category, portion, calories, proteins, carbohydrates, fats, fiber, sodium, relative_cost, tag, is_vegan, is_vegetarian, is_gluten_free) 
+VALUES ('Carne Bovina, Músculo, Moido, Sem Óleo', 'Carne', '100g', 192, 27.6, 0, 8.8, 0, 60.0, 'Alto', 'científico', false, false, true);
+```
+
+#### Verificação:
+- **Status**: ✅ Inserido com sucesso
+- **ID gerado**: 776
+- **Timestamp**: 2025-06-28 01:33:31
+- **Total de alimentos**: 523 (anteriormente 522)
+- **Categoria**: Carne
+- **Características**: Sem glúten, alto custo, rica em proteínas, zero carboidratos
+- **Disponibilidade**: ✅ Imediatamente disponível na página /nutrição
+
 #### Estrutura Final do Header:
 ```
 [Logo MetaFit AI - 60px height]
