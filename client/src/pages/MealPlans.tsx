@@ -9,6 +9,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Checkbox } from "@/components/ui/checkbox";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { calculateTMB, calculateGET, calculateDailyCalories, calculateMacronutrients, calculateAge } from "@/lib/calculations";
 
 interface Food {
@@ -76,6 +77,7 @@ export default function MealPlans() {
   const [isSavePlanModalOpen, setIsSavePlanModalOpen] = useState(false);
   const [planName, setPlanName] = useState("");
   const [equivalents, setEquivalents] = useState<Record<string, FoodEquivalent[]>>({});
+  const [selectedEquivalents, setSelectedEquivalents] = useState<Record<string, number>>({});
 
 
 
@@ -273,63 +275,7 @@ export default function MealPlans() {
     savePlan(updatedPlan);
   };
 
-  // Substituir alimento por equivalente
-  const replaceWithEquivalent = async (mealIndex: number, itemIndex: number, equivalent: FoodEquivalent) => {
-    const updatedPlan = [...mealPlan];
-    const originalItem = updatedPlan[mealIndex].items[itemIndex];
-    
-    // Substituir o alimento pela equivalência com a porção calculada
-    updatedPlan[mealIndex].items[itemIndex] = {
-      food: equivalent.food,
-      quantity: equivalent.calculatedPortion
-    };
-    
-    savePlan(updatedPlan);
-    
-    // Remover equivalências antigas e gerar ID para o novo item
-    const oldFoodItemId = `${mealIndex}-${originalItem.food.id}-${itemIndex}`;
-    const newFoodItemId = `${mealIndex}-${equivalent.food.id}-${itemIndex}`;
-    
-    setEquivalents(prev => {
-      const updated = { ...prev };
-      delete updated[oldFoodItemId];
-      return updated;
-    });
-    
-    // Buscar novas equivalências para o alimento substituído
-    try {
-      console.log(`Buscando novas equivalências para ${equivalent.food.name} (${equivalent.calculatedPortion}g)`);
-      
-      const response = await fetch('/api/foods/equivalents', {
-        method: 'POST',
-        headers: { 
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({ 
-          foodId: equivalent.food.id, 
-          quantity: equivalent.calculatedPortion 
-        })
-      });
 
-      if (response.ok) {
-        const newSuggestions: FoodEquivalent[] = await response.json();
-        console.log(`Encontradas ${newSuggestions.length} novas sugestões para ${equivalent.food.name}`);
-        
-        // Armazenar as novas sugestões
-        setEquivalents(prev => ({ 
-          ...prev, 
-          [newFoodItemId]: newSuggestions 
-        }));
-      }
-    } catch (error) {
-      console.error('Erro ao buscar novas equivalências:', error);
-    }
-    
-    toast({
-      title: "Alimento substituído",
-      description: `${originalItem.food.name} foi substituído por ${equivalent.food.name}`,
-    });
-  };
 
   // Marcar refeição como completa
   const toggleMealCompletion = (mealIndex: number) => {
@@ -800,46 +746,64 @@ export default function MealPlans() {
                       {/* Seção de Equivalências */}
                       {foodEquivalents.length > 0 && (
                         <div className="ml-4 p-3 bg-slate-800/50 border-l-2 border-emerald-500 rounded-r-lg">
-                          <div className="flex items-center gap-2 mb-2">
-                            <div className="h-4 w-4 text-emerald-400">
-                              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M4 12H20M20 12L16 8M20 12L16 16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                              </svg>
-                            </div>
-                            <h5 className="text-xs font-bold text-emerald-300 tracking-wider">SUGESTÕES DE TROCA</h5>
-                          </div>
-                          <div className="space-y-2">
-                            {foodEquivalents.map((equivalent, eqIndex) => (
-                              <div key={eqIndex} className="flex items-center justify-between p-2 bg-slate-700/30 rounded-lg hover:bg-slate-700/50 transition-colors">
-                                <div className="flex-1">
-                                  <div className="text-sm text-slate-300">
-                                    <span className="font-semibold text-white">{equivalent.calculatedPortion}g</span>
-                                    {' '}de{' '}
-                                    <span className="text-emerald-200">{equivalent.food.name}</span>
-                                  </div>
-                                  <div className="text-xs text-slate-400 mt-1">
-                                    {Math.round(equivalent.nutritionalComparison.calories.equivalent)} kcal |{' '}
-                                    P:{Math.round(equivalent.nutritionalComparison.proteins.equivalent)}g{' '}
-                                    C:{Math.round(equivalent.nutritionalComparison.carbohydrates.equivalent)}g{' '}
-                                    G:{Math.round(equivalent.nutritionalComparison.fats.equivalent)}g
-                                  </div>
-                                  <div className="text-xs text-emerald-400 mt-1">
-                                    {eqIndex === 0 ? '1ª opção' : '2ª opção'} • Score: {equivalent.score.toFixed(2)}
-                                  </div>
-                                </div>
-                                <Button
-                                  size="sm"
-                                  onClick={() => replaceWithEquivalent(mealIndex, itemIndex, equivalent)}
-                                  className="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1 text-xs rounded-md transition-colors"
-                                >
-                                  <svg className="h-3 w-3 mr-1" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M4 12H20M20 12L16 8M20 12L16 16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                                  </svg>
-                                  Trocar
-                                </Button>
+                          <div className="flex items-center justify-between mb-3">
+                            <div className="flex items-center gap-2">
+                              <div className="h-4 w-4 text-emerald-400">
+                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                  <path d="M4 12H20M20 12L16 8M20 12L16 16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                                </svg>
                               </div>
-                            ))}
+                              <h5 className="text-xs font-bold text-emerald-300 tracking-wider">SUGESTÕES DE TROCA</h5>
+                            </div>
+                            <Select
+                              value={selectedEquivalents[foodItemId]?.toString() || "0"}
+                              onValueChange={(value) => {
+                                const newIndex = parseInt(value);
+                                setSelectedEquivalents(prev => ({
+                                  ...prev,
+                                  [foodItemId]: newIndex
+                                }));
+                              }}
+                            >
+                              <SelectTrigger className="w-32 h-7 bg-emerald-600/20 border-emerald-500/30 text-emerald-300 text-xs">
+                                <SelectValue />
+                              </SelectTrigger>
+                              <SelectContent className="bg-slate-800 border-emerald-500/30">
+                                <SelectItem value="0" className="text-emerald-300 focus:bg-emerald-600/20 focus:text-emerald-200">
+                                  1ª opção
+                                </SelectItem>
+                                <SelectItem value="1" className="text-emerald-300 focus:bg-emerald-600/20 focus:text-emerald-200">
+                                  2ª opção
+                                </SelectItem>
+                              </SelectContent>
+                            </Select>
                           </div>
+                          
+                          {(() => {
+                            const selectedIndex = selectedEquivalents[foodItemId] || 0;
+                            const selectedEquivalent = foodEquivalents[selectedIndex];
+                            
+                            if (!selectedEquivalent) return null;
+                            
+                            return (
+                              <div className="p-3 bg-slate-700/30 rounded-lg">
+                                <div className="text-sm text-slate-300">
+                                  <span className="font-semibold text-white">{selectedEquivalent.calculatedPortion}g</span>
+                                  {' '}de{' '}
+                                  <span className="text-emerald-200">{selectedEquivalent.food.name}</span>
+                                </div>
+                                <div className="text-xs text-slate-400 mt-1">
+                                  {Math.round(selectedEquivalent.nutritionalComparison.calories.equivalent)} kcal |{' '}
+                                  P:{Math.round(selectedEquivalent.nutritionalComparison.proteins.equivalent)}g{' '}
+                                  C:{Math.round(selectedEquivalent.nutritionalComparison.carbohydrates.equivalent)}g{' '}
+                                  G:{Math.round(selectedEquivalent.nutritionalComparison.fats.equivalent)}g
+                                </div>
+                                <div className="text-xs text-emerald-400 mt-1">
+                                  {selectedIndex === 0 ? '1ª opção' : '2ª opção'} • Score: {selectedEquivalent.score.toFixed(2)}
+                                </div>
+                              </div>
+                            );
+                          })()}
                         </div>
                       )}
                     </div>
