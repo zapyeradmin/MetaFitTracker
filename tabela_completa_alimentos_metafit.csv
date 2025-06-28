@@ -1,0 +1,586 @@
+ID,Nome do Alimento,Categoria,Porção,Calorias (kcal),Proteínas (g),Carboidratos (g),Gorduras (g),Fibras (g),Sódio (mg),Custo Relativo,Origem dos Dados,Vegano,Vegetariano,Sem Glúten
+835,"Açúcar, refinado, granulado",Açúcares e produtos de confeitaria,100g,387,0,99.9,0,1,10,Baixo,científico,Não,Sim,Não
+837,"Biscoito, doce, recheado, chocolate",Açúcares e produtos de confeitaria,100g,472,6.1,69.8,18.2,1,10,Médio,científico,Não,Sim,Não
+838,"Chocolate, ao leite",Açúcares e produtos de confeitaria,100g,534,7.3,59.5,29.7,3,79,Alto,científico,Não,Sim,Não
+836,"Mel, abelha, flores silvestres",Açúcares e produtos de confeitaria,100g,309,0.4,75.1,0,1,10,Alto,científico,Não,Sim,Não
+720,"Bebida isotônica, sabores variados",Bebidas,100g,26,0,6.4,0,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+721,"Café, infusão 10%",Bebidas,100g,9,0.7,1.5,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+722,"Cana, aguardente",Bebidas,100g,216,0,0,0,2,50,Médio,"Vegano, Sem Glúten",Não,Sim,Não
+723,"Cana, caldo de",Bebidas,100g,65,0,18.2,0,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+724,"Cerveja, pilsen",Bebidas,100g,41,0.6,3.3,0,2,50,Baixo,Vegano,Não,Sim,Não
+725,"Chá, erva-doce, infusão 5%",Bebidas,100g,1,0,0.4,0,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+726,"Chá, mate, infusão 5%",Bebidas,100g,3,0,0.6,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+727,"Chá, preto, infusão 5%",Bebidas,100g,2,0,0.6,0,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+728,"Coco, água de",Bebidas,100g,22,0,5.3,0,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+730,"Refrigerante, tipo cola",Bebidas,100g,34,0,8.7,0,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+731,"Refrigerante, tipo guaraná",Bebidas,100g,39,0,10,0,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+732,"Refrigerante, tipo laranja",Bebidas,100g,46,0,11.8,0,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+733,"Refrigerante, tipo limão",Bebidas,100g,40,0,10.3,0,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+729,"Refrigerante, tipo água tônica",Bebidas,100g,31,0,8,0,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+254,"Arroz, integral, cozido",Carboidratos,100g,124,2.6,25.8,1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+255,"Arroz, integral, cru",Carboidratos,100g,360,7.3,77.5,1.9,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+256,"Arroz, tipo 1, cozido",Carboidratos,100g,128,2.5,28.1,0.2,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+257,"Arroz, tipo 1, cru",Carboidratos,100g,358,7.2,78.8,0.3,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+258,"Arroz, tipo 2, cozido",Carboidratos,100g,130,2.6,28.2,0.4,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+259,"Arroz, tipo 2, cru",Carboidratos,100g,358,7.2,78.9,0.3,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+260,"Aveia, flocos, crua",Carboidratos,100g,394,13.9,66.6,8.5,2,50,Médio,"Vegano, Sem Glúten",Não,Sim,Não
+261,"Biscoito, doce, maisena",Carboidratos,100g,443,8.1,75.2,12,2,50,Baixo,Vegetariano,Não,Sim,Não
+262,"Biscoito, doce, recheado com chocolate",Carboidratos,100g,472,6.4,70.5,19.6,2,50,Médio,Vegetariano,Não,Sim,Não
+263,"Biscoito, doce, recheado com morango",Carboidratos,100g,471,5.7,71,19.6,2,50,Médio,Vegetariano,Não,Sim,Não
+264,"Biscoito, doce, wafer, recheado de chocolate",Carboidratos,100g,502,5.6,67.5,24.7,2,50,Médio,Vegetariano,Não,Sim,Não
+265,"Biscoito, doce, wafer, recheado de morango",Carboidratos,100g,513,4.5,67.4,26.4,2,50,Médio,Vegetariano,Não,Sim,Não
+352,"Biscoito, polvilho doce",Carboidratos,100g,438,1.3,80.5,12.2,2,50,Baixo,Vegetariano,Não,Sim,Não
+266,"Biscoito, salgado, cream cracker",Carboidratos,100g,432,10.1,68.7,14.4,2,50,Baixo,Vegetariano,Não,Sim,Não
+267,"Bolo, mistura para",Carboidratos,100g,419,6.2,84.7,6.1,2,50,Médio,Vegetariano,Não,Sim,Não
+268,"Bolo, pronto, aipim",Carboidratos,100g,324,4.4,47.9,12.7,2,50,Médio,Vegetariano,Não,Sim,Não
+269,"Bolo, pronto, chocolate",Carboidratos,100g,410,6.2,54.7,18.5,2,50,Médio,Vegetariano,Não,Sim,Não
+270,"Bolo, pronto, coco",Carboidratos,100g,333,5.7,52.3,11.3,2,50,Médio,Vegetariano,Não,Sim,Não
+271,"Bolo, pronto, milho",Carboidratos,100g,311,4.8,45.1,12.4,2,50,Médio,Vegetariano,Não,Sim,Não
+272,"Canjica, branca, crua",Carboidratos,100g,358,7.2,78.1,1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+273,"Canjica, com leite integral",Carboidratos,100g,112,2.4,23.6,1.2,2,50,Baixo,Vegetariano,Não,Sim,Não
+274,"Cereais, milho, flocos, com sal",Carboidratos,100g,370,7.3,80.8,1.6,2,50,Médio,"Vegano, Sem Glúten",Não,Sim,Não
+275,"Cereais, milho, flocos, sem sal",Carboidratos,100g,363,6.9,80.4,1.2,2,50,Médio,"Vegano, Sem Glúten",Não,Sim,Não
+276,"Cereais, mingau, milho, infantil",Carboidratos,100g,394,6.4,87.3,1.1,2,50,Médio,"Vegano, Sem Glúten",Não,Sim,Não
+277,"Cereais, mistura para vitamina, trigo, cevada e aveia",Carboidratos,100g,381,8.9,81.6,2.1,2,50,Médio,Vegano,Não,Sim,Não
+278,"Cereal matinal, milho",Carboidratos,100g,365,7.2,83.8,1,2,50,Médio,"Vegano, Sem Glúten",Não,Sim,Não
+779,"Cereal matinal, milho, acar",Carboidratos,100g,377,4.7,88.8,0.7,2,50,Mdio,"Vegano, Sem Glten",Sim,Sim,Sim
+279,"Cereal matinal, milho, açúcar",Carboidratos,100g,377,4.7,88.8,0.7,2,50,Médio,"Vegano, Sem Glúten",Não,Sim,Não
+780,"Creme de arroz, p",Carboidratos,100g,386,7,83.9,1.2,2,50,Baixo,"Vegano, Sem Glten",Sim,Sim,Sim
+280,"Creme de arroz, pó",Carboidratos,100g,386,7,83.9,1.2,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+781,"Creme de milho, p",Carboidratos,100g,333,4.8,86.1,1.6,2,50,Baixo,"Vegano, Sem Glten",Sim,Sim,Sim
+281,"Creme de milho, pó",Carboidratos,100g,333,4.8,86.1,1.6,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+282,"Curau, milho verde",Carboidratos,100g,78,2.4,13.9,1.6,2,50,Baixo,Vegetariano,Não,Sim,Não
+283,"Curau, milho verde, mistura para",Carboidratos,100g,402,2.2,79.8,13.4,2,50,Médio,Vegetariano,Não,Sim,Não
+284,"Farinha, de arroz, enriquecida",Carboidratos,100g,363,1.3,85.5,0.3,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+285,"Farinha, de centeio, integral",Carboidratos,100g,336,12.5,73.3,1.8,2,50,Baixo,Vegano,Não,Sim,Não
+374,"Farinha, de mandioca, crua",Carboidratos,100g,361,1.6,87.9,0.3,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+375,"Farinha, de mandioca, torrada",Carboidratos,100g,365,1.2,89.2,0.3,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+286,"Farinha, de milho, amarela",Carboidratos,100g,351,7.2,79.1,1.5,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+376,"Farinha, de puba",Carboidratos,100g,360,1.6,87.3,0.5,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+287,"Farinha, de rosca",Carboidratos,100g,371,11.4,75.8,1.5,2,50,Baixo,Vegetariano,Não,Sim,Não
+288,"Farinha, de trigo",Carboidratos,100g,360,9.8,75.1,1.4,2,50,Baixo,Vegano,Não,Sim,Não
+782,"Farinha, lctea, de cereais",Carboidratos,100g,415,11.9,77.8,5.8,2,50,Mdio,Vegetariano,Sim,Sim,Não
+289,"Farinha, láctea, de cereais",Carboidratos,100g,415,11.9,77.8,5.8,2,50,Médio,Vegetariano,Não,Sim,Não
+817,"Fcula, de mandioca",Carboidratos,100g,331,0.5,81.1,0.3,2,50,Baixo,"Vegano, Sem Glten",Sim,Sim,Sim
+377,"Fécula, de mandioca",Carboidratos,100g,331,0.5,81.1,0.3,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+290,"Lasanha, massa fresca, cozida",Carboidratos,100g,164,5.8,32.5,1.2,2,50,Médio,Vegetariano,Não,Sim,Não
+291,"Lasanha, massa fresca, crua",Carboidratos,100g,220,7,45.1,1.3,2,50,Médio,Vegetariano,Não,Sim,Não
+783,"Macarro, instantneo",Carboidratos,100g,436,8.8,62.4,17.2,2,50,Baixo,Vegetariano,Sim,Sim,Não
+784,"Macarro, trigo, cru",Carboidratos,100g,371,10,77.9,1.3,2,50,Baixo,Vegano,Sim,Sim,Não
+785,"Macarro, trigo, cru, com ovos",Carboidratos,100g,371,10.3,76.6,2,2,50,Baixo,Vegetariano,Sim,Sim,Não
+292,"Macarrão, instantâneo",Carboidratos,100g,436,8.8,62.4,17.2,2,50,Baixo,Vegetariano,Não,Sim,Não
+293,"Macarrão, trigo, cru",Carboidratos,100g,371,10,77.9,1.3,2,50,Baixo,Vegano,Não,Sim,Não
+294,"Macarrão, trigo, cru, com ovos",Carboidratos,100g,371,10.3,76.6,2,2,50,Baixo,Vegetariano,Não,Sim,Não
+384,"Mandioca, farofa, temperada",Carboidratos,100g,406,2.1,80.3,9.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+295,"Milho, amido, cru",Carboidratos,100g,361,0.6,87.1,0,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+786,"Milho, fub, cru",Carboidratos,100g,353,7.2,78.9,1.9,2,50,Baixo,"Vegano, Sem Glten",Sim,Sim,Sim
+296,"Milho, fubá, cru",Carboidratos,100g,353,7.2,78.9,1.9,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+297,"Milho, verde, cru",Carboidratos,100g,138,6.6,28.6,0.6,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+298,"Milho, verde, enlatado, drenado",Carboidratos,100g,98,3.2,17.1,2.4,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+787,"Mingau tradicional, p",Carboidratos,100g,373,0.6,89.3,0.4,2,50,Baixo,"Vegano, Sem Glten",Sim,Sim,Sim
+299,"Mingau tradicional, pó",Carboidratos,100g,373,0.6,89.3,0.4,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+389,"Nhoque, batata, cozido",Carboidratos,100g,181,5.9,36.8,1.9,2,50,Médio,Vegetariano,Não,Sim,Não
+788,"Pamonha, barra para cozimento, pr-cozida",Carboidratos,100g,171,2.6,30.7,4.8,2,50,Mdio,"Vegano, Sem Glten",Sim,Sim,Sim
+300,"Pamonha, barra para cozimento, pré-cozida",Carboidratos,100g,171,2.6,30.7,4.8,2,50,Médio,"Vegano, Sem Glúten",Não,Sim,Não
+308,"Pastel, de carne, cru",Carboidratos,100g,289,10.7,42,8.8,2,50,Médio,Carne,Não,Sim,Não
+309,"Pastel, de carne, frito",Carboidratos,100g,388,10.1,43.8,20.1,2,50,Médio,Carne,Não,Sim,Não
+310,"Pastel, de queijo, cru",Carboidratos,100g,308,9.9,45.9,9.6,2,50,Médio,Vegetariano,Não,Sim,Não
+311,"Pastel, de queijo, frito",Carboidratos,100g,422,8.7,48.1,22.7,2,50,Médio,Vegetariano,Não,Sim,Não
+312,"Pastel, massa, crua",Carboidratos,100g,310,6.9,57.4,5.5,2,50,Baixo,Vegetariano,Não,Sim,Não
+313,"Pastel, massa, frita",Carboidratos,100g,570,6,49.3,40.9,2,50,Baixo,Vegetariano,Não,Sim,Não
+774,Pipoca sem Óleo,Carboidratos,100g,377,10.7,74.4,4.3,15,5,Baixo,científico,Sim,Sim,Sim
+796,"Pipoca, com leo de soja, sem sal",Carboidratos,100g,448,9.9,70.3,15.9,2,50,Baixo,"Vegano, Sem Glten",Sim,Sim,Sim
+314,"Pipoca, com óleo de soja, sem sal",Carboidratos,100g,448,9.9,70.3,15.9,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+789,"Po, aveia, forma",Carboidratos,100g,343,12.4,59.6,5.7,2,50,Mdio,Vegetariano,Sim,Sim,Não
+822,"Po, de queijo, assado",Carboidratos,100g,363,5.1,34.2,24.6,2,50,Mdio,Vegetariano,Sim,Sim,Não
+823,"Po, de queijo, cru",Carboidratos,100g,295,3.6,38.5,14,2,50,Mdio,Vegetariano,Sim,Sim,Não
+790,"Po, de soja",Carboidratos,100g,309,11.3,56.5,3.6,2,50,Mdio,Vegetariano,Sim,Sim,Não
+791,"Po, glten, forma",Carboidratos,100g,253,12,44.1,2.7,2,50,Mdio,Vegetariano,Sim,Sim,Não
+792,"Po, milho, forma",Carboidratos,100g,292,8.3,56.4,3.1,2,50,Mdio,Vegetariano,Sim,Sim,Não
+793,"Po, trigo, forma, integral",Carboidratos,100g,253,9.4,49.9,3.7,2,50,Baixo,Vegano,Sim,Sim,Não
+794,"Po, trigo, francs",Carboidratos,100g,300,8,58.6,3.1,2,50,Baixo,Vegano,Sim,Sim,Não
+795,"Po, trigo, sovado",Carboidratos,100g,311,8.4,61.5,2.8,2,50,Baixo,Vegetariano,Sim,Sim,Não
+797,"Polenta, pr-cozida",Carboidratos,100g,103,2.3,23.3,0.3,2,50,Baixo,"Vegano, Sem Glten",Sim,Sim,Sim
+315,"Polenta, pré-cozida",Carboidratos,100g,103,2.3,23.3,0.3,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+399,"Polvilho, doce",Carboidratos,100g,351,0.4,86.8,0,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+301,"Pão, aveia, forma",Carboidratos,100g,343,12.4,59.6,5.7,2,50,Médio,Vegetariano,Não,Sim,Não
+393,"Pão, de queijo, assado",Carboidratos,100g,363,5.1,34.2,24.6,2,50,Médio,Vegetariano,Não,Sim,Não
+394,"Pão, de queijo, cru",Carboidratos,100g,295,3.6,38.5,14,2,50,Médio,Vegetariano,Não,Sim,Não
+302,"Pão, de soja",Carboidratos,100g,309,11.3,56.5,3.6,2,50,Médio,Vegetariano,Não,Sim,Não
+303,"Pão, glúten, forma",Carboidratos,100g,253,12,44.1,2.7,2,50,Médio,Vegetariano,Não,Sim,Não
+304,"Pão, milho, forma",Carboidratos,100g,292,8.3,56.4,3.1,2,50,Médio,Vegetariano,Não,Sim,Não
+305,"Pão, trigo, forma, integral",Carboidratos,100g,253,9.4,49.9,3.7,2,50,Baixo,Vegano,Não,Sim,Não
+306,"Pão, trigo, francês",Carboidratos,100g,300,8,58.6,3.1,2,50,Baixo,Vegano,Não,Sim,Não
+307,"Pão, trigo, sovado",Carboidratos,100g,311,8.4,61.5,2.8,2,50,Baixo,Vegetariano,Não,Sim,Não
+798,"Torrada, po francs",Carboidratos,100g,377,10.5,74.6,3.3,2,50,Baixo,Vegano,Sim,Sim,Não
+316,"Torrada, pão francês",Carboidratos,100g,377,10.5,74.6,3.3,2,50,Baixo,Vegano,Não,Sim,Não
+776,"Carne Bovina, Músculo, Moido, Sem Óleo",Carne,100g,192,27.6,0,8.8,0,60,Alto,científico,Não,Não,Sim
+778,"Peixe Tilápia, Filé, Grelhado",Carne,100g,128,26.2,0,2.7,0,50,Alto,científico,Não,Não,Sim
+829,"Aa, polpa, com xarope de guaran e glucose",Frutas,100g,110,0.7,21.5,3.7,2,50,Mdio,"Vegano, Sem Glten",Sim,Sim,Sim
+830,"Aa, polpa, congelada",Frutas,100g,58,0.8,6.2,3.9,2,50,Mdio,"Vegano, Sem Glten",Sim,Sim,Sim
+416,"Abacate, cru",Frutas,100g,96,1.2,6,8.4,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+417,"Abacaxi, cru",Frutas,100g,48,0.9,12.3,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+418,"Abacaxi, polpa, congelada",Frutas,100g,31,0.5,7.8,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+419,"Abiu, cru",Frutas,100g,62,0.8,14.9,0.7,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+422,"Acerola, crua",Frutas,100g,33,0.9,8,0.2,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+423,"Acerola, polpa, congelada",Frutas,100g,22,0.6,5.5,0,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+424,"Ameixa, calda, enlatada",Frutas,100g,183,0.4,46.9,0,2,50,Médio,"Vegano, Sem Glúten",Não,Sim,Não
+425,"Ameixa, crua",Frutas,100g,53,0.8,13.9,0,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+426,"Ameixa, em calda, enlatada, drenada",Frutas,100g,177,1,47.7,0.3,2,50,Médio,"Vegano, Sem Glúten",Não,Sim,Não
+831,"Atemia, crua",Frutas,100g,97,1,25.3,0.3,2,50,Baixo,"Vegano, Sem Glten",Sim,Sim,Sim
+427,"Atemóia, crua",Frutas,100g,97,1,25.3,0.3,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+420,"Açaí, polpa, com xarope de guaraná e glucose",Frutas,100g,110,0.7,21.5,3.7,2,50,Médio,"Vegano, Sem Glúten",Não,Sim,Não
+421,"Açaí, polpa, congelada",Frutas,100g,58,0.8,6.2,3.9,2,50,Médio,"Vegano, Sem Glúten",Não,Sim,Não
+428,"Banana, da terra, crua",Frutas,100g,128,1.4,33.7,0.2,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+429,"Banana, doce em barra",Frutas,100g,280,2.2,75.7,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+430,"Banana, figo, crua",Frutas,100g,105,1.1,27.8,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+832,"Banana, ma, crua",Frutas,100g,87,1.8,22.3,0.1,2,50,Baixo,"Vegano, Sem Glten",Sim,Sim,Sim
+431,"Banana, maçã, crua",Frutas,100g,87,1.8,22.3,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+432,"Banana, nanica, crua",Frutas,100g,92,1.4,23.8,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+433,"Banana, ouro, crua",Frutas,100g,112,1.5,29.3,0.2,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+434,"Banana, pacova, crua",Frutas,100g,78,1.2,20.3,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+435,"Banana, prata, crua",Frutas,100g,98,1.3,26,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+436,"Cacau, cru",Frutas,100g,74,1,19.4,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+834,"Caj, polpa, congelada",Frutas,100g,26,0.6,6.4,0.2,2,50,Baixo,"Vegano, Sem Glten",Sim,Sim,Sim
+833,"Caj-Manga, cru",Frutas,100g,46,1.3,11.4,0,2,50,Baixo,"Vegano, Sem Glten",Sim,Sim,Sim
+439,"Caju, cru",Frutas,100g,43,1,10.3,0.3,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+440,"Caju, polpa, congelada",Frutas,100g,37,0.5,9.4,0.2,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+441,"Caju, suco concentrado, envasado",Frutas,100g,45,0.4,10.7,0.2,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+438,"Cajá, polpa, congelada",Frutas,100g,26,0.6,6.4,0.2,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+437,"Cajá-Manga, cru",Frutas,100g,46,1.3,11.4,0,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+442,"Caqui, chocolate, cru",Frutas,100g,71,0.4,19.3,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+443,"Carambola, crua",Frutas,100g,46,0.9,11.5,0.2,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+444,"Ciriguela, crua",Frutas,100g,76,1.4,18.9,0.4,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+445,"Cupuaçu, cru",Frutas,100g,49,1.2,10.4,1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+446,"Cupuaçu, polpa, congelada",Frutas,100g,49,0.8,11.4,0.6,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+447,"Figo, cru",Frutas,100g,41,1,10.2,0.2,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+448,"Figo, enlatado, em calda",Frutas,100g,184,0.6,50.3,0.2,2,50,Médio,"Vegano, Sem Glúten",Não,Sim,Não
+449,"Fruta-pão, crua",Frutas,100g,67,1.1,17.2,0.2,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+450,"Goiaba, branca, com casca, crua",Frutas,100g,52,0.9,12.4,0.5,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+451,"Goiaba, doce em pasta",Frutas,100g,269,0.6,74.1,0,2,50,Médio,"Vegano, Sem Glúten",Não,Sim,Não
+452,"Goiaba, doce, cascão",Frutas,100g,286,0.4,78.7,0.1,2,50,Médio,"Vegano, Sem Glúten",Não,Sim,Não
+453,"Goiaba, vermelha, com casca, crua",Frutas,100g,54,1.1,13,0.4,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+454,"Graviola, crua",Frutas,100g,62,0.8,15.8,0.2,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+455,"Graviola, polpa, congelada",Frutas,100g,38,0.6,9.8,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+456,"Jabuticaba, crua",Frutas,100g,58,0.6,15.3,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+457,"Jaca, crua",Frutas,100g,88,1.4,22.5,0.3,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+458,"Jambo, cru",Frutas,100g,27,0.9,6.5,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+459,"Jamelão, cru",Frutas,100g,41,0.5,10.6,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+460,"Kiwi, cru",Frutas,100g,51,1.3,11.5,0.6,2,50,Médio,"Vegano, Sem Glúten",Não,Sim,Não
+461,"Laranja, baía, crua",Frutas,100g,45,1,11.5,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+462,"Laranja, baía, suco",Frutas,100g,37,0.7,8.7,0,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+463,"Laranja, da terra, crua",Frutas,100g,51,1.1,12.9,0.2,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+464,"Laranja, da terra, suco",Frutas,100g,41,0.7,9.6,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+465,"Laranja, lima, crua",Frutas,100g,46,1.1,11.5,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+466,"Laranja, lima, suco",Frutas,100g,39,0.7,9.2,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+467,"Laranja, pêra, crua",Frutas,100g,37,1,8.9,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+468,"Laranja, pêra, suco",Frutas,100g,33,0.7,7.6,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+469,"Laranja, valência, crua",Frutas,100g,46,0.8,11.7,0.2,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+470,"Laranja, valência, suco",Frutas,100g,36,0.5,8.6,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+471,"Limão, cravo, suco",Frutas,100g,14,0.3,5.2,0,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+472,"Limão, galego, suco",Frutas,100g,22,0.6,7.3,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+473,"Limão, tahiti, cru",Frutas,100g,32,0.9,11.1,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+476,"Macaúba, crua",Frutas,100g,404,2.1,13.9,40.7,2,50,Médio,"Vegano, Sem Glúten",Não,Sim,Não
+480,"Mamão verde, doce em calda, drenado",Frutas,100g,209,0.3,57.6,0.1,2,50,Médio,"Vegano, Sem Glúten",Não,Sim,Não
+478,"Mamão, Formosa, cru",Frutas,100g,45,0.8,11.6,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+479,"Mamão, Papaia, cru",Frutas,100g,40,0.5,10.4,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+477,"Mamão, doce em calda, drenado",Frutas,100g,196,0.2,54,0.1,2,50,Médio,"Vegano, Sem Glúten",Não,Sim,Não
+481,"Manga, Haden, crua",Frutas,100g,64,0.4,16.7,0.3,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+482,"Manga, Palmer, crua",Frutas,100g,72,0.4,19.4,0.2,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+484,"Manga, Tommy Atkins, crua",Frutas,100g,51,0.9,12.8,0.2,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+483,"Manga, polpa, congelada",Frutas,100g,48,0.4,12.5,0.2,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+485,"Maracujá, cru",Frutas,100g,68,2,12.3,2.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+486,"Maracujá, polpa, congelada",Frutas,100g,39,0.8,9.6,0.2,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+487,"Maracujá, suco concentrado, envasado",Frutas,100g,42,0.8,9.6,0.2,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+474,"Maçã, Argentina, com casca, crua",Frutas,100g,63,0.2,16.6,0.2,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+475,"Maçã, Fuji, com casca, crua",Frutas,100g,56,0.3,15.2,0,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+488,"Melancia, crua",Frutas,100g,33,0.9,8.1,0,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+489,"Melão, cru",Frutas,100g,29,0.7,7.5,0,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+490,"Mexerica, Murcote, crua",Frutas,100g,58,0.9,14.9,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+491,"Mexerica, Rio, crua",Frutas,100g,37,0.7,9.3,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+492,"Morango, cru",Frutas,100g,30,0.9,6.8,0.3,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+493,"Nêspera, crua",Frutas,100g,43,0.3,11.5,0,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+494,"Pequi, cru",Frutas,100g,205,2.3,13,18,2,50,Médio,"Vegano, Sem Glúten",Não,Sim,Não
+499,"Pinha, crua",Frutas,100g,88,1.5,22.4,0.3,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+500,"Pitanga, crua",Frutas,100g,41,0.9,10.2,0.2,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+501,"Pitanga, polpa, congelada",Frutas,100g,19,0.3,4.8,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+495,"Pêra, Park, crua",Frutas,100g,61,0.2,16.1,0.2,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+496,"Pêra, Williams, crua",Frutas,100g,53,0.6,14,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+497,"Pêssego, Aurora, cru",Frutas,100g,36,0.8,9.3,0,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+498,"Pêssego, enlatado, em calda",Frutas,100g,63,0.7,16.9,0,2,50,Médio,"Vegano, Sem Glúten",Não,Sim,Não
+502,"Romã, crua",Frutas,100g,56,0.4,15.1,0,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+503,"Tamarindo, cru",Frutas,100g,276,3.2,72.5,0.5,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+504,"Tangerina, Poncã, crua",Frutas,100g,38,0.8,9.6,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+505,"Tangerina, Poncã, suco",Frutas,100g,36,0.5,8.8,0,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+506,"Tucumã, cru",Frutas,100g,262,2.1,26.5,19.1,2,50,Médio,"Vegano, Sem Glúten",Não,Sim,Não
+507,"Umbu, cru",Frutas,100g,37,0.8,9.4,0,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+508,"Umbu, polpa, congelada",Frutas,100g,34,0.5,8.8,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+509,"Uva, Itália, crua",Frutas,100g,53,0.7,13.6,0.2,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+510,"Uva, Rubi, crua",Frutas,100g,49,0.6,12.7,0.2,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+511,"Uva, suco concentrado, envasado",Frutas,100g,58,0,14.7,0,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+512,"Azeite, de dendê",Gorduras e Óleos,100g,884,0,0,100,2,50,Médio,"Vegano, Sem Glúten",Não,Sim,Não
+513,"Azeite, de oliva, extra virgem",Gorduras e Óleos,100g,884,0,0,100,2,50,Alto,"Vegano, Sem Glúten",Não,Sim,Não
+514,"Manteiga, com sal",Gorduras e Óleos,100g,726,0.4,0.1,82.4,2,50,Médio,Vegetariano,Não,Sim,Não
+515,"Manteiga, sem sal",Gorduras e Óleos,100g,758,0.4,0,86,2,50,Médio,Vegetariano,Não,Sim,Não
+516,"Margarina, com óleo hidrogenado, com sal",Gorduras e Óleos,100g,596,0,0,67.4,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+517,"Margarina, com óleo hidrogenado, sem sal",Gorduras e Óleos,100g,723,0,0,81.7,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+518,"Margarina, com óleo interesterificado, com sal",Gorduras e Óleos,100g,594,0,0,67.2,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+519,"Margarina, com óleo interesterificado, sem sal",Gorduras e Óleos,100g,593,0,0,67.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+520,"Óleo, de babaçu",Gorduras e Óleos,100g,884,0,0,100,2,50,Médio,"Vegano, Sem Glúten",Não,Sim,Não
+521,"Óleo, de canola",Gorduras e Óleos,100g,884,0,0,100,2,50,Médio,"Vegano, Sem Glúten",Não,Sim,Não
+522,"Óleo, de girassol",Gorduras e Óleos,100g,884,0,0,100,2,50,Médio,"Vegano, Sem Glúten",Não,Sim,Não
+523,"Óleo, de milho",Gorduras e Óleos,100g,884,0,0,100,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+524,"Óleo, de pequi",Gorduras e Óleos,100g,884,0,0,100,2,50,Alto,"Vegano, Sem Glúten",Não,Sim,Não
+525,"Óleo, de soja",Gorduras e Óleos,100g,884,0,0,100,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+767,"Azeitona, preta, conserva",Industrializados,100g,194,1.2,5.5,20.3,2,50,Médio,"Vegano, Sem Glúten",Não,Sim,Não
+768,"Azeitona, verde, conserva",Industrializados,100g,137,0.9,4.1,14.2,2,50,Médio,"Vegano, Sem Glúten",Não,Sim,Não
+769,"Chantilly, spray, com gordura vegetal",Industrializados,100g,315,0.5,16.9,27.3,2,50,Médio,"Vegano, Sem Glúten",Não,Sim,Não
+770,"Leite, de coco",Industrializados,100g,166,1,2.2,18.4,2,50,Médio,"Vegano, Sem Glúten",Não,Sim,Não
+699,"Bebida láctea, pêssego",Laticínios,100g,55,2.1,7.6,1.9,2,50,Baixo,Vegetariano,Não,Sim,Não
+700,Creme de Leite,Laticínios,100g,221,1.5,4.5,22.5,2,50,Médio,Vegetariano,Não,Sim,Não
+701,"Iogurte, natural",Laticínios,100g,51,4.1,1.9,3,2,50,Baixo,Vegetariano,Não,Sim,Não
+702,"Iogurte, natural, desnatado",Laticínios,100g,41,3.8,5.8,0.3,2,50,Baixo,Vegetariano,Não,Sim,Não
+703,"Iogurte, sabor morango",Laticínios,100g,70,2.7,9.7,2.3,2,50,Baixo,Vegetariano,Não,Sim,Não
+704,"Iogurte, sabor pêssego",Laticínios,100g,68,2.5,9.4,2.3,2,50,Baixo,Vegetariano,Não,Sim,Não
+705,"Leite, condensado",Laticínios,100g,313,7.7,57,6.7,2,50,Médio,Vegetariano,Não,Sim,Não
+706,"Leite, de cabra",Laticínios,100g,66,3.1,5.2,3.8,2,50,Alto,Vegetariano,Não,Sim,Não
+707,"Leite, de vaca, achocolatado",Laticínios,100g,83,2.1,14.2,2.2,2,50,Baixo,Vegetariano,Não,Sim,Não
+708,"Leite, de vaca, desnatado, pó",Laticínios,100g,362,34.7,53,0.9,2,50,Médio,Vegetariano,Não,Sim,Não
+709,"Leite, de vaca, integral, pó",Laticínios,100g,497,25.4,39.2,26.9,2,50,Médio,Vegetariano,Não,Sim,Não
+710,"Leite, fermentado",Laticínios,100g,70,1.9,15.7,0.1,2,50,Baixo,Vegetariano,Não,Sim,Não
+711,"Queijo, minas, frescal",Laticínios,100g,264,17.4,3.2,20.2,2,50,Médio,Vegetariano,Não,Sim,Não
+712,"Queijo, minas, meia cura",Laticínios,100g,321,21.2,3.6,24.6,2,50,Médio,Vegetariano,Não,Sim,Não
+713,"Queijo, mozarela",Laticínios,100g,330,22.6,3,25.2,2,50,Alto,Vegetariano,Não,Sim,Não
+714,"Queijo, parmesão",Laticínios,100g,453,35.6,1.7,33.5,2,50,Alto,Vegetariano,Não,Sim,Não
+715,"Queijo, pasteurizado",Laticínios,100g,303,9.4,5.7,27.4,2,50,Médio,Vegetariano,Não,Sim,Não
+716,"Queijo, petit suisse, morango",Laticínios,100g,121,5.8,18.5,2.8,2,50,Médio,Vegetariano,Não,Sim,Não
+717,"Queijo, prato",Laticínios,100g,360,22.7,1.9,29.1,2,50,Alto,Vegetariano,Não,Sim,Não
+718,"Queijo, requeijão, cremoso",Laticínios,100g,257,9.6,2.4,23.4,2,50,Médio,Vegetariano,Não,Sim,Não
+719,"Queijo, ricota",Laticínios,100g,140,12.6,3.8,8.1,2,50,Médio,Vegetariano,Não,Sim,Não
+761,"Café, pó, torrado",Miscelâneas,100g,419,14.7,65.8,11.9,2,50,Médio,"Vegano, Sem Glúten",Não,Sim,Não
+762,"Capuccino, pó",Miscelâneas,100g,417,11.3,73.6,8.6,2,50,Médio,Vegetariano,Não,Sim,Não
+763,"Fermento em pó, químico",Miscelâneas,100g,90,0.5,43.9,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+764,"Fermento, biológico, levedura, tablete",Miscelâneas,100g,90,17,7.7,1.5,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+765,"Gelatina, sabores variados, pó",Miscelâneas,100g,380,8.9,89.2,0,2,50,Baixo,Carne,Não,Sim,Não
+766,Shoyu,Miscelâneas,100g,61,3.3,11.6,0.3,2,50,Baixo,Vegano,Não,Sim,Não
+741,"Achocolatado, pó",Produtos Açucarados,100g,401,4.2,91.2,2.2,2,50,Baixo,Vegetariano,Não,Sim,Não
+742,"Açúcar, cristal",Produtos Açucarados,100g,387,0.3,99.6,0,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+743,"Açúcar, mascavo",Produtos Açucarados,100g,369,0.8,94.5,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+744,"Açúcar, refinado",Produtos Açucarados,100g,387,0.3,99.5,0,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+745,"Chocolate, ao leite",Produtos Açucarados,100g,540,7.2,59.6,30.3,2,50,Médio,Vegetariano,Não,Sim,Não
+746,"Chocolate, ao leite, com castanha do Pará",Produtos Açucarados,100g,559,7.4,55.4,34.2,2,50,Alto,Vegetariano,Não,Sim,Não
+747,"Chocolate, ao leite, dietético",Produtos Açucarados,100g,557,6.9,56.3,33.8,2,50,Alto,Vegetariano,Não,Sim,Não
+748,"Chocolate, meio amargo",Produtos Açucarados,100g,475,4.9,62.4,29.9,2,50,Médio,Vegano,Não,Sim,Não
+749,Cocada branca,Produtos Açucarados,100g,449,1.1,81.4,13.6,2,50,Médio,"Vegano, Sem Glúten",Não,Sim,Não
+750,"Doce, de abóbora, cremoso",Produtos Açucarados,100g,199,0.9,54.6,0.2,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+751,"Doce, de leite, cremoso",Produtos Açucarados,100g,306,5.5,59.5,6,2,50,Médio,Vegetariano,Não,Sim,Não
+752,"Geléia, mocotó, natural",Produtos Açucarados,100g,106,2.1,24.2,0.1,2,50,Baixo,Carne,Não,Sim,Não
+753,Glicose de milho,Produtos Açucarados,100g,292,0,79.4,0,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+754,Maria mole,Produtos Açucarados,100g,301,3.8,73.6,0.2,2,50,Baixo,Vegetariano,Não,Sim,Não
+755,"Maria mole, coco queimado",Produtos Açucarados,100g,307,3.9,75.1,0.1,2,50,Baixo,Vegetariano,Não,Sim,Não
+756,Marmelada,Produtos Açucarados,100g,257,0.4,70.8,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+757,"Mel, de abelha",Produtos Açucarados,100g,309,0,84,0,2,50,Médio,Vegetariano,Não,Sim,Não
+758,Melado,Produtos Açucarados,100g,297,0,76.6,0,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+759,Quindim,Produtos Açucarados,100g,411,4.7,46.3,24.4,2,50,Médio,Vegetariano,Não,Sim,Não
+760,Rapadura,Produtos Açucarados,100g,352,1,90.8,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+526,"Abadejo, filé, congelado, assado",Proteínas,100g,112,23.5,0,1.2,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+527,"Abadejo, filé, congelado, cozido",Proteínas,100g,91,19.3,0,0.9,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+528,"Abadejo, filé, congelado, cru",Proteínas,100g,59,13.1,0,0.4,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+529,"Abadejo, filé, congelado, grelhado",Proteínas,100g,130,27.6,0,1.3,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+576,Apresuntado,Proteínas,100g,129,13.5,2.9,6.7,2,50,Médio,Carne,Não,Sim,Não
+530,"Atum, conserva em óleo",Proteínas,100g,166,26.2,0,6,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+531,"Atum, fresco, cru",Proteínas,100g,118,25.7,0,0.9,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+532,"Bacalhau, salgado, cru",Proteínas,100g,136,29,0,1.3,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+533,"Bacalhau, salgado, refogado",Proteínas,100g,140,24,1.2,3.6,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+577,"Caldo de carne, tablete",Proteínas,100g,241,7.8,15.1,16.6,2,50,Baixo,Carne,Não,Sim,Não
+578,"Caldo de galinha, tablete",Proteínas,100g,251,6.3,10.6,20.4,2,50,Baixo,Carne,Não,Sim,Não
+537,"Camarão, Rio Grande, grande, cozido",Proteínas,100g,90,19,0,1,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+538,"Camarão, Rio Grande, grande, cru",Proteínas,100g,47,10,0,0.5,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+539,"Camarão, Sete Barbas, sem cabeça, com casca, frito",Proteínas,100g,231,18.4,2.9,15.6,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+540,"Caranguejo, cozido",Proteínas,100g,83,18.5,0,0.4,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+579,"Carne, bovina, acém, moído, cozido",Proteínas,100g,212,26.7,0,10.9,2,50,Médio,"Carne, Sem Glúten",Não,Sim,Não
+580,"Carne, bovina, acém, moído, cru",Proteínas,100g,137,19.4,0,5.9,2,50,Médio,"Carne, Sem Glúten",Não,Sim,Não
+581,"Carne, bovina, acém, sem gordura, cozido",Proteínas,100g,215,27.3,0,10.9,2,50,Médio,"Carne, Sem Glúten",Não,Sim,Não
+582,"Carne, bovina, acém, sem gordura, cru",Proteínas,100g,144,20.8,0,6.1,2,50,Médio,"Carne, Sem Glúten",Não,Sim,Não
+583,"Carne, bovina, almôndegas, cruas",Proteínas,100g,189,12.3,9.8,11.2,2,50,Médio,Carne,Não,Sim,Não
+584,"Carne, bovina, almôndegas, fritas",Proteínas,100g,272,18.2,14.3,15.8,2,50,Médio,Carne,Não,Sim,Não
+585,"Carne, bovina, bucho, cozido",Proteínas,100g,133,21.6,0,4.5,2,50,Baixo,"Carne, Sem Glúten",Não,Sim,Não
+586,"Carne, bovina, bucho, cru",Proteínas,100g,137,20.5,0,5.5,2,50,Baixo,"Carne, Sem Glúten",Não,Sim,Não
+587,"Carne, bovina, capa de contra-filé, com gordura, crua",Proteínas,100g,217,19.2,0,15,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+588,"Carne, bovina, capa de contra-filé, com gordura, grelhada",Proteínas,100g,312,30.7,0,20,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+589,"Carne, bovina, capa de contra-filé, sem gordura, crua",Proteínas,100g,131,21.5,0,4.3,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+590,"Carne, bovina, capa de contra-filé, sem gordura, grelhada",Proteínas,100g,239,35.1,0,10,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+591,"Carne, bovina, charque, cozido",Proteínas,100g,263,36.4,0,11.9,2,50,Médio,"Carne, Sem Glúten",Não,Sim,Não
+592,"Carne, bovina, charque, cru",Proteínas,100g,249,22.7,0,16.8,2,50,Médio,"Carne, Sem Glúten",Não,Sim,Não
+594,"Carne, bovina, contra-filé de costela, cru",Proteínas,100g,202,19.8,0,13.1,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+595,"Carne, bovina, contra-filé de costela, grelhado",Proteínas,100g,275,29.9,0,16.3,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+596,"Carne, bovina, contra-filé, com gordura, cru",Proteínas,100g,206,21.2,0,12.8,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+597,"Carne, bovina, contra-filé, com gordura, grelhado",Proteínas,100g,278,32.4,0,15.5,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+598,"Carne, bovina, contra-filé, sem gordura, cru",Proteínas,100g,157,24,0,6,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+599,"Carne, bovina, contra-filé, sem gordura, grelhado",Proteínas,100g,194,35.9,0,4.5,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+593,"Carne, bovina, contra-filé, à milanesa",Proteínas,100g,352,20.6,12.2,24,2,50,Alto,Carne,Não,Sim,Não
+600,"Carne, bovina, costela, assada",Proteínas,100g,373,28.8,0,27.7,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+601,"Carne, bovina, costela, crua",Proteínas,100g,358,16.7,0,31.8,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+602,"Carne, bovina, coxão duro, sem gordura, cozido",Proteínas,100g,217,31.9,0,8.9,2,50,Médio,"Carne, Sem Glúten",Não,Sim,Não
+603,"Carne, bovina, coxão duro, sem gordura, cru",Proteínas,100g,148,21.5,0,6.2,2,50,Médio,"Carne, Sem Glúten",Não,Sim,Não
+604,"Carne, bovina, coxão mole, sem gordura, cozido",Proteínas,100g,219,32.4,0,8.9,2,50,Médio,"Carne, Sem Glúten",Não,Sim,Não
+605,"Carne, bovina, coxão mole, sem gordura, cru",Proteínas,100g,169,21.2,0,8.7,2,50,Médio,"Carne, Sem Glúten",Não,Sim,Não
+606,"Carne, bovina, cupim, assado",Proteínas,100g,330,28.6,0,23,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+607,"Carne, bovina, cupim, cru",Proteínas,100g,221,19.5,0,15.3,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+610,"Carne, bovina, filé mignon, sem gordura, cru",Proteínas,100g,143,21.6,0,5.6,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+611,"Carne, bovina, filé mignon, sem gordura, grelhado",Proteínas,100g,220,32.8,0,8.8,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+612,"Carne, bovina, flanco, sem gordura, cozido",Proteínas,100g,196,29.4,0,7.8,2,50,Médio,"Carne, Sem Glúten",Não,Sim,Não
+613,"Carne, bovina, flanco, sem gordura, cru",Proteínas,100g,141,20,0,6.2,2,50,Médio,"Carne, Sem Glúten",Não,Sim,Não
+614,"Carne, bovina, fraldinha, com gordura, cozida",Proteínas,100g,338,24.2,0,26,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+615,"Carne, bovina, fraldinha, com gordura, crua",Proteínas,100g,221,17.6,0,16.1,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+608,"Carne, bovina, fígado, cru",Proteínas,100g,141,20.7,1.1,5.4,2,50,Baixo,"Carne, Sem Glúten",Não,Sim,Não
+609,"Carne, bovina, fígado, grelhado",Proteínas,100g,225,29.9,4.2,9,2,50,Baixo,"Carne, Sem Glúten",Não,Sim,Não
+616,"Carne, bovina, lagarto, cozido",Proteínas,100g,222,32.9,0,9.1,2,50,Médio,"Carne, Sem Glúten",Não,Sim,Não
+617,"Carne, bovina, lagarto, cru",Proteínas,100g,135,20.5,0,5.2,2,50,Médio,"Carne, Sem Glúten",Não,Sim,Não
+618,"Carne, bovina, língua, cozida",Proteínas,100g,315,21.4,0,24.8,2,50,Baixo,"Carne, Sem Glúten",Não,Sim,Não
+619,"Carne, bovina, língua, crua",Proteínas,100g,215,17.1,0,15.8,2,50,Baixo,"Carne, Sem Glúten",Não,Sim,Não
+620,"Carne, bovina, maminha, crua",Proteínas,100g,153,20.9,0,7,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+621,"Carne, bovina, maminha, grelhada",Proteínas,100g,153,30.7,0,2.4,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+622,"Carne, bovina, miolo de alcatra, sem gordura, cru",Proteínas,100g,163,21.6,0,7.8,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+623,"Carne, bovina, miolo de alcatra, sem gordura, grelhado",Proteínas,100g,241,31.9,0,11.6,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+624,"Carne, bovina, músculo, sem gordura, cozido",Proteínas,100g,194,31.2,0,6.7,2,50,Baixo,"Carne, Sem Glúten",Não,Sim,Não
+625,"Carne, bovina, músculo, sem gordura, cru",Proteínas,100g,142,21.6,0,5.5,2,50,Baixo,"Carne, Sem Glúten",Não,Sim,Não
+626,"Carne, bovina, paleta, com gordura, crua",Proteínas,100g,159,21.4,0,7.5,2,50,Médio,"Carne, Sem Glúten",Não,Sim,Não
+627,"Carne, bovina, paleta, sem gordura, cozida",Proteínas,100g,194,29.7,0,7.4,2,50,Médio,"Carne, Sem Glúten",Não,Sim,Não
+628,"Carne, bovina, paleta, sem gordura, crua",Proteínas,100g,141,21,0,5.7,2,50,Médio,"Carne, Sem Glúten",Não,Sim,Não
+629,"Carne, bovina, patinho, sem gordura, cru",Proteínas,100g,133,21.7,0,4.5,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+630,"Carne, bovina, patinho, sem gordura, grelhado",Proteínas,100g,219,35.9,0,7.3,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+631,"Carne, bovina, peito, sem gordura, cozido",Proteínas,100g,338,22.2,0,27,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+632,"Carne, bovina, peito, sem gordura, cru",Proteínas,100g,259,17.6,0,20.4,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+633,"Carne, bovina, picanha, com gordura, crua",Proteínas,100g,213,18.8,0,14.7,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+634,"Carne, bovina, picanha, com gordura, grelhada",Proteínas,100g,289,26.4,0,19.5,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+635,"Carne, bovina, picanha, sem gordura, crua",Proteínas,100g,134,21.3,0,4.7,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+636,"Carne, bovina, picanha, sem gordura, grelhada",Proteínas,100g,238,31.9,0,11.3,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+637,"Carne, bovina, seca, cozida",Proteínas,100g,313,26.9,0,21.9,2,50,Médio,"Carne, Sem Glúten",Não,Sim,Não
+638,"Carne, bovina, seca, crua",Proteínas,100g,313,19.7,0,25.4,2,50,Médio,"Carne, Sem Glúten",Não,Sim,Não
+534,"Cação, posta, com farinha de trigo, frita",Proteínas,100g,208,25,3.1,10,2,50,Alto,Carne,Não,Sim,Não
+535,"Cação, posta, cozida",Proteínas,100g,116,25.6,0,0.7,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+536,"Cação, posta, crua",Proteínas,100g,83,17.9,0,0.8,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+541,"Corimba, cru",Proteínas,100g,128,17.4,0,6,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+542,"Corimbatá, assado",Proteínas,100g,261,19.9,0,19.6,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+543,"Corimbatá, cozido",Proteínas,100g,239,20.1,0,16.9,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+544,"Corvina de água doce, crua",Proteínas,100g,101,18.9,0,2.2,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+545,"Corvina do mar, crua",Proteínas,100g,94,18.6,0,1.6,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+546,"Corvina grande, assada",Proteínas,100g,147,26.8,0,3.6,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+547,"Corvina grande, cozida",Proteínas,100g,100,23.4,0,2.6,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+639,"Coxinha de frango, frita",Proteínas,100g,283,9.6,34.5,11.8,2,50,Médio,Carne,Não,Sim,Não
+772,"Crepioca de Carne Moída, Sem Óleo",Proteínas,100g,313,25.1,18.8,16.6,2,50,Baixo,científico,Não,Não,Sim
+771,"Crepioca de Frango Desfiado, Sem Óleo",Proteínas,100g,299,27.6,18.8,12.4,2,50,Baixo,científico,Não,Não,Sim
+773,"Crepioca de Sardinha, Sem Óleo",Proteínas,100g,305,22.1,18.8,16.5,2,50,Baixo,científico,Não,Não,Sim
+640,"Croquete, de carne, cru",Proteínas,100g,246,12,13.9,15.6,2,50,Médio,Carne,Não,Sim,Não
+641,"Croquete, de carne, frito",Proteínas,100g,347,16.9,18.1,22.7,2,50,Médio,Carne,Não,Sim,Não
+548,"Dourada de água doce, fresca",Proteínas,100g,131,18.8,0,5.6,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+642,"Empada de frango, pré-cozida, assada",Proteínas,100g,358,6.9,47.5,15.6,2,50,Médio,Carne,Não,Sim,Não
+643,"Empada, de frango, pré-cozida",Proteínas,100g,377,7.3,35.5,22.9,2,50,Médio,Carne,Não,Sim,Não
+644,"Frango, asa, com pele, crua",Proteínas,100g,213,18.1,0,15.1,2,50,Médio,"Carne, Sem Glúten",Não,Sim,Não
+645,"Frango, caipira, inteiro, com pele, cozido",Proteínas,100g,243,23.9,0,15.6,2,50,Médio,"Carne, Sem Glúten",Não,Sim,Não
+646,"Frango, caipira, inteiro, sem pele, cozido",Proteínas,100g,196,29.6,0,7.7,2,50,Médio,"Carne, Sem Glúten",Não,Sim,Não
+647,"Frango, coração, cru",Proteínas,100g,222,12.6,0,18.6,2,50,Baixo,"Carne, Sem Glúten",Não,Sim,Não
+648,"Frango, coração, grelhado",Proteínas,100g,207,22.4,0.6,12.1,2,50,Baixo,"Carne, Sem Glúten",Não,Sim,Não
+649,"Frango, coxa, com pele, assada",Proteínas,100g,215,28.5,0.1,10.4,2,50,Médio,"Carne, Sem Glúten",Não,Sim,Não
+650,"Frango, coxa, com pele, crua",Proteínas,100g,161,17.1,0,9.8,2,50,Médio,"Carne, Sem Glúten",Não,Sim,Não
+651,"Frango, coxa, sem pele, cozida",Proteínas,100g,167,26.9,0,5.8,2,50,Médio,"Carne, Sem Glúten",Não,Sim,Não
+652,"Frango, coxa, sem pele, crua",Proteínas,100g,120,17.8,0,4.9,2,50,Médio,"Carne, Sem Glúten",Não,Sim,Não
+654,"Frango, filé, à milanesa",Proteínas,100g,221,28.5,7.5,7.8,2,50,Médio,Carne,Não,Sim,Não
+653,"Frango, fígado, cru",Proteínas,100g,106,17.6,0,3.5,2,50,Baixo,"Carne, Sem Glúten",Não,Sim,Não
+655,"Frango, inteiro, com pele, cru",Proteínas,100g,226,16.4,0,17.3,2,50,Médio,"Carne, Sem Glúten",Não,Sim,Não
+656,"Frango, inteiro, sem pele, assado",Proteínas,100g,187,28,0,7.5,2,50,Médio,"Carne, Sem Glúten",Não,Sim,Não
+657,"Frango, inteiro, sem pele, cozido",Proteínas,100g,170,25,0,7.1,2,50,Médio,"Carne, Sem Glúten",Não,Sim,Não
+658,"Frango, inteiro, sem pele, cru",Proteínas,100g,129,20.6,0,4.6,2,50,Médio,"Carne, Sem Glúten",Não,Sim,Não
+659,"Frango, peito, com pele, assado",Proteínas,100g,212,33.4,0,7.6,2,50,Médio,"Carne, Sem Glúten",Não,Sim,Não
+660,"Frango, peito, com pele, cru",Proteínas,100g,149,20.8,0,6.7,2,50,Médio,"Carne, Sem Glúten",Não,Sim,Não
+661,"Frango, peito, sem pele, cozido",Proteínas,100g,163,31.5,0,3.2,2,50,Médio,"Carne, Sem Glúten",Não,Sim,Não
+662,"Frango, peito, sem pele, cru",Proteínas,100g,119,21.5,0,3,2,50,Médio,"Carne, Sem Glúten",Não,Sim,Não
+663,"Frango, peito, sem pele, grelhado",Proteínas,100g,159,32,0,2.5,2,50,Médio,"Carne, Sem Glúten",Não,Sim,Não
+664,"Frango, sobrecoxa, com pele, assada",Proteínas,100g,260,28.7,0,15.2,2,50,Médio,"Carne, Sem Glúten",Não,Sim,Não
+665,"Frango, sobrecoxa, com pele, crua",Proteínas,100g,255,15.5,0,20.9,2,50,Médio,"Carne, Sem Glúten",Não,Sim,Não
+666,"Frango, sobrecoxa, sem pele, assada",Proteínas,100g,233,29.2,0,12,2,50,Médio,"Carne, Sem Glúten",Não,Sim,Não
+667,"Frango, sobrecoxa, sem pele, crua",Proteínas,100g,162,17.6,0,9.6,2,50,Médio,"Carne, Sem Glúten",Não,Sim,Não
+668,"Hambúrguer, bovino, cru",Proteínas,100g,215,13.2,4.2,16.2,2,50,Médio,Carne,Não,Sim,Não
+669,"Hambúrguer, bovino, frito",Proteínas,100g,258,20,6.3,17,2,50,Médio,Carne,Não,Sim,Não
+670,"Hambúrguer, bovino, grelhado",Proteínas,100g,210,13.2,11.3,12.4,2,50,Médio,Carne,Não,Sim,Não
+549,"Lambari, congelado, cru",Proteínas,100g,131,16.8,0,6.5,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+550,"Lambari, congelado, frito",Proteínas,100g,327,28.4,0,22.8,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+551,"Lambari, fresco, cru",Proteínas,100g,152,15.7,0,9.4,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+671,"Lingüiça, frango, crua",Proteínas,100g,218,14.2,0,17.4,2,50,Médio,"Carne, Sem Glúten",Não,Sim,Não
+672,"Lingüiça, frango, frita",Proteínas,100g,245,18.3,0,18.5,2,50,Médio,"Carne, Sem Glúten",Não,Sim,Não
+673,"Lingüiça, frango, grelhada",Proteínas,100g,244,18.2,0,18.4,2,50,Médio,"Carne, Sem Glúten",Não,Sim,Não
+674,"Lingüiça, porco, crua",Proteínas,100g,227,16.1,0,17.6,2,50,Médio,"Carne, Sem Glúten",Não,Sim,Não
+675,"Lingüiça, porco, frita",Proteínas,100g,280,20.5,0,21.3,2,50,Médio,"Carne, Sem Glúten",Não,Sim,Não
+676,"Lingüiça, porco, grelhada",Proteínas,100g,296,23.2,0,21.9,2,50,Médio,"Carne, Sem Glúten",Não,Sim,Não
+552,"Manjuba, com farinha de trigo, frita",Proteínas,100g,344,23.5,10.2,22.6,2,50,Alto,Carne,Não,Sim,Não
+553,"Manjuba, frita",Proteínas,100g,349,30.1,0,24.5,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+554,"Merluza, filé, assado",Proteínas,100g,122,26.6,0,0.9,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+555,"Merluza, filé, cru",Proteínas,100g,89,16.6,0,2,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+556,"Merluza, filé, frito",Proteínas,100g,192,26.9,0,8.5,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+677,Mortadela,Proteínas,100g,269,12,5.8,21.6,2,50,Médio,Carne,Não,Sim,Não
+734,"Omelete, de queijo",Proteínas,100g,268,15.6,0.4,22,2,50,Médio,Vegetariano,Não,Sim,Não
+735,"Ovo, de codorna, inteiro, cru",Proteínas,100g,177,13.7,0.8,12.7,2,50,Alto,Vegetariano,Não,Sim,Não
+736,"Ovo, de galinha, clara, cozida/10minutos",Proteínas,100g,59,13.4,0,0.1,2,50,Baixo,Vegetariano,Não,Sim,Não
+737,"Ovo, de galinha, gema, cozida/10minutos",Proteínas,100g,353,15.9,1.6,30.8,2,50,Baixo,Vegetariano,Não,Sim,Não
+738,"Ovo, de galinha, inteiro, cozido/10minutos",Proteínas,100g,146,13.3,0.6,9.5,2,50,Baixo,Vegetariano,Não,Sim,Não
+739,"Ovo, de galinha, inteiro, cru",Proteínas,100g,143,13,1.6,8.9,2,50,Baixo,Vegetariano,Não,Sim,Não
+740,"Ovo, de galinha, inteiro, frito",Proteínas,100g,240,15.6,1.2,18.6,2,50,Baixo,Vegetariano,Não,Sim,Não
+678,"Peru, congelado, assado",Proteínas,100g,163,26.2,0,5.7,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+679,"Peru, congelado, cru",Proteínas,100g,94,18.1,0,1.8,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+557,"Pescada, branca, crua",Proteínas,100g,111,16.3,0,4.6,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+558,"Pescada, branca, frita",Proteínas,100g,223,27.4,0,11.8,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+559,"Pescada, filé, com farinha de trigo, frito",Proteínas,100g,283,21.4,5,19.1,2,50,Alto,Carne,Não,Sim,Não
+560,"Pescada, filé, cru",Proteínas,100g,107,16.7,0,4,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+561,"Pescada, filé, frito",Proteínas,100g,154,28.6,0,3.6,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+562,"Pescada, filé, molho escabeche",Proteínas,100g,142,11.8,5,8,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+563,"Pescadinha, crua",Proteínas,100g,76,15.5,0,1.1,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+564,"Pintado, assado",Proteínas,100g,192,36.5,0,4,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+565,"Pintado, cru",Proteínas,100g,91,18.6,0,1.3,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+566,"Pintado, grelhado",Proteínas,100g,152,30.8,0,2.3,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+680,"Porco, bisteca, crua",Proteínas,100g,164,21.5,0,8,2,50,Médio,"Carne, Sem Glúten",Não,Sim,Não
+681,"Porco, bisteca, frita",Proteínas,100g,311,33.7,0,18.5,2,50,Médio,"Carne, Sem Glúten",Não,Sim,Não
+682,"Porco, bisteca, grelhada",Proteínas,100g,280,28.9,0,17.4,2,50,Médio,"Carne, Sem Glúten",Não,Sim,Não
+683,"Porco, costela, assada",Proteínas,100g,402,30.2,0,30.3,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+684,"Porco, costela, crua",Proteínas,100g,256,18,0,19.8,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+685,"Porco, lombo, assado",Proteínas,100g,210,35.7,0,6.4,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+686,"Porco, lombo, cru",Proteínas,100g,176,22.6,0,8.8,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+687,"Porco, orelha, salgada, crua",Proteínas,100g,258,18.5,0,19.9,2,50,Baixo,"Carne, Sem Glúten",Não,Sim,Não
+688,"Porco, pernil, assado",Proteínas,100g,262,32.1,0,13.9,2,50,Médio,"Carne, Sem Glúten",Não,Sim,Não
+689,"Porco, pernil, cru",Proteínas,100g,186,20.1,0,11.1,2,50,Médio,"Carne, Sem Glúten",Não,Sim,Não
+690,"Porco, rabo, salgado, cru",Proteínas,100g,377,15.6,0,34.5,2,50,Baixo,"Carne, Sem Glúten",Não,Sim,Não
+567,"Porquinho, cru",Proteínas,100g,93,20.5,0,0.6,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+691,"Presunto, com capa de gordura",Proteínas,100g,128,14.4,1.4,6.8,2,50,Médio,Carne,Não,Sim,Não
+692,"Presunto, sem capa de gordura",Proteínas,100g,94,14.3,2.1,2.7,2,50,Médio,Carne,Não,Sim,Não
+693,"Quibe, assado",Proteínas,100g,136,14.6,12.9,2.7,2,50,Médio,Carne,Não,Sim,Não
+694,"Quibe, cru",Proteínas,100g,109,12.4,10.8,1.7,2,50,Médio,Carne,Não,Sim,Não
+695,"Quibe, frito",Proteínas,100g,254,14.9,12.3,15.8,2,50,Médio,Carne,Não,Sim,Não
+696,Salame,Proteínas,100g,398,25.8,2.9,30.6,2,50,Alto,Carne,Não,Sim,Não
+568,"Salmão, filé, com pele, fresco, grelhado",Proteínas,100g,229,23.9,0,14,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+569,"Salmão, sem pele, fresco, cru",Proteínas,100g,170,19.3,0,9.7,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+570,"Salmão, sem pele, fresco, grelhado",Proteínas,100g,243,26.1,0,14.5,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+571,"Sardinha, assada",Proteínas,100g,164,32.2,0,3,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+572,"Sardinha, conserva em óleo",Proteínas,100g,285,15.9,0,24,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+573,"Sardinha, frita",Proteínas,100g,257,33.4,0,12.7,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+574,"Sardinha, inteira, crua",Proteínas,100g,114,21.1,0,2.7,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+697,"Toucinho, cru",Proteínas,100g,593,11.5,0,60.3,2,50,Médio,"Carne, Sem Glúten",Não,Sim,Não
+698,"Toucinho, frito",Proteínas,100g,697,27.3,0,64.3,2,50,Médio,"Carne, Sem Glúten",Não,Sim,Não
+575,"Tucunaré, filé, congelado, cru",Proteínas,100g,88,18,0,1.2,2,50,Alto,"Carne, Sem Glúten",Não,Sim,Não
+777,"Macaxeira, Cozida, Sem Óleo",Raiz,100g,125,0.6,30,0.3,3.5,2,Médio,científico,Sim,Sim,Sim
+775,Semente de Abóbora,Sementes,20g,114,5.8,2.2,9.3,1.1,5,Baixo,científico,Sim,Sim,Sim
+799,"Abbora, cabotian, cozida",Verduras,100g,48,1.4,10.8,0.7,2,50,Baixo,"Vegano, Sem Glten",Sim,Sim,Sim
+800,"Abbora, cabotian, crua",Verduras,100g,39,1.7,8.4,0.5,2,50,Baixo,"Vegano, Sem Glten",Sim,Sim,Sim
+801,"Abbora, menina brasileira, crua",Verduras,100g,14,0.6,3.3,0,2,50,Baixo,"Vegano, Sem Glten",Sim,Sim,Sim
+802,"Abbora, moranga, crua",Verduras,100g,12,1,2.7,0.1,2,50,Baixo,"Vegano, Sem Glten",Sim,Sim,Sim
+803,"Abbora, moranga, refogada",Verduras,100g,29,0.4,6,0.8,2,50,Baixo,"Vegano, Sem Glten",Sim,Sim,Sim
+804,"Abobora, pescoo, crua",Verduras,100g,24,0.7,6.1,0.1,2,50,Baixo,"Vegano, Sem Glten",Sim,Sim,Sim
+322,"Abobora, pescoço, crua",Verduras,100g,24,0.7,6.1,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+323,"Abobrinha, italiana, cozida",Verduras,100g,15,1.1,3,0.2,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+324,"Abobrinha, italiana, crua",Verduras,100g,19,1.1,4.3,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+325,"Abobrinha, italiana, refogada",Verduras,100g,24,1.1,4.2,0.8,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+326,"Abobrinha, paulista, crua",Verduras,100g,31,0.6,7.9,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+317,"Abóbora, cabotian, cozida",Verduras,100g,48,1.4,10.8,0.7,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+318,"Abóbora, cabotian, crua",Verduras,100g,39,1.7,8.4,0.5,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+319,"Abóbora, menina brasileira, crua",Verduras,100g,14,0.6,3.3,0,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+320,"Abóbora, moranga, crua",Verduras,100g,12,1,2.7,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+321,"Abóbora, moranga, refogada",Verduras,100g,29,0.4,6,0.8,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+327,"Acelga, crua",Verduras,100g,21,1.4,4.6,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+805,"Agrio, cru",Verduras,100g,17,2.7,2.3,0.2,2,50,Baixo,"Vegano, Sem Glten",Sim,Sim,Sim
+328,"Agrião, cru",Verduras,100g,17,2.7,2.3,0.2,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+329,"Aipo, cru",Verduras,100g,19,0.8,4.3,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+330,"Alface, americana, crua",Verduras,100g,9,0.6,1.7,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+331,"Alface, crespa, crua",Verduras,100g,11,1.3,1.7,0.2,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+332,"Alface, lisa, crua",Verduras,100g,14,1.7,2.4,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+333,"Alface, roxa, crua",Verduras,100g,13,0.9,2.5,0.2,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+334,"Alfavaca, crua",Verduras,100g,29,2.7,5.2,0.5,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+335,"Alho, cru",Verduras,100g,113,7,23.9,0.2,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+806,"Alho-por, cru",Verduras,100g,32,1.4,6.9,0.1,2,50,Baixo,"Vegano, Sem Glten",Sim,Sim,Sim
+336,"Alho-poró, cru",Verduras,100g,32,1.4,6.9,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+807,"Almeiro, cru",Verduras,100g,18,1.8,3.3,0.2,2,50,Baixo,"Vegano, Sem Glten",Sim,Sim,Sim
+808,"Almeiro, refogado",Verduras,100g,65,1.7,5.7,4.8,2,50,Baixo,"Vegano, Sem Glten",Sim,Sim,Sim
+337,"Almeirão, cru",Verduras,100g,18,1.8,3.3,0.2,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+338,"Almeirão, refogado",Verduras,100g,65,1.7,5.7,4.8,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+339,"Batata, baroa, cozida",Verduras,100g,80,0.9,18.9,0.2,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+340,"Batata, baroa, crua",Verduras,100g,101,1,24,0.2,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+341,"Batata, doce, cozida",Verduras,100g,77,0.6,18.4,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+342,"Batata, doce, crua",Verduras,100g,118,1.3,28.2,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+343,"Batata, frita, tipo chips, industrializada",Verduras,100g,543,5.6,51.2,36.6,2,50,Médio,"Vegano, Sem Glúten",Não,Sim,Não
+344,"Batata, inglesa, cozida",Verduras,100g,52,1.2,11.9,0,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+345,"Batata, inglesa, crua",Verduras,100g,64,1.8,14.7,0,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+346,"Batata, inglesa, frita",Verduras,100g,267,5,35.6,13.1,2,50,Médio,"Vegano, Sem Glúten",Não,Sim,Não
+809,"Batata, inglesa, saut",Verduras,100g,68,1.3,14.1,0.9,2,50,Baixo,"Vegano, Sem Glten",Sim,Sim,Sim
+347,"Batata, inglesa, sauté",Verduras,100g,68,1.3,14.1,0.9,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+348,"Berinjela, cozida",Verduras,100g,19,0.7,4.5,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+349,"Berinjela, crua",Verduras,100g,20,1.2,4.4,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+350,"Beterraba, cozida",Verduras,100g,32,1.3,7.2,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+351,"Beterraba, crua",Verduras,100g,49,1.9,11.1,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+810,"Brcolis, cozido",Verduras,100g,25,2.1,4.4,0.5,2,50,Baixo,"Vegano, Sem Glten",Sim,Sim,Sim
+811,"Brcolis, cru",Verduras,100g,25,3.6,4,0.3,2,50,Baixo,"Vegano, Sem Glten",Sim,Sim,Sim
+353,"Brócolis, cozido",Verduras,100g,25,2.1,4.4,0.5,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+354,"Brócolis, cru",Verduras,100g,25,3.6,4,0.3,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+812,"Car, cozido",Verduras,100g,78,1.5,18.9,0.1,2,50,Baixo,"Vegano, Sem Glten",Sim,Sim,Sim
+813,"Car, cru",Verduras,100g,96,2.3,23,0.1,2,50,Baixo,"Vegano, Sem Glten",Sim,Sim,Sim
+357,"Caruru, cru",Verduras,100g,34,3.2,6,0.6,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+355,"Cará, cozido",Verduras,100g,78,1.5,18.9,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+356,"Cará, cru",Verduras,100g,96,2.3,23,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+358,"Catalonha, crua",Verduras,100g,24,1.9,4.8,0.3,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+359,"Catalonha, refogada",Verduras,100g,63,2,4.8,4.8,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+360,"Cebola, crua",Verduras,100g,39,1.7,8.9,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+361,"Cebolinha, crua",Verduras,100g,20,1.9,3.4,0.4,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+362,"Cenoura, cozida",Verduras,100g,30,0.8,6.7,0.2,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+363,"Cenoura, crua",Verduras,100g,34,1.3,7.7,0.2,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+814,"Chicria, crua",Verduras,100g,14,1.1,2.9,0.1,2,50,Baixo,"Vegano, Sem Glten",Sim,Sim,Sim
+364,"Chicória, crua",Verduras,100g,14,1.1,2.9,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+365,"Chuchu, cozido",Verduras,100g,19,0.4,4.8,0,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+366,"Chuchu, cru",Verduras,100g,17,0.7,4.1,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+367,"Coentro, folhas desidratadas",Verduras,100g,309,20.9,48,10.4,2,50,Médio,"Vegano, Sem Glúten",Não,Sim,Não
+368,"Couve, manteiga, crua",Verduras,100g,27,2.9,4.3,0.5,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+369,"Couve, manteiga, refogada",Verduras,100g,90,1.7,8.7,6.6,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+371,"Couve-flor, cozida",Verduras,100g,19,1.2,3.9,0.3,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+370,"Couve-flor, crua",Verduras,100g,23,1.9,4.5,0.2,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+815,"Espinafre, Nova Zelndia, cru",Verduras,100g,16,2,2.6,0.2,2,50,Baixo,"Vegano, Sem Glten",Sim,Sim,Sim
+816,"Espinafre, Nova Zelndia, refogado",Verduras,100g,67,2.7,4.2,5.4,2,50,Baixo,"Vegano, Sem Glten",Sim,Sim,Sim
+372,"Espinafre, Nova Zelândia, cru",Verduras,100g,16,2,2.6,0.2,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+373,"Espinafre, Nova Zelândia, refogado",Verduras,100g,67,2.7,4.2,5.4,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+818,"Feijo, broto, cru",Verduras,100g,39,4.2,7.8,0.1,2,50,Baixo,"Vegano, Sem Glten",Sim,Sim,Sim
+378,"Feijão, broto, cru",Verduras,100g,39,4.2,7.8,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+379,"Inhame, cru",Verduras,100g,97,2.1,23.2,0.2,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+819,"Jil, cru",Verduras,100g,27,1.4,6.2,0.2,2,50,Baixo,"Vegano, Sem Glten",Sim,Sim,Sim
+380,"Jiló, cru",Verduras,100g,27,1.4,6.2,0.2,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+381,"Jurubeba, crua",Verduras,100g,126,4.4,23.1,3.9,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+382,"Mandioca, cozida",Verduras,100g,125,0.6,30.1,0.3,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+383,"Mandioca, crua",Verduras,100g,151,1.1,36.2,0.3,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+385,"Mandioca, frita",Verduras,100g,300,1.4,50.3,11.2,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+820,"Manjerico, cru",Verduras,100g,21,2,3.6,0.4,2,50,Baixo,"Vegano, Sem Glten",Sim,Sim,Sim
+386,"Manjericão, cru",Verduras,100g,21,2,3.6,0.4,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+387,"Maxixe, cru",Verduras,100g,14,1.4,2.7,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+388,"Mostarda, folha, crua",Verduras,100g,18,2.1,3.2,0.2,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+390,"Nabo, cru",Verduras,100g,18,1.2,4.1,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+821,"Palmito, juara, em conserva",Verduras,100g,23,1.8,4.3,0.4,2,50,Mdio,"Vegano, Sem Glten",Sim,Sim,Sim
+391,"Palmito, juçara, em conserva",Verduras,100g,23,1.8,4.3,0.4,2,50,Médio,"Vegano, Sem Glúten",Não,Sim,Não
+392,"Palmito, pupunha, em conserva",Verduras,100g,29,2.5,5.5,0.5,2,50,Médio,"Vegano, Sem Glúten",Não,Sim,Não
+395,"Pepino, cru",Verduras,100g,10,0.9,2,0,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+824,"Pimento, amarelo, cru",Verduras,100g,28,1.2,6,0.4,2,50,Baixo,"Vegano, Sem Glten",Sim,Sim,Sim
+825,"Pimento, verde, cru",Verduras,100g,21,1.1,4.9,0.2,2,50,Baixo,"Vegano, Sem Glten",Sim,Sim,Sim
+826,"Pimento, vermelho, cru",Verduras,100g,23,1,5.5,0.1,2,50,Baixo,"Vegano, Sem Glten",Sim,Sim,Sim
+396,"Pimentão, amarelo, cru",Verduras,100g,28,1.2,6,0.4,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+397,"Pimentão, verde, cru",Verduras,100g,21,1.1,4.9,0.2,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+398,"Pimentão, vermelho, cru",Verduras,100g,23,1,5.5,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+400,"Quiabo, cru",Verduras,100g,30,1.9,6.4,0.3,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+401,"Rabanete, cru",Verduras,100g,14,1.4,2.7,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+827,"Rcula, crua",Verduras,100g,13,1.8,2.2,0.1,2,50,Baixo,"Vegano, Sem Glten",Sim,Sim,Sim
+402,"Repolho, branco, cru",Verduras,100g,17,0.9,3.9,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+403,"Repolho, roxo, cru",Verduras,100g,31,1.9,7.2,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+404,"Repolho, roxo, refogado",Verduras,100g,42,1.8,7.6,1.2,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+405,"Rúcula, crua",Verduras,100g,13,1.8,2.2,0.1,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+406,"Salsa, crua",Verduras,100g,33,3.3,5.7,0.6,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+407,"Seleta de legumes, enlatada",Verduras,100g,57,3.4,12.7,0.4,2,50,Médio,"Vegano, Sem Glúten",Não,Sim,Não
+408,"Serralha, crua",Verduras,100g,30,2.7,4.9,0.7,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+409,"Taioba, crua",Verduras,100g,34,2.9,5.4,0.9,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+410,"Tomate, com semente, cru",Verduras,100g,15,1.1,3.1,0.2,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+411,"Tomate, extrato",Verduras,100g,61,2.4,15,0.2,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+412,"Tomate, molho industrializado",Verduras,100g,38,1.4,7.7,0.9,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+828,"Tomate, pur",Verduras,100g,28,1.4,6.9,0,2,50,Baixo,"Vegano, Sem Glten",Sim,Sim,Sim
+413,"Tomate, purê",Verduras,100g,28,1.4,6.9,0,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+414,"Tomate, salada",Verduras,100g,21,0.8,5.1,0,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
+415,"Vagem, crua",Verduras,100g,25,1.8,5.3,0.2,2,50,Baixo,"Vegano, Sem Glúten",Não,Sim,Não
