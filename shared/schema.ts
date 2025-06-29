@@ -166,7 +166,7 @@ export const insertReminderSettingsSchema = createInsertSchema(reminderSettings)
 
 // Foods table for scientific nutrition database
 export const foods = pgTable("foods", {
-  id: serial("id").primaryKey(),
+  id: integer("id").primaryKey(),
   name: varchar("name", { length: 255 }).notNull(),
   category: varchar("category", { length: 100 }).notNull(),
   portion: varchar("portion", { length: 50 }).notNull().default("100g"),
@@ -176,8 +176,8 @@ export const foods = pgTable("foods", {
   fats: real("fats").notNull(),
   fiber: real("fiber").default(0),
   sodium: real("sodium").default(0),
-  relativeCost: varchar("relative_cost", { length: 50 }).default("Médio"),
-  tag: varchar("tag", { length: 50 }).default("científico"),
+  cost: varchar("cost", { length: 50 }).default("Médio"),
+  dataSource: varchar("data_source", { length: 50 }).default("científico"),
   isVegan: boolean("is_vegan").default(false),
   isVegetarian: boolean("is_vegetarian").default(true),
   isGlutenFree: boolean("is_gluten_free").default(false),

@@ -1,0 +1,596 @@
+ID,Nome do Alimento,Categoria,Porção 100g,Calorias (kcal),Proteínas (g),Carboidratos (g),Gorduras (g),Fibras (g),Sódio (mg),Custo Relativo,Origem dos Dados,Vegano,Vegetariano,Sem Glúten
+1,ARROZ INTEGRAL COZIDO,Carboidratos Complexos,100g,124,"2,6","25,8",1,"2,7",1,Baixo,Científico,Sim,Sim,Sim
+2,ARROZ INTEGRAL CRU,Carboidratos Complexos,100g,360,"7,3","77,5","1,9","4,8",2,Baixo,Científico,Sim,Sim,Sim
+3,ARROZ TIPO 1 COZIDO,Carboidratos Complexos,100g,128,"2,5","28,1","0,2","1,6",1,Baixo,Científico,Sim,Sim,Sim
+4,ARROZ TIPO 1 CRU,Carboidratos Complexos,100g,358,"7,2","78,8","0,3","1,6",1,Baixo,Científico,Sim,Sim,Sim
+5,ARROZ TIPO 2 COZIDO,Carboidratos Complexos,100g,130,"2,6","28,2","0,4","1,1",2,Baixo,Científico,Sim,Sim,Sim
+6,ARROZ TIPO 2 CRU,Carboidratos Complexos,100g,358,"7,2","78,9","0,3","1,7",1,Baixo,Científico,Sim,Sim,Sim
+7,AVEIA FLOCOS CRUA,Carboidratos Complexos,100g,394,"13,9","66,6","8,5","9,1",5,Médio,Científico,Sim,Sim,Não
+8,BISCOITO DOCE MAISENA,Industrializado Processados,100g,443,"8,1","75,2",12,"2,1",352,Médio,Científico,Não,Não,Não
+9,BISCOITO DOCE RECHEADO CHOCOLATE,Industrializado Ultra Processado,100g,472,"6,4","70,5","19,6",3,239,Médio,Científico,Não,Não,Não
+10,BISCOITO DOCE RECHEADO MORANGO,Industrializado Ultra Processado,100g,471,"5,7",71,"19,6","1,5",230,Médio,Científico,Não,Não,Não
+11,BISCOITO DOCE WAFER CHOCOLATE,Industrializado Ultra Processado,100g,502,"5,6","67,5","24,7","1,8",137,Médio,Científico,Não,Não,Não
+12,BISCOITO DOCE WAFER MORANGO,Industrializado Ultra Processado,100g,513,"4,5","67,4","26,4","0,8",120,Médio,Científico,Não,Não,Não
+13,BISCOITO SALGADO CREAM CRACKER,Industrializado Processados,100g,432,"10,1","68,7","14,4","2,5",854,Médio,Científico,Não,Não,Não
+14,BOLO DE TRIGO PRONTO,Industrializado Processados,100g,419,"6,2","84,7","6,1","1,7",463,Médio,Científico,Não,Não,Não
+15,BOLO DE MANDIOCA PRONTO,Industrializado Processados,100g,324,"4,4","47,9","12,7","0,7",111,Médio,Científico,Não,Não,Sim
+16,BOLO DE CHOCOLATE PRONTO ,Industrializado Processados,100g,410,"6,2","54,7","18,5","1,4",283,Médio,Científico,Não,Não,Não
+17,BOLO DE COCO PRONTO,Industrializado Processados,100g,333,"5,7","52,3","11,3","1,1",190,Médio,Científico,Não,Não,Sim
+18,BOLO DE MILHO PRONTO,Industrializado Processados,100g,311,"4,8","45,1","12,4","0,7",134,Médio,Científico,Não,Não,Sim
+19,CANJICA BRANCA CRUA,Carboidratos Complexos,100g,358,"7,2","78,1",1,"5,5",1,Baixo,Científico,Sim,Sim,Sim
+20,CANJICA COM LEITE INTEGRAL,Mistura Láctea,100g,112,"2,4","23,6","1,2","1,2",28,Médio,Científico,Não,Sim,Sim
+21,FLOCOS DE MILHO COM SAL,Industrializado Processados,100g,370,"7,3","80,8","1,6","5,3",272,Médio,Científico,Sim,Sim,Sim
+22,FLOCOS DE MILHO SEM SAL,Industrializado Processados,100g,363,"6,9","80,4","1,2","1,8",31,Médio,Científico,Sim,Sim,Sim
+23,CEREAIS DE MILHO PARA MINGAU INFANTIL,Industrializado Processados,100g,394,"6,4","87,3","1,1","3,2",399,Médio,Científico,Sim,Sim,Sim
+24,CEREAIS DE VITAMINAS MISTURA,Industrializado Processados,100g,381,"8,9","81,6","2,1",5,1163,Médio,Científico,Sim,Sim,Não
+25,CEREAL DE MILHO MATINAL,Industrializado Processados,100g,365,"7,2","83,8",1,"4,1",655,Médio,Científico,Sim,Sim,Sim
+26,CEREAL DE MILHO MATINAL COM AÇÚCAR,Industrializado Ultra Processado,100g,377,"4,7","88,8","0,7","2,1",405,Médio,Científico,Sim,Sim,Sim
+27,CREME DE ARROZ EM PÓ,Industrializado Processados,100g,386,7,"83,9","1,2","1,1",1,Médio,Científico,Sim,Sim,Sim
+28,CREME DE MILHO EM PÓ,Industrializado Processados,100g,333,"4,8","86,1","1,6","3,7",594,Médio,Científico,Sim,Sim,Sim
+29,CANJICA DE MILHO VERDE,Mistura Láctea,100g,78,"2,4","13,9","1,6","0,5",21,Baixo,Científico,Não,Sim,Sim
+30,CANJICA DE MILHO VERDE MISTURA,Industrializado Processados,100g,402,"2,2","79,8","13,4","2,5",223,Médio,Científico,Não,Sim,Sim
+31,FARINHA DE ARROZ ENRIQUECIDA,Industrializado Processados,100g,363,"1,3","85,5","0,3","0,6",17,Médio,Científico,Sim,Sim,Sim
+32,FARINHA DE CENTEIO INTEGRAL,Carboidratos Complexos,100g,336,"12,5","73,3","1,8","15,5",41,Médio,Científico,Sim,Sim,Não
+33,FARINHA DE MILHO AMARELA,Carboidratos Complexos,100g,351,"7,2","79,1","1,5","5,5",45,Baixo,Científico,Sim,Sim,Sim
+34,FARINHA DE ROSCA,Industrializado Processados,100g,371,"11,4","75,8","1,5","4,8",333,Médio,Científico,Não,Não,Não
+35,FARINHA DE TRIGO,Carboidratos Complexos,100g,360,"9,8","75,1","1,4","2,3",1,Baixo,Científico,Sim,Sim,Não
+36,FARINHA LÁCTEA CEREAIS,Mistura Láctea,100g,415,"11,9","77,8","5,8","1,9",125,Médio,Científico,Não,Sim,Não
+37,LASANHA MASSA FRESCA COZIDA,Carboidratos Complexos,100g,164,"5,8","32,5","1,2","1,6",207,Médio,Científico,Não,Não,Não
+38,LASANHA MASSA FRESCA CRUA,Carboidratos Complexos,100g,220,7,"45,1","1,3","1,6",667,Médio,Científico,Não,Não,Não
+39,MACARRÃO INSTANTÂNEO,Industrializado Ultra Processado,100g,436,"8,8","62,4","17,2","5,6",1516,Baixo,Científico,Não,Não,Não
+40,MACARRÃO TRIGO CRU,Carboidratos Complexos,100g,371,10,"77,9","1,3","2,9",7,Baixo,Científico,Sim,Sim,Não
+41,MACARRÃO TRIGO CRU COM OVOS,Carboidratos Complexos,100g,371,"10,3","76,6",2,"2,3",15,Médio,Científico,Não,Sim,Não
+42,MILHO AMIDO CRU,Carboidratos Simples,100g,361,"0,6","87,1",0,"0,7",8,Baixo,Científico,Sim,Sim,Sim
+43,MILHO FUBÁ CRU,Carboidratos Complexos,100g,353,"7,2","78,9","1,9","4,7",0,Baixo,Científico,Sim,Sim,Sim
+44,MILHO VERDE CRU,Alimento In Natura,100g,138,"6,6","28,6","0,6","3,9",1,Baixo,Científico,Sim,Sim,Sim
+45,MILHO VERDE ENLATADO,Industrializado Processados,100g,98,"3,2","17,1","2,4","4,6",260,Médio,Científico,Sim,Sim,Sim
+46,MINGAU TRADICIONAL PÓ,Industrializado Processados,100g,373,"0,6","89,3","0,4","0,9",15,Médio,Científico,Sim,Sim,Sim
+47,PAMONHA BARRA,Carboidratos Complexos,100g,171,"2,6","30,7","4,8","2,4",132,Baixo,Científico,Sim,Sim,Sim
+48,PÃO DE FORMA DE AVEIA,Carboidratos Complexos,100g,343,"12,4","59,6","5,7",6,606,Médio,Científico,Sim,Sim,Não
+49,PÃO DE SOJA,Carboidratos Complexos,100g,309,"11,3","56,5","3,6","5,7",663,Médio,Científico,Sim,Sim,Não
+50,PÃO DE  FORMA DE GLÚTEN,Carboidratos Complexos,100g,253,12,"44,1","2,7","2,5",22,Alto,Científico,Sim,Sim,Não
+51,PÃO DE  FORMA DE MILHO,Carboidratos Complexos,100g,292,"8,3","56,4","3,1","4,3",507,Médio,Científico,Sim,Sim,Sim
+52,PÃO DE TRIGO INTEGRAL,Carboidratos Complexos,100g,253,"9,4","49,9","3,7","6,9",506,Médio,Científico,Sim,Sim,Não
+53,PÃO DE TRIGO FRANCÊS,Carboidratos Complexos,100g,300,8,"58,6","3,1","2,3",648,Baixo,Científico,Sim,Sim,Não
+54,PÃO DE TRIGO SOVADO,Carboidratos Complexos,100g,311,"8,4","61,5","2,8","2,4",431,Baixo,Científico,Não,Sim,Não
+55,PASTEL DE CARNE CRU,Industrializado Processados,100g,289,"10,7",42,"8,8",1,1309,Médio,Científico,Não,Não,Não
+56,PASTEL DE CARNE FRITO,Industrializado Processados,100g,388,"10,1","43,8","20,1",1,1040,Médio,Científico,Não,Não,Não
+57,PASTEL DE QUEIJO CRU,Industrializado Processados,100g,308,"9,9","45,9","9,6","1,1",985,Médio,Científico,Não,Sim,Não
+58,PASTEL DE QUEIJO FRITO,Industrializado Processados,100g,422,"8,7","48,1","22,7","0,9",821,Médio,Científico,Não,Sim,Não
+59,PASTEL MASSA CRUA,Carboidratos Complexos,100g,310,"6,9","57,4","5,5","1,4",1344,Médio,Científico,Não,Não,Não
+60,PASTEL MASSA FRITA,Carboidratos Complexos,100g,570,6,"49,3","40,9","1,3",1175,Médio,Científico,Não,Não,Não
+61,PIPOCA COM ÓLEO SEM SAL,Carboidratos Complexos,100g,448,"9,9","70,3","15,9","14,3",4,Baixo,Científico,Sim,Sim,Sim
+62,POLENTA PRÉ-COZIDA,Carboidratos Complexos,100g,103,"2,3","23,3","0,3","2,4",442,Baixo,Científico,Sim,Sim,Sim
+63,TORRADA PÃO FRANCÊS,Carboidratos Complexos,100g,377,"10,5","74,6","3,3","3,4",829,Médio,Científico,Sim,Sim,Não
+64,ABÓBORA CABOTIAN COZIDA,Verduras,100g,48,"1,4","10,8","0,7","2,5",1,Baixo,Científico,Sim,Sim,Sim
+65,ABÓBORA CABOTIAN CRUA,Verduras,100g,39,"1,7","8,4","0,5","2,2",0,Baixo,Científico,Sim,Sim,Sim
+66,ABÓBORA MENINA BRASILEIRA CRUA,Verduras,100g,14,"0,6","3,3",0,"1,2",0,Baixo,Científico,Sim,Sim,Sim
+67,ABÓBORA MORANGA CRUA,Verduras,100g,12,1,"2,7","0,1","1,7",0,Baixo,Científico,Sim,Sim,Sim
+68,ABÓBORA MORANGA REFOGADA,Verduras,100g,29,"0,4",6,"0,8","1,5",3,Baixo,Científico,Sim,Sim,Sim
+69,ABÓBORA PESCOÇO CRUA,Verduras,100g,24,"0,7","6,1","0,1","2,3",1,Baixo,Científico,Sim,Sim,Sim
+70,ABOBRINHA ITALIANA COZIDA,Verduras,100g,15,"1,1",3,"0,2","1,6",1,Baixo,Científico,Sim,Sim,Sim
+71,ABOBRINHA ITALIANA CRUA,Verduras,100g,19,"1,1","4,3","0,1","1,4",0,Baixo,Científico,Sim,Sim,Sim
+72,ABOBRINHA ITALIANA REFOGADA,Verduras,100g,24,"1,1","4,2","0,8","1,4",2,Baixo,Científico,Sim,Sim,Sim
+73,ABOBRINHA PAULISTA CRUA,Verduras,100g,31,"0,6","7,9","0,1","2,6",1,Baixo,Científico,Sim,Sim,Sim
+74,ACELGA CRUA,Verduras,100g,21,"1,4","4,6","0,1","1,1",1,Baixo,Científico,Sim,Sim,Sim
+75,AGRIÃO CRU,Verduras,100g,17,"2,7","2,3","0,2","2,1",7,Baixo,Científico,Sim,Sim,Sim
+76,AIPO CRU,Verduras,100g,19,"0,8","4,3","0,1",1,10,Médio,Científico,Sim,Sim,Sim
+77,ALFACE AMERICANA CRUA,Verduras,100g,9,"0,6","1,7","0,1",1,7,Baixo,Científico,Sim,Sim,Sim
+78,ALFACE CRESPA CRUA,Verduras,100g,11,"1,3","1,7","0,2","1,8",3,Baixo,Científico,Sim,Sim,Sim
+79,ALFACE LISA CRUA,Verduras,100g,14,"1,7","2,4","0,1","2,3",4,Baixo,Científico,Sim,Sim,Sim
+80,ALFACE ROXA CRUA,Verduras,100g,13,"0,9","2,5","0,2",2,7,Baixo,Científico,Sim,Sim,Sim
+81,ALFAVACA CRUA,Verduras,100g,29,"2,7","5,2","0,5","4,1",5,Médio,Científico,Sim,Sim,Sim
+82,ALHO CRU,Verduras,100g,113,7,"23,9","0,2","4,3",5,Médio,Científico,Sim,Sim,Sim
+83,ALHO-PORÓ CRU,Verduras,100g,32,"1,4","6,9","0,1","2,5",2,Médio,Científico,Sim,Sim,Sim
+84,ALMEIRÃO CRU,Verduras,100g,18,"1,8","3,3","0,2","2,6",2,Baixo,Científico,Sim,Sim,Sim
+85,ALMEIRÃO REFOGADO,Verduras,100g,65,"1,7","5,7","4,8","3,4",15,Baixo,Científico,Sim,Sim,Sim
+86,BATATA BAROA COZIDA,Carboidratos Complexos,100g,80,"0,9","18,9","0,2","1,8",2,Baixo,Científico,Sim,Sim,Sim
+87,BATATA BAROA CRUA,Carboidratos Complexos,100g,101,1,24,"0,2","2,1",0,Baixo,Científico,Sim,Sim,Sim
+88,BATATA DOCE COZIDA,Carboidratos Complexos,100g,77,"0,6","18,4","0,1","2,2",3,Baixo,Científico,Sim,Sim,Sim
+89,BATATA DOCE CRUA,Carboidratos Complexos,100g,118,"1,3","28,2","0,1","2,6",9,Baixo,Científico,Sim,Sim,Sim
+90,BATATA FRITA CHIPS INDUSTRIALIZADA,Industrializado Ultra Processado,100g,543,"5,6","51,2","36,6","2,5",607,Médio,Científico,Sim,Sim,Sim
+91,BATATA INGLESA COZIDA,Carboidratos Complexos,100g,52,"1,2","11,9",0,"1,3",2,Baixo,Científico,Sim,Sim,Sim
+92,BATATA INGLESA CRUA,Carboidratos Complexos,100g,64,"1,8","14,7",0,"1,2",0,Baixo,Científico,Sim,Sim,Sim
+93,BATATA INGLESA FRITA,Carboidratos Complexos,100g,267,5,"35,6","13,1","8,1",2,Baixo,Científico,Sim,Sim,Sim
+94,BATATA INGLESA SAUTÉ,Carboidratos Complexos,100g,68,"1,3","14,1","0,9","1,4",8,Baixo,Científico,Sim,Sim,Sim
+95,BERINJELA COZIDA,Verduras,100g,19,"0,7","4,5","0,1","2,5",1,Baixo,Científico,Sim,Sim,Sim
+96,BERINJELA CRUA,Verduras,100g,20,"1,2","4,4","0,1","2,9",0,Baixo,Científico,Sim,Sim,Sim
+97,BETERRABA COZIDA,Verduras,100g,32,"1,3","7,2","0,1","1,9",23,Baixo,Científico,Sim,Sim,Sim
+98,BETERRABA CRUA,Verduras,100g,49,"1,9","11,1","0,1","3,4",10,Baixo,Científico,Sim,Sim,Sim
+99,BISCOITO DE POLVILHO DOCE,Industrializado Processados,100g,438,"1,3","80,5","12,2","1,2",98,Médio,Científico,Não,Sim,Sim
+100,BRÓCOLIS COZIDO,Verduras,100g,25,"2,1","4,4","0,5","3,4",2,Médio,Científico,Sim,Sim,Sim
+101,BRÓCOLIS CRU,Verduras,100g,25,"3,6",4,"0,3","2,9",3,Médio,Científico,Sim,Sim,Sim
+102,CARÁ COZIDO,Carboidratos Complexos,100g,78,"1,5","18,9","0,1","2,6",1,Baixo,Científico,Sim,Sim,Sim
+103,CARÁ CRU,Carboidratos Complexos,100g,96,"2,3",23,"0,1","7,3",0,Baixo,Científico,Sim,Sim,Sim
+104,CARURU CRU,Carboidratos Complexos,100g,34,"3,2",6,"0,6","4,5",14,Médio,Científico,Sim,Sim,Sim
+105,CATALONHA CRUA,Verduras,100g,24,"1,9","4,8","0,3",2,9,Médio,Científico,Sim,Sim,Sim
+106,CATALONHA REFOGADA,Verduras,100g,63,2,"4,8","4,8","3,7",25,Médio,Científico,Sim,Sim,Sim
+107,CEBOLA CRUA,Verduras,100g,39,"1,7","8,9","0,1","2,2",1,Baixo,Científico,Sim,Sim,Sim
+108,CEBOLINHA CRUA,Verduras,100g,20,"1,9","3,4","0,4","3,6",2,Baixo,Científico,Sim,Sim,Sim
+109,CENOURA COZIDA,Verduras,100g,30,"0,8","6,7","0,2","2,6",8,Baixo,Científico,Sim,Sim,Sim
+110,CENOURA CRUA,Verduras,100g,34,"1,3","7,7","0,2","3,2",3,Baixo,Científico,Sim,Sim,Sim
+111,CHICÓRIA CRUA,Verduras,100g,14,"1,1","2,9","0,1","2,2",14,Baixo,Científico,Sim,Sim,Sim
+112,CHUCHU COZIDO,Verduras,100g,19,"0,4","4,8",0,1,2,Baixo,Científico,Sim,Sim,Sim
+113,CHUCHU CRU,Verduras,100g,17,"0,7","4,1","0,1","1,3",0,Baixo,Científico,Sim,Sim,Sim
+114,COENTRO FOLHAS DESIDRATADAS,Verduras,100g,309,"20,9",48,"10,4","37,3",18,Alto,Científico,Sim,Sim,Sim
+115,COUVE MANTEIGA CRUA,Verduras,100g,27,"2,9","4,3","0,5","3,1",6,Baixo,Científico,Sim,Sim,Sim
+116,COUVE MANTEIGA REFOGADA,Verduras,100g,90,"1,7","8,7","6,6","5,7",11,Baixo,Científico,Sim,Sim,Sim
+117,COUVE-FLOR CRUA,Verduras,100g,23,"1,9","4,5","0,2","2,4",3,Médio,Científico,Sim,Sim,Sim
+118,COUVE-FLOR COZIDA,Verduras,100g,19,"1,2","3,9","0,3","2,1",2,Médio,Científico,Sim,Sim,Sim
+119,ESPINAFRE NOVA ZELÂNDIA CRU,Verduras,100g,16,2,"2,6","0,2","2,1",17,Baixo,Científico,Sim,Sim,Sim
+120,ESPINAFRE NOVA ZELÂNDIA REFOGADO,Verduras,100g,67,"2,7","4,2","5,4","2,5",47,Baixo,Científico,Sim,Sim,Sim
+121,FARINHA DE MANDIOCA CRUA,Carboidratos Complexos,100g,361,"1,6","87,9","0,3","6,4",1,Baixo,Científico,Sim,Sim,Sim
+122,FARINHA DE MANDIOCA TORRADA,Carboidratos Complexos,100g,365,"1,2","89,2","0,3","6,5",10,Baixo,Científico,Sim,Sim,Sim
+123,FARINHA DE PUBA,Carboidratos Complexos,100g,360,"1,6","87,3","0,5","4,2",4,Baixo,Científico,Sim,Sim,Sim
+124,FÉCULA DE MANDIOCA,Carboidratos Simples,100g,331,"0,5","81,1","0,3","0,6",2,Baixo,Científico,Sim,Sim,Sim
+125,FEIJÃO BROTO CRU,Proteína Vegetal,100g,39,"4,2","7,8","0,1",2,2,Baixo,Científico,Sim,Sim,Sim
+126,INHAME CRU,Verduras,100g,97,"2,1","23,2","0,2","1,7",0,Baixo,Científico,Sim,Sim,Sim
+127,JILÓ CRU,Verduras,100g,27,"1,4","6,2","0,2","4,8",0,Baixo,Científico,Sim,Sim,Sim
+128,JURUBEBA CRUA,Verduras,100g,126,"4,4","23,1","3,9","23,9",1,Médio,Científico,Sim,Sim,Sim
+129,MANDIOCA COZIDA,Verduras,100g,125,"0,6","30,1","0,3","1,6",1,Baixo,Científico,Sim,Sim,Sim
+130,MANDIOCA CRUA,Verduras,100g,151,"1,1","36,2","0,3","1,9",2,Baixo,Científico,Sim,Sim,Sim
+131,MANDIOCA FAROFA TEMPERADA,Carboidratos Complexos,100g,406,"2,1","80,3","9,1","7,8",575,Baixo,Científico,Sim,Sim,Sim
+132,MANDIOCA FRITA,Verduras,100g,300,"1,4","50,3","11,2","1,9",9,Baixo,Científico,Sim,Sim,Sim
+133,MANJERICÃO CRU,Verduras,100g,21,2,"3,6","0,4","3,3",4,Médio,Científico,Sim,Sim,Sim
+134,MAXIXE CRU,Verduras,100g,14,"1,4","2,7","0,1","2,2",11,Baixo,Científico,Sim,Sim,Sim
+135,MOSTARDA FOLHA CRUA,Verduras,100g,18,"2,1","3,2","0,2","1,9",3,Baixo,Científico,Sim,Sim,Sim
+136,NHOQUE BATATA COZIDO,Carboidratos Complexos,100g,181,"5,9","36,8","1,9","1,8",7,Médio,Científico,Não,Sim,Não
+137,NABO CRU,Verduras,100g,18,"1,2","4,1","0,1","2,6",2,Baixo,Científico,Sim,Sim,Sim
+138,PALMITO JUÇARA CONSERVA,Verduras,100g,23,"1,8","4,3","0,4","3,2",514,Alto,Científico,Sim,Sim,Sim
+139,PALMITO PUPUNHA CONSERVA,Verduras,100g,29,"2,5","5,5","0,5","2,6",563,Alto,Científico,Sim,Sim,Sim
+140,PÃO DE QUEIJO ASSADO,Carboidratos Complexos,100g,363,"5,1","34,2","24,6","0,6",773,Médio,Científico,Não,Sim,Sim
+141,PÃO DE QUEIJO CRU,Carboidratos Complexos,100g,295,"3,6","38,5",14,1,405,Médio,Científico,Não,Sim,Sim
+142,PEPINO CRU,Verduras,100g,10,"0,9",2,0,"1,1",0,Baixo,Científico,Sim,Sim,Sim
+143,PIMENTÃO AMARELO CRU,Verduras,100g,28,"1,2",6,"0,4","1,9",0,Baixo,Científico,Sim,Sim,Sim
+144,PIMENTÃO VERDE CRU,Verduras,100g,21,"1,1","4,9","0,2","2,6",0,Baixo,Científico,Sim,Sim,Sim
+145,PIMENTÃO VERMELHO CRU,Verduras,100g,23,1,"5,5","0,1","1,6",0,Baixo,Científico,Sim,Sim,Sim
+146,POLVILHO DOCE,Carboidratos Simples,100g,351,"0,4","86,8",0,"0,2",2,Baixo,Científico,Sim,Sim,Sim
+147,QUIABO CRU,Verduras,100g,30,"1,9","6,4","0,3","4,6",1,Baixo,Científico,Sim,Sim,Sim
+148,RABANETE CRU,Verduras,100g,14,"1,4","2,7","0,1","2,2",11,Baixo,Científico,Sim,Sim,Sim
+149,REPOLHO BRANCO CRU,Verduras,100g,17,"0,9","3,9","0,1","1,9",4,Baixo,Científico,Sim,Sim,Sim
+150,REPOLHO ROXO CRU,Verduras,100g,31,"1,9","7,2","0,1",2,2,Baixo,Científico,Sim,Sim,Sim
+151,REPOLHO ROXO REFOGADO,Verduras,100g,42,"1,8","7,6","1,2","1,8",3,Baixo,Científico,Sim,Sim,Sim
+152,RÚCULA CRUA,Verduras,100g,13,"1,8","2,2","0,1","1,7",9,Baixo,Científico,Sim,Sim,Sim
+153,SALSA CRUA,Verduras,100g,33,"3,3","5,7","0,6","1,9",2,Baixo,Científico,Sim,Sim,Sim
+154,SELETA DE LEGUMES ENLATADA,Verduras,100g,57,"3,4","12,7","0,4","3,1",398,Médio,Científico,Sim,Sim,Sim
+155,SERRALHA CRUA,Verduras,100g,30,"2,7","4,9","0,7","3,5",19,Baixo,Científico,Sim,Sim,Sim
+156,TAIOBA CRUA,Verduras,100g,34,"2,9","5,4","0,9","4,5",1,Baixo,Científico,Sim,Sim,Sim
+157,TOMATE COM SEMENTE CRU,Verduras,100g,15,"1,1","3,1","0,2","1,2",1,Baixo,Científico,Sim,Sim,Sim
+158,TOMATE EXTRATO,Verduras,100g,61,"2,4",15,"0,2","2,8",498,Médio,Científico,Sim,Sim,Sim
+159,TOMATE MOLHO INDUSTRIALIZADO,Industrializado Processados,100g,38,"1,4","7,7","0,9","3,1",418,Médio,Científico,Sim,Sim,Sim
+160,TOMATE PURÊ,Verduras,100g,28,"1,4","6,9",0,1,104,Médio,Científico,Sim,Sim,Sim
+161,TOMATE SALADA,Verduras,100g,21,"0,8","5,1",0,"2,3",5,Baixo,Científico,Sim,Sim,Sim
+162,VAGEM CRUA,Verduras,100g,25,"1,8","5,3","0,2","2,4",0,Baixo,Científico,Sim,Sim,Sim
+163,ABACATE CRU,Frutas,100g,96,"1,2",6,"8,4","6,3",0,Médio,Científico,Sim,Sim,Sim
+164,ABACAXI CRU,Frutas Ricas em Água,100g,48,"0,9","12,3","0,1",1,0,Baixo,Científico,Sim,Sim,Sim
+165,ABACAXI POLPA CONGELADA,Frutas Ricas em Água,100g,31,"0,5","7,8","0,1","0,3",1,Médio,Científico,Sim,Sim,Sim
+166,ABIU CRU,Frutas,100g,62,"0,8","14,9","0,7","1,7",0,Médio,Científico,Sim,Sim,Sim
+167,AÇAÍ POLPA COM XAROPE,Industrializado Processados,100g,110,"0,7","21,5","3,7","1,7",15,Médio,Científico,Sim,Sim,Sim
+168,AÇAÍ POLPA CONGELADA,Frutas,100g,58,"0,8","6,2","3,9","2,6",5,Médio,Científico,Sim,Sim,Sim
+169,ACEROLA CRUA,Frutas Ácidas,100g,33,"0,9",8,"0,2","1,5",0,Baixo,Científico,Sim,Sim,Sim
+170,ACEROLA POLPA CONGELADA,Bebida Não Alcoólica,100g,22,"0,6","5,5",0,"0,7",1,Médio,Científico,Sim,Sim,Sim
+171,AMEIXA CALDA ENLATADA,Industrializado Processados,100g,183,"0,4","46,9",0,"0,5",3,Médio,Científico,Sim,Sim,Sim
+172,AMEIXA CRUA,Frutas,100g,53,"0,8","13,9",0,"2,4",0,Médio,Científico,Sim,Sim,Sim
+173,AMEIXA EM CALDA ENLATADA DRENADA,Industrializado Processados,100g,177,1,"47,7","0,3","4,5",3,Médio,Científico,Sim,Sim,Sim
+174,ATEMÓIA CRUA,Frutas,100g,97,1,"25,3","0,3","2,1",1,Médio,Científico,Sim,Sim,Sim
+175,BANANA DA TERRA CRUA,Frutas,100g,128,"1,4","33,7","0,2","1,5",0,Baixo,Científico,Sim,Sim,Sim
+176,BANANA DOCE EM BARRA,Industrializado Processados,100g,280,"2,2","75,7","0,1","3,8",10,Médio,Científico,Sim,Sim,Sim
+177,BANANA FIGO CRUA,Frutas,100g,105,"1,1","27,8","0,1","2,8",0,Baixo,Científico,Sim,Sim,Sim
+178,BANANA MAÇÃ CRUA,Frutas,100g,87,"1,8","22,3","0,1","2,6",0,Baixo,Científico,Sim,Sim,Sim
+179,BANANA NANICA CRUA,Frutas,100g,92,"1,4","23,8","0,1","1,9",0,Baixo,Científico,Sim,Sim,Sim
+180,BANANA OURO CRUA,Frutas,100g,112,"1,5","29,3","0,2",2,0,Baixo,Científico,Sim,Sim,Sim
+181,BANANA PACOVA CRUA,Frutas,100g,78,"1,2","20,3","0,1",2,1,Baixo,Científico,Sim,Sim,Sim
+182,BANANA PRATA CRUA,Frutas,100g,98,"1,3",26,"0,1",2,0,Baixo,Científico,Sim,Sim,Sim
+183,CACAU CRU,Frutas,100g,74,1,"19,4","0,1","2,2",1,Médio,Científico,Sim,Sim,Sim
+184,CAJÁ-MANGA CRU,Frutas,100g,46,"1,3","11,4",0,"2,6",1,Médio,Científico,Sim,Sim,Sim
+185,CAJÁ POLPA CONGELADA,Frutas,100g,26,"0,6","6,4","0,2","1,4",7,Médio,Científico,Sim,Sim,Sim
+186,CAJU CRU,Frutas,100g,43,1,"10,3","0,3","1,7",3,Baixo,Científico,Sim,Sim,Sim
+187,CAJU POLPA CONGELADA,Bebida Não Alcoólica,100g,37,"0,5","9,4","0,2","0,8",4,Médio,Científico,Sim,Sim,Sim
+188,CAJU SUCO CONCENTRADO ENVASADO,Bebida Não Alcoólica,100g,45,"0,4","10,7","0,2","0,6",45,Médio,Científico,Sim,Sim,Sim
+189,CAQUI CHOCOLATE CRU,Frutas,100g,71,"0,4","19,3","0,1","6,5",2,Médio,Científico,Sim,Sim,Sim
+190,CARAMBOLA CRUA,Frutas Ricas em Água,100g,46,"0,9","11,5","0,2",2,4,Médio,Científico,Sim,Sim,Sim
+191,CIRIGUELA CRUA,Frutas,100g,76,"1,4","18,9","0,4","3,9",2,Médio,Científico,Sim,Sim,Sim
+192,CUPUAÇU CRU,Frutas,100g,49,"1,2","10,4",1,"3,1",3,Médio,Científico,Sim,Sim,Sim
+193,CUPUAÇU POLPA CONGELADA,Frutas,100g,49,"0,8","11,4","0,6","1,6",1,Médio,Científico,Sim,Sim,Sim
+194,FIGO CRU,Frutas,100g,41,1,"10,2","0,2","1,8",0,Médio,Científico,Sim,Sim,Sim
+195,FIGO ENLATADO EM CALDA,Industrializado Processados,100g,184,"0,6","50,3","0,2",2,7,Médio,Científico,Sim,Sim,Sim
+196,FRUTA-PÃO CRUA,Frutas,100g,67,"1,1","17,2","0,2","5,5",1,Baixo,Científico,Sim,Sim,Sim
+197,GOIABA BRANCA COM CASCA CRUA,Frutas Ricas em Fibras,100g,52,"0,9","12,4","0,5","6,3",0,Baixo,Científico,Sim,Sim,Sim
+198,GOIABA DOCE EM PASTA,Industrializado Processados,100g,269,"0,6","74,1",0,"3,7",4,Médio,Científico,Sim,Sim,Sim
+199,GOIABA DOCE CASCÃO,Industrializado Processados,100g,286,"0,4","78,7","0,1","4,4",11,Médio,Científico,Sim,Sim,Sim
+200,GOIABA VERMELHA COM CASCA CRUA,Frutas Ricas em Fibras,100g,54,"1,1",13,"0,4","6,2",0,Baixo,Científico,Sim,Sim,Sim
+201,GRAVIOLA CRUA,Frutas,100g,62,"0,8","15,8","0,2","1,9",4,Médio,Científico,Sim,Sim,Sim
+202,GRAVIOLA POLPA CONGELADA,Frutas,100g,38,"0,6","9,8","0,1","1,2",3,Médio,Científico,Sim,Sim,Sim
+203,JABUTICABA CRUA,Frutas,100g,58,"0,6","15,3","0,1","2,3",0,Baixo,Científico,Sim,Sim,Sim
+204,JACA CRUA,Frutas,100g,88,"1,4","22,5","0,3","2,4",2,Baixo,Científico,Sim,Sim,Sim
+205,JAMBO CRU,Frutas Ricas em Água,100g,27,"0,9","6,5","0,1","5,1",22,Baixo,Científico,Sim,Sim,Sim
+206,JAMELÃO CRU,Frutas,100g,41,"0,5","10,6","0,1","1,8",1,Baixo,Científico,Sim,Sim,Sim
+207,KIWI CRU,Frutas Ácidas,100g,51,"1,3","11,5","0,6","2,7",0,Alto,Científico,Sim,Sim,Sim
+208,LARANJA BAÍA CRUA,Frutas Ácidas,100g,45,1,"11,5","0,1","1,1",0,Baixo,Científico,Sim,Sim,Sim
+209,LARANJA BAÍA SUCO,Bebida Não Alcoólica,100g,37,"0,7","8,7",0,0,0,Baixo,Científico,Sim,Sim,Sim
+210,LARANJA DA TERRA CRUA,Frutas Ácidas,100g,51,"1,1","12,9","0,2",4,1,Baixo,Científico,Sim,Sim,Sim
+211,LARANJA DA TERRA SUCO,Bebida Não Alcoólica,100g,41,"0,7","9,6","0,1",1,0,Baixo,Científico,Sim,Sim,Sim
+212,LARANJA LIMA CRUA,Frutas Ácidas,100g,46,"1,1","11,5","0,1","1,8",1,Baixo,Científico,Sim,Sim,Sim
+213,LARANJA LIMA SUCO,Bebida Não Alcoólica,100g,39,"0,7","9,2","0,1","0,4",0,Baixo,Científico,Sim,Sim,Sim
+214,LARANJA PÊRA CRUA,Frutas Ácidas,100g,37,1,"8,9","0,1","0,8",0,Baixo,Científico,Sim,Sim,Sim
+215,LARANJA PÊRA SUCO,Bebida Não Alcoólica,100g,33,"0,7","7,6","0,1",0,0,Baixo,Científico,Sim,Sim,Sim
+216,LARANJA VALÊNCIA CRUA,Frutas Ácidas,100g,46,"0,8","11,7","0,2","1,7",1,Baixo,Científico,Sim,Sim,Sim
+217,LARANJA VALÊNCIA SUCO,Bebida Não Alcoólica,100g,36,"0,5","8,6","0,1","0,4",0,Baixo,Científico,Sim,Sim,Sim
+218,LIMÃO CRAVO SUCO,Bebida Não Alcoólica,100g,14,"0,3","5,2",0,0,0,Baixo,Científico,Sim,Sim,Sim
+219,LIMÃO GALEGO SUCO,Bebida Não Alcoólica,100g,22,"0,6","7,3","0,1",0,0,Baixo,Científico,Sim,Sim,Sim
+220,LIMÃO TAHITI CRU,Frutas Ácidas,100g,32,"0,9","11,1","0,1","1,2",1,Baixo,Científico,Sim,Sim,Sim
+221,MAÇÃ ARGENTINA COM CASCA CRUA,Frutas,100g,63,"0,2","16,6","0,2",2,1,Médio,Científico,Sim,Sim,Sim
+222,MAÇÃ FUJI COM CASCA CRUA,Frutas,100g,56,"0,3","15,2",0,"1,3",0,Médio,Científico,Sim,Sim,Sim
+223,MACAÚBA CRUA,Frutas,100g,404,"2,1","13,9","40,7","13,4",1,Médio,Científico,Sim,Sim,Sim
+224,MAMÃO DOCE EM CALDA DRENADO,Industrializado Processados,100g,196,"0,2",54,"0,1","1,3",3,Médio,Científico,Sim,Sim,Sim
+225,MAMÃO FORMOSA CRU,Frutas Ricas em Água,100g,45,"0,8","11,6","0,1","1,8",3,Baixo,Científico,Sim,Sim,Sim
+226,MAMÃO PAPAIA CRU,Frutas Ricas em Água,100g,40,"0,5","10,4","0,1",1,2,Baixo,Científico,Sim,Sim,Sim
+227,MAMÃO VERDE DOCE CALDA DRENADO,Industrializado Processados,100g,209,"0,3","57,6","0,1","1,2",5,Médio,Científico,Sim,Sim,Sim
+228,MANGA HADEN CRUA,Frutas,100g,64,"0,4","16,7","0,3","1,6",1,Baixo,Científico,Sim,Sim,Sim
+229,MANGA PALMER CRUA,Frutas,100g,72,"0,4","19,4","0,2","1,6",2,Baixo,Científico,Sim,Sim,Sim
+230,MANGA POLPA CONGELADA,Frutas,100g,48,"0,4","12,5","0,2","1,1",7,Médio,Científico,Sim,Sim,Sim
+231,MANGA TOMMY ATKINS CRUA,Frutas,100g,51,"0,9","12,8","0,2","2,1",0,Baixo,Científico,Sim,Sim,Sim
+232,MARACUJÁ CRU,Frutas Ácidas,100g,68,2,"12,3","2,1","1,1",2,Baixo,Científico,Sim,Sim,Sim
+233,MARACUJÁ POLPA CONGELADA,Frutas Ácidas,100g,39,"0,8","9,6","0,2","0,5",8,Médio,Científico,Sim,Sim,Sim
+234,MARACUJÁ SUCO CONCENTRADO ENVASADO,Bebida Não Alcoólica,100g,42,"0,8","9,6","0,2","0,4",22,Médio,Científico,Sim,Sim,Sim
+235,MELANCIA CRUA,Frutas Ricas em Água,100g,33,"0,9","8,1",0,"0,1",0,Baixo,Científico,Sim,Sim,Sim
+236,MELÃO CRU,Frutas Ricas em Água,100g,29,"0,7","7,5",0,"0,3",11,Baixo,Científico,Sim,Sim,Sim
+237,MEXERICA MURCOTE CRUA,Frutas Ácidas,100g,58,"0,9","14,9","0,1","3,1",1,Baixo,Científico,Sim,Sim,Sim
+238,MEXERICA RIO CRUA,Frutas Ácidas,100g,37,"0,7","9,3","0,1","2,7",2,Baixo,Científico,Sim,Sim,Sim
+239,MORANGO CRU,Frutas,100g,30,"0,9","6,8","0,3","1,7",0,Médio,Científico,Sim,Sim,Sim
+240,NÊSPERA CRUA,Frutas,100g,43,"0,3","11,5",0,3,0,Médio,Científico,Sim,Sim,Sim
+241,PEQUI CRU,Frutas,100g,205,"2,3",13,18,19,0,Médio,Científico,Sim,Sim,Sim
+242,PÊRA PARK CRUA,Frutas,100g,61,"0,2","16,1","0,2",3,1,Médio,Científico,Sim,Sim,Sim
+243,PÊRA WILLIAMS CRUA,Frutas,100g,53,"0,6",14,"0,1",3,0,Médio,Científico,Sim,Sim,Sim
+244,PÊSSEGO AURORA CRU,Frutas,100g,36,"0,8","9,3",0,"1,4",0,Médio,Científico,Sim,Sim,Sim
+245,PÊSSEGO ENLATADO EM CALDA,Industrializado Processados,100g,63,"0,7","16,9",0,1,3,Médio,Científico,Sim,Sim,Sim
+246,PINHA CRUA,Frutas,100g,88,"1,5","22,4","0,3","3,4",1,Médio,Científico,Sim,Sim,Sim
+247,PITANGA CRUA,Frutas,100g,41,"0,9","10,2","0,2","3,2",2,Baixo,Científico,Sim,Sim,Sim
+248,PITANGA POLPA CONGELADA,Frutas,100g,19,"0,3","4,8","0,1","0,7",5,Médio,Científico,Sim,Sim,Sim
+249,ROMÃ CRUA,Frutas,100g,56,"0,4","15,1",0,"0,4",1,Médio,Científico,Sim,Sim,Sim
+250,TAMARINDO CRU,Frutas,100g,276,"3,2","72,5","0,5","6,4",0,Médio,Científico,Sim,Sim,Sim
+251,TANGERINA PONCÃ CRUA,Frutas Ácidas,100g,38,"0,8","9,6","0,1","0,9",0,Baixo,Científico,Sim,Sim,Sim
+252,TANGERINA PONCÃ SUCO,Bebida Não Alcoólica,100g,36,"0,5","8,8",0,0,0,Baixo,Científico,Sim,Sim,Sim
+253,TUCUMÃ CRU,Frutas,100g,262,"2,1","26,5","19,1","12,7",4,Médio,Científico,Sim,Sim,Sim
+254,UMBU CRU,Frutas,100g,37,"0,8","9,4",0,2,0,Baixo,Científico,Sim,Sim,Sim
+255,UMBU POLPA CONGELADA,Frutas,100g,34,"0,5","8,8","0,1","1,3",6,Médio,Científico,Sim,Sim,Sim
+256,UVA ITÁLIA CRUA,Frutas,100g,53,"0,7","13,6","0,2","0,9",0,Médio,Científico,Sim,Sim,Sim
+257,UVA RUBI CRUA,Frutas,100g,49,"0,6","12,7","0,2","0,9",8,Médio,Científico,Sim,Sim,Sim
+258,UVA SUCO CONCENTRADO ENVASADO,Bebida Não Alcoólica,100g,58,0,"14,7",0,"0,2",10,Médio,Científico,Sim,Sim,Sim
+259,AZEITE DE DENDÊ,Gorduras,100g,884,0,0,100,0,0,Alto,Científico,Sim,Sim,Sim
+260,AZEITE DE OLIVA EXTRA VIRGEM,Gorduras,100g,884,0,0,100,0,0,Alto,Científico,Sim,Sim,Sim
+261,MANTEIGA COM SAL,Gorduras,100g,726,"0,4","0,1","82,4",0,579,Médio,Científico,Não,Sim,Sim
+262,MANTEIGA SEM SAL,Gorduras,100g,758,"0,4",0,86,0,4,Médio,Científico,Não,Sim,Sim
+263,MARGARINA COM ÓLEO HIDROGENADO COM SAL,Gorduras,100g,596,0,0,"67,4",0,894,Baixo,Científico,Sim,Sim,Sim
+264,MARGARINA COM ÓLEO HIDROGENADO SEM SAL,Gorduras,100g,723,0,0,"81,7",0,78,Baixo,Científico,Sim,Sim,Sim
+265,MARGARINA COM ÓLEO INTERESTERIFICADO COM SAL,Gorduras,100g,594,0,0,"67,2",0,561,Baixo,Científico,Sim,Sim,Sim
+266,MARGARINA COM ÓLEO INTERESTERIFICADO SEM SAL,Gorduras,100g,593,0,0,"67,1",0,33,Baixo,Científico,Sim,Sim,Sim
+267,ÓLEO DE BABAÇU,Gorduras,100g,884,0,0,100,0,0,Médio,Científico,Sim,Sim,Sim
+268,ÓLEO DE CANOLA,Gorduras,100g,884,0,0,100,0,0,Médio,Científico,Sim,Sim,Sim
+269,ÓLEO DE GIRASSOL,Gorduras,100g,884,0,0,100,0,0,Médio,Científico,Sim,Sim,Sim
+270,ÓLEO DE MILHO,Gorduras,100g,884,0,0,100,0,0,Médio,Científico,Sim,Sim,Sim
+271,ÓLEO DE PEQUI,Gorduras,100g,884,0,0,100,0,0,Alto,Científico,Sim,Sim,Sim
+272,ÓLEO DE SOJA,Gorduras,100g,884,0,0,100,0,0,Baixo,Científico,Sim,Sim,Sim
+273,ABADEJO FILÉ ASSADO,Proteína do Peixe,100g,112,"23,5",0,"1,2",0,334,Alto,Científico,Não,Não,Sim
+274,ABADEJO FILÉ COZIDO,Proteína do Peixe,100g,91,"19,3",0,"0,9",0,189,Alto,Científico,Não,Não,Sim
+275,ABADEJO FILÉ CRU,Proteína do Peixe,100g,59,"13,1",0,"0,4",0,79,Alto,Científico,Não,Não,Sim
+276,ABADEJO FILÉ GRELHADO,Proteína do Peixe,100g,130,"27,6",0,"1,3",0,305,Alto,Científico,Não,Não,Sim
+277,ATUM CONSERVA EM ÓLEO,Proteína do Peixe,100g,166,"26,2",0,6,0,362,Alto,Científico,Não,Não,Sim
+278,ATUM FRESCO CRU,Proteína do Peixe,100g,118,"25,7",0,"0,9",0,30,Alto,Científico,Não,Não,Sim
+279,BACALHAU SALGADO CRU,Proteína do Peixe,100g,136,29,0,"1,3",0,13585,Alto,Científico,Não,Não,Sim
+280,BACALHAU SALGADO REFOGADO,Proteína do Peixe,100g,140,24,"1,2","3,6",0,1256,Alto,Científico,Não,Não,Sim
+281,CAÇÃO EMPANADO FRITO,Proteína do Peixe,100g,208,25,"3,1",10,"0,5",160,Alto,Científico,Não,Não,Não
+282,CAÇÃO COZIDO,Proteína do Peixe,100g,116,"25,6",0,"0,7",0,115,Alto,Científico,Não,Não,Sim
+283,CAÇÃO CRU,Proteína do Peixe,100g,83,"17,9",0,"0,8",0,176,Alto,Científico,Não,Não,Sim
+284,CAMARÃO COZIDO,Proteína do Peixe,100g,90,19,0,1,0,367,Alto,Científico,Não,Não,Sim
+285,CAMARÃO CRU,Proteína do Peixe,100g,47,10,0,"0,5",0,201,Alto,Científico,Não,Não,Sim
+286,CAMARÃO FRITO,Proteína do Peixe,100g,231,"18,4","2,9","15,6",0,99,Alto,Científico,Não,Não,Sim
+287,CARANGUEJO COZIDO,Proteína do Peixe,100g,83,"18,5",0,"0,4",0,360,Alto,Científico,Não,Não,Sim
+288,CORIMBA CRU,Proteína do Peixe,100g,128,"17,4",0,6,0,47,Alto,Científico,Não,Não,Sim
+289,CORIMBATÁ ASSADO,Proteína do Peixe,100g,261,"19,9",0,"19,6",0,40,Alto,Científico,Não,Não,Sim
+290,CORIMBATÁ COZIDO,Proteína do Peixe,100g,239,"20,1",0,"16,9",0,37,Alto,Científico,Não,Não,Sim
+291,CORVINA DE ÁGUA DOCE,Proteína do Peixe,100g,101,"18,9",0,"2,2",0,45,Alto,Científico,Não,Não,Sim
+292,CORVINA DO MAR,Proteína do Peixe,100g,94,"18,6",0,"1,6",0,68,Alto,Científico,Não,Não,Sim
+293,CORVINA GRANDE ASSADA,Proteína do Peixe,100g,147,"26,8",0,"3,6",0,85,Alto,Científico,Não,Não,Sim
+294,CORVINA GRANDE COZIDA,Proteína do Peixe,100g,100,"23,4",0,"2,6",0,68,Alto,Científico,Não,Não,Sim
+295,DOURADA DE ÁGUA DOCE,Proteína do Peixe,100g,131,"18,8",0,"5,6",0,40,Alto,Científico,Não,Não,Sim
+296,LAMBARI CONGELADO CRU,Proteína do Peixe,100g,131,"16,8",0,"6,5",0,48,Médio,Científico,Não,Não,Sim
+297,LAMBARI FRITO,Proteína do Peixe,100g,327,"28,4",0,"22,8",0,65,Médio,Científico,Não,Não,Sim
+298,LAMBARI FRESCO CRU,Proteína do Peixe,100g,152,"15,7",0,"9,4",0,41,Médio,Científico,Não,Não,Sim
+299,MANJUBA EMPANADA FRITA,Proteína do Peixe,100g,344,"23,5","10,2","22,6","0,4",37,Médio,Científico,Não,Não,Não
+300,MANJUBA FRITA,Proteína do Peixe,100g,349,"30,1",0,"24,5",0,41,Médio,Científico,Não,Não,Sim
+301,MERLUZA FILÉ ASSADO,Proteína do Peixe,100g,122,"26,6",0,"0,9",0,120,Alto,Científico,Não,Não,Sim
+302,MERLUZA FILÉ CRU,Proteína do Peixe,100g,89,"16,6",0,2,0,80,Alto,Científico,Não,Não,Sim
+303,MERLUZA FILÉ FRITO,Proteína do Peixe,100g,192,"26,9",0,"8,5",0,90,Alto,Científico,Não,Não,Sim
+304,PESCADA BRANCA CRUA,Proteína do Peixe,100g,111,"16,3",0,"4,6",0,76,Médio,Científico,Não,Não,Sim
+305,PESCADA BRANCA FRITA,Proteína do Peixe,100g,223,"27,4",0,"11,8",0,107,Médio,Científico,Não,Não,Sim
+306,PESCADA EMPANADA FRITA,Proteína do Peixe,100g,283,"21,4",5,"19,1",0,91,Médio,Científico,Não,Não,Não
+307,PESCADA FILÉ CRU,Proteína do Peixe,100g,107,"16,7",0,4,0,77,Médio,Científico,Não,Não,Sim
+308,PESCADA FILÉ FRITO,Proteína do Peixe,100g,154,"28,6",0,"3,6",0,115,Médio,Científico,Não,Não,Sim
+309,PESCADA ESCABECHE,Proteína do Peixe,100g,142,"11,8",5,8,"0,8",51,Médio,Científico,Não,Não,Sim
+310,PESCADINHA CRUA,Proteína do Peixe,100g,76,"15,5",0,"1,1",0,120,Médio,Científico,Não,Não,Sim
+311,PINTADO ASSADO,Proteína do Peixe,100g,192,"36,5",0,4,0,81,Alto,Científico,Não,Não,Sim
+312,PINTADO CRU,Proteína do Peixe,100g,91,"18,6",0,"1,3",0,43,Alto,Científico,Não,Não,Sim
+313,PINTADO GRELHADO,Proteína do Peixe,100g,152,"30,8",0,"2,3",0,53,Alto,Científico,Não,Não,Sim
+314,PORQUINHO CRU,Proteína do Peixe,100g,93,"20,5",0,"0,6",0,67,Médio,Científico,Não,Não,Sim
+315,SALMÃO GRELHADO,Proteína do Peixe,100g,229,"23,9",0,14,0,85,Alto,Científico,Não,Não,Sim
+316,SALMÃO CRU,Proteína do Peixe,100g,170,"19,3",0,"9,7",0,64,Alto,Científico,Não,Não,Sim
+317,SALMÃO GRELHADO SEM PELE,Proteína do Peixe,100g,243,"26,1",0,"14,5",0,96,Alto,Científico,Não,Não,Sim
+318,SARDINHA ASSADA,Proteína do Peixe,100g,164,"32,2",0,3,0,74,Baixo,Científico,Não,Não,Sim
+319,SARDINHA CONSERVA,Proteína do Peixe,100g,285,"15,9",0,24,0,666,Baixo,Científico,Não,Não,Sim
+320,SARDINHA FRITA,Proteína do Peixe,100g,257,"33,4",0,"12,7",0,60,Baixo,Científico,Não,Não,Sim
+321,SARDINHA INTEIRA CRUA,Proteína do Peixe,100g,114,"21,1",0,"2,7",0,60,Baixo,Científico,Não,Não,Sim
+322,TUCUNARÉ FILÉ CRU,Proteína do Peixe,100g,88,18,0,"1,2",0,57,Alto,Científico,Não,Não,Sim
+323,APRESUNTADO,Proteína da Carne,100g,129,"13,5","2,9","6,7",0,943,Médio,Científico,Não,Não,Não
+324,CALDO DE CARNE,Miscelânea,100g,241,"7,8","15,1","16,6","0,6",22180,Baixo,Científico,Não,Não,Não
+325,CALDO DE GALINHA,Miscelânea,100g,251,"6,3","10,6","20,4","11,8",22300,Baixo,Científico,Não,Não,Não
+326,CARNE BOVINA ACÉM MOÍDO COZIDO,Proteína da Carne,100g,212,"26,7",0,"10,9",0,52,Médio,Científico,Não,Não,Sim
+327,CARNE BOVINA ACÉM MOÍDO CRU,Proteína da Carne,100g,137,"19,4",0,"5,9",0,49,Médio,Científico,Não,Não,Sim
+328,CARNE BOVINA ACÉM COZIDO,Proteína da Carne,100g,215,"27,3",0,"10,9",0,56,Médio,Científico,Não,Não,Sim
+329,CARNE BOVINA ACÉM CRU,Proteína da Carne,100g,144,"20,8",0,"6,1",0,50,Médio,Científico,Não,Não,Sim
+330,ALMÔNDEGA DE CARNE BOVINA CRUA,Proteína da Carne,100g,189,"12,3","9,8","11,2",0,621,Médio,Científico,Não,Não,Não
+331,ALMÔNDEGA DE CARNE BOVINA FRITA,Proteína da Carne,100g,272,"18,2","14,3","15,8",0,1030,Médio,Científico,Não,Não,Não
+332,BUCHO BOVINO COZIDO,Proteína da Carne,100g,133,"21,6",0,"4,5",0,38,Baixo,Científico,Não,Não,Sim
+333,BUCHO BOVINO CRU,Proteína da Carne,100g,137,"20,5",0,"5,5",0,45,Baixo,Científico,Não,Não,Sim
+334,CARNE BOVINA CONTRA-FILÉ COM GORDURA CRU,Proteína da Carne,100g,217,"19,2",0,15,0,58,Alto,Científico,Não,Não,Sim
+335,CARNE BOVINA CONTRA-FILÉ COM GORDURA GRELHADO,Proteína da Carne,100g,312,"30,7",0,20,0,81,Alto,Científico,Não,Não,Sim
+336,CARNE BOVINA CONTRA-FILÉ SEM GORDURA CRU,Proteína da Carne,100g,131,"21,5",0,"4,3",0,79,Alto,Científico,Não,Não,Sim
+337,CARNE BOVINA CONTRA-FILÉ SEM GORDURA GRELHADO,Proteína da Carne,100g,239,"35,1",0,10,0,83,Alto,Científico,Não,Não,Sim
+338,CARNE DE CHARQUE COZIDO,Proteína da Carne,100g,263,"36,4",0,"11,9",0,1443,Médio,Científico,Não,Não,Sim
+339,CARNE DE CHARQUE CRU,Proteína da Carne,100g,249,"22,7",0,"16,8",0,5875,Médio,Científico,Não,Não,Sim
+340,CARNE BOVINA CONTRA-FILÉ À MILANESA,Proteína da Carne,100g,352,"20,6","12,2",24,"0,4",77,Alto,Científico,Não,Não,Não
+341,CARNE BOVINA CONTRA-FILÉ DE COSTELA CRU,Proteína da Carne,100g,202,"19,8",0,"13,1",0,39,Alto,Científico,Não,Não,Sim
+342,CARNE BOVINA CONTRA-FILÉ DE COSTELA GRELHADO,Proteína da Carne,100g,275,"29,9",0,"16,3",0,51,Alto,Científico,Não,Não,Sim
+343,CARNE BOVINA CONTRA-FILÉ CRU,Proteína da Carne,100g,206,"21,2",0,"12,8",0,44,Alto,Científico,Não,Não,Sim
+344,CARNE BOVINA CONTRA-FILÉ GRELHADO,Proteína da Carne,100g,278,"32,4",0,"15,5",0,57,Alto,Científico,Não,Não,Sim
+345,CARNE BOVINA CONTRA-FILÉ SEM GORDURA CRU,Proteína da Carne,100g,157,24,0,6,0,53,Alto,Científico,Não,Não,Sim
+346,CARNE BOVINA CONTRA-FILÉ SEM GORDURA GRELHADO,Proteína da Carne,100g,194,"35,9",0,"4,5",0,58,Alto,Científico,Não,Não,Sim
+347,CARNE BOVINA COSTELA ASSADA,Proteína da Carne,100g,373,"28,8",0,"27,7",0,92,Médio,Científico,Não,Não,Sim
+348,CARNE BOVINA COSTELA CRUA,Proteína da Carne,100g,358,"16,7",0,"31,8",0,70,Médio,Científico,Não,Não,Sim
+349,CARNE BOVINA COXÃO DURO COZIDO,Proteína da Carne,100g,217,"31,9",0,"8,9",0,41,Médio,Científico,Não,Não,Sim
+350,CARNE BOVINA COXÃO DURO CRU,Proteína da Carne,100g,148,"21,5",0,"6,2",0,49,Médio,Científico,Não,Não,Sim
+351,CARNE BOVINA COXÃO MOLE COZIDO,Proteína da Carne,100g,219,"32,4",0,"8,9",0,44,Médio,Científico,Não,Não,Sim
+352,CARNE BOVINA COXÃO MOLE CRU,Proteína da Carne,100g,169,"21,2",0,"8,7",0,61,Médio,Científico,Não,Não,Sim
+353,CARNE BOVINA CUPIM ASSADO,Proteína da Carne,100g,330,"28,6",0,23,0,72,Médio,Científico,Não,Não,Sim
+354,CARNE BOVINA CUPIM CRU,Proteína da Carne,100g,221,"19,5",0,"15,3",0,47,Médio,Científico,Não,Não,Sim
+355,FÍGADO BOVINO CRU,Proteína da Carne,100g,141,"20,7","1,1","5,4",0,76,Baixo,Científico,Não,Não,Sim
+356,FÍGADO BOVINO GRELHADO,Proteína da Carne,100g,225,"29,9","4,2",9,0,82,Baixo,Científico,Não,Não,Sim
+357,CARNE BOVINA FILÉ MIGNON CRU,Proteína da Carne,100g,143,"21,6",0,"5,6",0,49,Alto,Científico,Não,Não,Sim
+358,CARNE BOVINA FILÉ MIGNON GRELHADO,Proteína da Carne,100g,220,"32,8",0,"8,8",0,58,Alto,Científico,Não,Não,Sim
+359,CARNE BOVINA FLANCO COZIDO,Proteína da Carne,100g,196,"29,4",0,"7,8",0,42,Médio,Científico,Não,Não,Sim
+360,CARNE BOVINA FLANCO CRU,Proteína da Carne,100g,141,20,0,"6,2",0,54,Médio,Científico,Não,Não,Sim
+361,CARNE BOVINA FRALDINHA COZIDA,Proteína da Carne,100g,338,"24,2",0,26,0,39,Médio,Científico,Não,Não,Sim
+362,CARNE BOVINA FRALDINHA CRUA,Proteína da Carne,100g,221,"17,6",0,"16,1",0,51,Médio,Científico,Não,Não,Sim
+363,CARNE BOVINA LAGARTO COZIDO,Proteína da Carne,100g,222,"32,9",0,"9,1",0,48,Médio,Científico,Não,Não,Sim
+364,CARNE BOVINA LAGARTO CRU,Proteína da Carne,100g,135,"20,5",0,"5,2",0,54,Médio,Científico,Não,Não,Sim
+365,LÍNGUA BOVINA COZIDA,Proteína da Carne,100g,315,"21,4",0,"24,8",0,59,Baixo,Científico,Não,Não,Sim
+366,LÍNGUA BOVINA CRUA,Proteína da Carne,100g,215,"17,1",0,"15,8",0,73,Baixo,Científico,Não,Não,Sim
+367,CARNE BOVINA MAMINHA CRUA,Proteína da Carne,100g,153,"20,9",0,7,0,37,Alto,Científico,Não,Não,Sim
+368,CARNE BOVINA MAMINHA GRELHADA,Proteína da Carne,100g,153,"30,7",0,"2,4",0,58,Alto,Científico,Não,Não,Sim
+369,CARNE BOVINA MIOLO DE ALCATRA CRU,Proteína da Carne,100g,163,"21,6",0,"7,8",0,43,Alto,Científico,Não,Não,Sim
+370,CARNE BOVINA MIOLO DE ALCATRA GRELHADO,Proteína da Carne,100g,241,"31,9",0,"11,6",0,52,Alto,Científico,Não,Não,Sim
+371,CARNE BOVINA MÚSCULO COZIDO,Proteína da Carne,100g,194,"31,2",0,"6,7",0,62,Médio,Científico,Não,Não,Sim
+372,CARNE BOVINA MÚSCULO CRU,Proteína da Carne,100g,142,"21,6",0,"5,5",0,66,Médio,Científico,Não,Não,Sim
+373,CARNE BOVINA PALETA COM GORDURA CRUA,Proteína da Carne,100g,159,"21,4",0,"7,5",0,65,Médio,Científico,Não,Não,Sim
+374,CARNE BOVINA PALETA SEM GORDURA COZIDA,Proteína da Carne,100g,194,"29,7",0,"7,4",0,58,Médio,Científico,Não,Não,Sim
+375,CARNE BOVINA PALETA SEM GORDURA CRUA,Proteína da Carne,100g,141,21,0,"5,7",0,66,Médio,Científico,Não,Não,Sim
+376,CARNE BOVINA PATINHO CRU,Proteína da Carne,100g,133,"21,7",0,"4,5",0,49,Médio,Científico,Não,Não,Sim
+377,CARNE BOVINA PATINHO GRELHADO,Proteína da Carne,100g,219,"35,9",0,"7,3",0,60,Médio,Científico,Não,Não,Sim
+378,CARNE BOVINA PEITO SEM GORDURA COZIDO,Proteína da Carne,100g,338,"22,2",0,27,0,56,Médio,Científico,Não,Não,Sim
+379,CARNE BOVINA PEITO SEM GORDURA CRU,Proteína da Carne,100g,259,"17,6",0,"20,4",0,64,Médio,Científico,Não,Não,Sim
+380,CARNE BOVINA PICANHA COM GORDURA CRUA,Proteína da Carne,100g,213,"18,8",0,"14,7",0,38,Alto,Científico,Não,Não,Sim
+381,CARNE BOVINA PICANHA COM GORDURA GRELHADA,Proteína da Carne,100g,289,"26,4",0,"19,5",0,60,Alto,Científico,Não,Não,Sim
+382,CARNE BOVINA PICANHA SEM GORDURA CRUA,Proteína da Carne,100g,134,"21,3",0,"4,7",0,61,Alto,Científico,Não,Não,Sim
+383,CARNE BOVINA PICANHA SEM GORDURA GRELHADA,Proteína da Carne,100g,238,"31,9",0,"11,3",0,61,Alto,Científico,Não,Não,Sim
+384,CARNE SECA COZIDA,Proteína da Carne,100g,313,"26,9",0,"21,9",0,1943,Médio,Científico,Não,Não,Sim
+385,CARNE SECA CRUA,Proteína da Carne,100g,313,"19,7",0,"25,4",0,4440,Médio,Científico,Não,Não,Sim
+386,COXINHA DE FRANGO FRITA,Industrializado Ultra Processado,100g,283,"9,6","34,5","11,8",5,532,Médio,Científico,Não,Não,Não
+387,CROQUETE DE CARNE CRU,Industrializado Ultra Processado,100g,246,12,"13,9","15,6",0,711,Médio,Científico,Não,Não,Não
+388,CROQUETE DE CARNE FRITO,Industrializado Ultra Processado,100g,347,"16,9","18,1","22,7",0,916,Médio,Científico,Não,Não,Não
+389,EMPADA DE FRANGO ASSADA,Industrializado Ultra Processado,100g,358,"6,9","47,5","15,6","2,2",525,Médio,Científico,Não,Não,Não
+390,EMPADA DE FRANGO PRÉ-COZIDA,Industrializado Ultra Processado,100g,377,"7,3","35,5","22,9","2,2",771,Médio,Científico,Não,Não,Não
+391,FRANGO ASA COM PELE CRUA,Proteína da Ave,100g,213,"18,1",0,"15,1",0,96,Médio,Científico,Não,Não,Sim
+392,FRANGO CAIPIRA COZIDO,Proteína da Ave,100g,243,"23,9",0,"15,6",0,56,Alto,Científico,Não,Não,Sim
+393,FRANGO CAIPIRA SEM PELE COZIDO,Proteína da Ave,100g,196,"29,6",0,"7,7",0,53,Alto,Científico,Não,Não,Sim
+394,FRANGO CORAÇÃO CRU,Proteína da Ave,100g,222,"12,6",0,"18,6",0,95,Baixo,Científico,Não,Não,Sim
+395,FRANGO CORAÇÃO GRELHADO,Proteína da Ave,100g,207,"22,4","0,6","12,1",0,128,Baixo,Científico,Não,Não,Sim
+396,FRANGO COXA COM PELE ASSADA,Proteína da Ave,100g,215,"28,5","0,1","10,4",0,95,Médio,Científico,Não,Não,Sim
+397,FRANGO COXA COM PELE CRUA,Proteína da Ave,100g,161,"17,1",0,"9,8",0,95,Médio,Científico,Não,Não,Sim
+398,FRANGO COXA SEM PELE COZIDA,Proteína da Ave,100g,167,"26,9",0,"5,8",0,64,Médio,Científico,Não,Não,Sim
+399,FRANGO COXA SEM PELE CRUA,Proteína da Ave,100g,120,"17,8",0,"4,9",0,98,Médio,Científico,Não,Não,Sim
+400,FRANGO FÍGADO CRU,Proteína da Ave,100g,106,"17,6",0,"3,5",0,82,Baixo,Científico,Não,Não,Sim
+401,FRANGO FILÉ À MILANESA,Proteína da Ave,100g,221,"28,5","7,5","7,8","1,1",122,Médio,Científico,Não,Não,Não
+402,FRANGO INTEIRO COM PELE CRU,Proteína da Ave,100g,226,"16,4",0,"17,3",0,63,Médio,Científico,Não,Não,Sim
+403,FRANGO INTEIRO SEM PELE ASSADO,Proteína da Ave,100g,187,28,0,"7,5",0,70,Médio,Científico,Não,Não,Sim
+404,FRANGO INTEIRO SEM PELE COZIDO,Proteína da Ave,100g,170,25,0,"7,1",0,51,Médio,Científico,Não,Não,Sim
+405,FRANGO INTEIRO SEM PELE CRU,Proteína da Ave,100g,129,"20,6",0,"4,6",0,73,Médio,Científico,Não,Não,Sim
+406,FRANGO PEITO COM PELE ASSADO,Proteína da Ave,100g,212,"33,4",0,"7,6",0,56,Médio,Científico,Não,Não,Sim
+407,FRANGO PEITO COM PELE CRU,Proteína da Ave,100g,149,"20,8",0,"6,7",0,62,Médio,Científico,Não,Não,Sim
+408,FRANGO PEITO SEM PELE COZIDO,Proteína da Ave,100g,163,"31,5",0,"3,2",0,36,Médio,Científico,Não,Não,Sim
+409,FRANGO PEITO SEM PELE CRU,Proteína da Ave,100g,119,"21,5",0,3,0,56,Médio,Científico,Não,Não,Sim
+410,FRANGO PEITO SEM PELE GRELHADO,Proteína da Ave,100g,159,32,0,"2,5",0,50,Médio,Científico,Não,Não,Sim
+411,FRANGO SOBRECOXA COM PELE ASSADA,Proteína da Ave,100g,260,"28,7",0,"15,2",0,96,Médio,Científico,Não,Não,Sim
+412,FRANGO SOBRECOXA COM PELE CRUA,Proteína da Ave,100g,255,"15,5",0,"20,9",0,68,Médio,Científico,Não,Não,Sim
+413,FRANGO SOBRECOXA SEM PELE ASSADA,Proteína da Ave,100g,233,"29,2",0,12,0,106,Médio,Científico,Não,Não,Sim
+414,FRANGO SOBRECOXA SEM PELE CRUA,Proteína da Ave,100g,162,"17,6",0,"9,6",0,80,Médio,Científico,Não,Não,Sim
+415,HAMBÚRGUER BOVINO CRU,Industrializado Ultra Processado,100g,215,"13,2","4,2","16,2",0,869,Médio,Científico,Não,Não,Não
+416,HAMBÚRGUER BOVINO FRITO,Industrializado Ultra Processado,100g,258,20,"6,3",17,0,1252,Médio,Científico,Não,Não,Não
+417,HAMBÚRGUER BOVINO GRELHADO,Industrializado Ultra Processado,100g,210,"13,2","11,3","12,4",0,1090,Médio,Científico,Não,Não,Não
+418,LINGUIÇA FRANGO CRUA,Industrializado Processados,100g,218,"14,2",0,"17,4",0,1126,Médio,Científico,Não,Não,Sim
+419,LINGUIÇA FRANGO FRITA,Industrializado Processados,100g,245,"18,3",0,"18,5",0,1374,Médio,Científico,Não,Não,Sim
+420,LINGUIÇA FRANGO GRELHADA,Industrializado Processados,100g,244,"18,2",0,"18,4",0,1351,Médio,Científico,Não,Não,Sim
+421,LINGUIÇA PORCO CRUA,Industrializado Processados,100g,227,"16,1",0,"17,6",0,1176,Médio,Científico,Não,Não,Sim
+422,LINGUIÇA PORCO FRITA,Industrializado Processados,100g,280,"20,5",0,"21,3",0,1432,Médio,Científico,Não,Não,Sim
+423,LINGUIÇA PORCO GRELHADA,Industrializado Processados,100g,296,"23,2",0,"21,9",0,1456,Médio,Científico,Não,Não,Sim
+424,MORTADELA,Industrializado Processados,100g,269,12,"5,8","21,6",0,1212,Baixo,Científico,Não,Não,Não
+425,PERU ASSADO,Proteína da Ave,100g,163,"26,2",0,"5,7",0,628,Alto,Científico,Não,Não,Sim
+426,PERU CRU,Proteína da Ave,100g,94,"18,1",0,"1,8",0,711,Alto,Científico,Não,Não,Sim
+427,CARNE DE PORCO BISTECA CRUA,Proteína da Carne,100g,164,"21,5",0,8,0,54,Médio,Científico,Não,Não,Sim
+428,CARNE DE PORCO BISTECA FRITA,Proteína da Carne,100g,311,"33,7",0,"18,5",0,63,Médio,Científico,Não,Não,Sim
+429,CARNE DE PORCO BISTECA GRELHADA,Proteína da Carne,100g,280,"28,9",0,"17,4",0,51,Médio,Científico,Não,Não,Sim
+430,CARNE DE PORCO COSTELA ASSADA,Proteína da Carne,100g,402,"30,2",0,"30,3",0,63,Médio,Científico,Não,Não,Sim
+431,CARNE DE PORCO COSTELA CRUA,Proteína da Carne,100g,256,18,0,"19,8",0,88,Médio,Científico,Não,Não,Sim
+432,CARNE DE PORCO LOMBO ASSADO,Proteína da Carne,100g,210,"35,7",0,"6,4",0,39,Médio,Científico,Não,Não,Sim
+433,CARNE DE PORCO LOMBO CRU,Proteína da Carne,100g,176,"22,6",0,"8,8",0,53,Médio,Científico,Não,Não,Sim
+434,CARNE DE PORCO ORELHA SALGADA,Proteína da Carne,100g,258,"18,5",0,"19,9",0,616,Baixo,Científico,Não,Não,Sim
+435,CARNE DE PORCO PERNIL ASSADO,Proteína da Carne,100g,262,"32,1",0,"13,9",0,62,Médio,Científico,Não,Não,Sim
+436,CARNE DE PORCO PERNIL CRU,Proteína da Carne,100g,186,"20,1",0,"11,1",0,102,Médio,Científico,Não,Não,Sim
+437,CARNE DE PORCO RABO SALGADO,Proteína da Carne,100g,377,"15,6",0,"34,5",0,1158,Baixo,Científico,Não,Não,Sim
+438,PRESUNTO COM GORDURA,Industrializado Processados,100g,128,"14,4","1,4","6,8",0,1021,Médio,Científico,Não,Não,Não
+439,PRESUNTO SEM GORDURA,Industrializado Processados,100g,94,"14,3","2,1","2,7",0,1039,Médio,Científico,Não,Não,Não
+440,QUIBE ASSADO,Industrializado Minimamente Processado,100g,136,"14,6","12,9","2,7","1,9",40,Médio,Científico,Não,Não,Não
+441,QUIBE CRU,Industrializado Minimamente Processado,100g,109,"12,4","10,8","1,7","1,6",39,Médio,Científico,Não,Não,Não
+442,QUIBE FRITO,Industrializado Minimamente Processado,100g,254,"14,9","12,3","15,8",0,836,Médio,Científico,Não,Não,Não
+443,SALAME,Industrializado Processados,100g,398,"25,8","2,9","30,6",0,1574,Alto,Científico,Não,Não,Não
+444,TOUCINHO CRU,Proteína da Carne,100g,593,"11,5",0,"60,3",0,50,Baixo,Científico,Não,Não,Sim
+445,TOUCINHO FRITO,Proteína da Carne,100g,697,"27,3",0,"64,3",0,125,Baixo,Científico,Não,Não,Sim
+446,BEBIDA LÁCTEA PÊSSEGO,Mistura Láctea,100g,55,"2,1","7,6","1,9","0,3",46,Médio,Científico,Não,Sim,Sim
+447,CREME DE LEITE,Laticínio,100g,221,"1,5","4,5","22,5",0,52,Médio,Científico,Não,Sim,Sim
+448,IOGURTE NATURAL,Laticínio,100g,51,"4,1","1,9",3,0,52,Médio,Científico,Não,Sim,Sim
+449,IOGURTE DESNATADO,Laticínio,100g,41,"3,8","5,8","0,3",0,60,Médio,Científico,Não,Sim,Sim
+450,IOGURTE SABOR ABACAXI,Laticínio,100g,*,*,*,*,*,*,Médio,Científico,Não,Sim,Sim
+451,IOGURTE SABOR MORANGO,Laticínio,100g,70,"2,7","9,7","2,3","0,2",38,Médio,Científico,Não,Sim,Sim
+452,IOGURTE SABOR PÊSSEGO,Laticínio,100g,68,"2,5","9,4","2,3","0,7",37,Médio,Científico,Não,Sim,Sim
+453,LEITE CONDENSADO,Laticínio,100g,313,"7,7",57,"6,7",0,94,Médio,Científico,Não,Sim,Sim
+454,LEITE DE CABRA,Laticínio,100g,66,"3,1","5,2","3,8",0,74,Alto,Científico,Não,Sim,Sim
+455,LEITE ACHOCOLATADO,Mistura Láctea,100g,83,"2,1","14,2","2,2","0,6",72,Médio,Científico,Não,Sim,Não
+456,LEITE DESNATADO EM PÓ,Laticínio,100g,362,"34,7",53,"0,9",0,432,Médio,Científico,Não,Sim,Sim
+457,LEITE DESNATADO UHT,Laticínio,100g,*,*,*,*,*,51,Baixo,Científico,Não,Sim,Sim
+458,LEITE INTEGRAL,Laticínio,100g,*,*,*,*,*,64,Baixo,Científico,Não,Sim,Sim
+459,LEITE INTEGRAL EM PÓ,Laticínio,100g,497,"25,4","39,2","26,9",0,323,Médio,Científico,Não,Sim,Sim
+460,LEITE FERMENTADO,Laticínio,100g,70,"1,9","15,7","0,1",0,33,Médio,Científico,Não,Sim,Sim
+461,QUEIJO MINAS FRESCAL,Laticínio,100g,264,"17,4","3,2","20,2",0,31,Médio,Científico,Não,Sim,Sim
+462,QUEIJO MINAS MEIA CURA,Laticínio,100g,321,"21,2","3,6","24,6",0,501,Médio,Científico,Não,Sim,Sim
+463,QUEIJO MOZARELA,Laticínio,100g,330,"22,6",3,"25,2",0,581,Médio,Científico,Não,Sim,Sim
+464,QUEIJO PARMESÃO,Laticínio,100g,453,"35,6","1,7","33,5",0,1844,Alto,Científico,Não,Sim,Sim
+465,QUEIJO PASTEURIZADO,Laticínio,100g,303,"9,4","5,7","27,4",0,780,Médio,Científico,Não,Sim,Sim
+466,QUEIJO PETIT SUISSE MORANGO,Laticínio,100g,121,"5,8","18,5","2,8",0,412,Alto,Científico,Não,Sim,Sim
+467,QUEIJO PRATO,Laticínio,100g,360,"22,7","1,9","29,1",0,580,Médio,Científico,Não,Sim,Sim
+468,REQUEIJÃO CREMOSO,Laticínio,100g,257,"9,6","2,4","23,4",0,558,Médio,Científico,Não,Sim,Sim
+469,RICOTA,Laticínio,100g,140,"12,6","3,8","8,1",0,283,Médio,Científico,Não,Sim,Sim
+470,BEBIDA ISOTÔNICA,Bebida Não Alcoólica,100g,26,0,"6,4",0,0,44,Médio,Científico,Sim,Sim,Sim
+471,CAFÉ INFUSÃO,Bebida Não Alcoólica,100g,9,"0,7","1,5","0,1",0,1,Baixo,Científico,Sim,Sim,Sim
+472,AGUARDENTE DE CANA,Bebida Alcoólica,100g,216,0,0,0,0,3,Médio,Científico,Sim,Sim,Sim
+473,CALDO DE CANA,Bebida Não Alcoólica,100g,65,0,"18,2",0,"0,1",0,Baixo,Científico,Sim,Sim,Sim
+474,CERVEJA PILSEN,Bebida Alcoólica,100g,41,"0,6","3,3",0,0,4,Médio,Científico,Sim,Sim,Sim
+475,CHÁ ERVA-DOCE,Bebida Não Alcoólica,100g,1,0,"0,4",0,0,1,Baixo,Científico,Sim,Sim,Sim
+476,CHÁ MATE,Bebida Não Alcoólica,100g,3,0,"0,6","0,1",0,0,Baixo,Científico,Sim,Sim,Sim
+477,CHÁ PRETO,Bebida Não Alcoólica,100g,2,0,"0,6",0,0,0,Baixo,Científico,Sim,Sim,Sim
+478,ÁGUA DE COCO,Bebida Não Alcoólica,100g,22,0,"5,3",0,"0,1",2,Médio,Científico,Sim,Sim,Sim
+479,REFRIGERANTE ÁGUA TÔNICA,Bebida Não Alcoólica,100g,31,0,8,0,0,8,Médio,Científico,Sim,Sim,Sim
+480,REFRIGERANTE COLA,Bebida Não Alcoólica,100g,34,0,"8,7",0,0,7,Médio,Científico,Sim,Sim,Sim
+481,REFRIGERANTE GUARANÁ,Bebida Não Alcoólica,100g,39,0,10,0,0,9,Médio,Científico,Sim,Sim,Sim
+482,REFRIGERANTE LARANJA,Bebida Não Alcoólica,100g,46,0,"11,8",0,0,9,Médio,Científico,Sim,Sim,Sim
+483,REFRIGERANTE LIMÃO,Bebida Não Alcoólica,100g,40,0,"10,3",0,0,9,Médio,Científico,Sim,Sim,Sim
+484,OMELETE DE QUEIJO,Proteína do Ovo,100g,268,"15,6","0,4",22,0,216,Médio,Científico,Não,Sim,Sim
+485,OVO DE CODORNA CRU,Proteína do Ovo,100g,177,"13,7","0,8","12,7",0,129,Alto,Científico,Não,Sim,Sim
+486,CLARA DE OVO COZIDA,Proteína do Ovo,100g,59,"13,4",0,"0,1",0,181,Baixo,Científico,Não,Sim,Sim
+487,GEMA DE OVO COZIDA,Proteína do Ovo,100g,353,"15,9","1,6","30,8",0,45,Baixo,Científico,Não,Sim,Sim
+488,OVO INTEIRO COZIDO,Proteína do Ovo,100g,146,"13,3","0,6","9,5",0,146,Baixo,Científico,Não,Sim,Sim
+489,OVO INTEIRO CRU,Proteína do Ovo,100g,143,13,"1,6","8,9",0,168,Baixo,Científico,Não,Sim,Sim
+490,OVO INTEIRO FRITO,Proteína do Ovo,100g,240,"15,6","1,2","18,6",0,166,Baixo,Científico,Não,Sim,Sim
+491,ACHOCOLATADO EM PÓ,Carboidratos Simples,100g,401,"4,2","91,2","2,2","3,9",65,Médio,Científico,Não,Sim,Não
+492,AÇÚCAR CRISTAL,Carboidratos Simples,100g,387,"0,3","99,6",0,0,0,Baixo,Científico,Sim,Sim,Sim
+493,AÇÚCAR MASCAVO,Carboidratos Simples,100g,369,"0,8","94,5","0,1",0,25,Médio,Científico,Sim,Sim,Sim
+494,AÇÚCAR REFINADO,Carboidratos Simples,100g,387,"0,3","99,5",0,0,12,Baixo,Científico,Sim,Sim,Sim
+495,CHOCOLATE AO LEITE,Carboidratos Simples,100g,540,"7,2","59,6","30,3","2,2",77,Alto,Científico,Não,Sim,Sim
+496,CHOCOLATE COM CASTANHA,Carboidratos Simples,100g,559,"7,4","55,4","34,2","2,5",64,Alto,Científico,Não,Sim,Sim
+497,CHOCOLATE DIETÉTICO,Carboidratos Simples,100g,557,"6,9","56,3","33,8","2,8",85,Alto,Científico,Não,Sim,Sim
+498,CHOCOLATE MEIO AMARGO,Carboidratos Simples,100g,475,"4,9","62,4","29,9","4,9",9,Alto,Científico,Sim,Sim,Sim
+499,COCADA BRANCA,Carboidratos Simples,100g,449,"1,1","81,4","13,6","3,6",29,Médio,Científico,Sim,Sim,Sim
+500,DOCE DE ABÓBORA,Carboidratos Simples,100g,199,"0,9","54,6","0,2","2,3",0,Baixo,Científico,Sim,Sim,Sim
+501,DOCE DE LEITE,Carboidratos Simples,100g,306,"5,5","59,5",6,0,120,Médio,Científico,Não,Sim,Sim
+502,GELÉIA MOCOTÓ,Carboidratos Simples,100g,106,"2,1","24,2","0,1",0,43,Baixo,Científico,Não,Não,Sim
+503,GLICOSE DE MILHO,Carboidratos Simples,100g,292,0,"79,4",0,0,59,Médio,Científico,Sim,Sim,Sim
+504,MARIA MOLE,Carboidratos Simples,100g,301,"3,8","73,6","0,2","0,7",15,Médio,Científico,Não,Sim,Sim
+505,MARIA MOLE COCO QUEIMADO,Carboidratos Simples,100g,307,"3,9","75,1","0,1","0,6",14,Médio,Científico,Não,Sim,Sim
+506,MARMELADA,Carboidratos Simples,100g,257,"0,4","70,8","0,1","4,1",11,Médio,Científico,Sim,Sim,Sim
+507,MEL DE ABELHA,Carboidratos Simples,100g,309,0,84,0,0,6,Médio,Científico,Sim,Sim,Sim
+508,MELADO,Carboidratos Simples,100g,297,0,"76,6",0,0,4,Médio,Científico,Sim,Sim,Sim
+509,QUINDIM,Carboidratos Simples,100g,411,"4,7","46,3","24,4","3,2",27,Médio,Científico,Não,Sim,Sim
+510,RAPADURA,Carboidratos Simples,100g,352,1,"90,8","0,1",0,22,Baixo,Científico,Sim,Sim,Sim
+511,CAFÉ TORRADO EM PÓ,Miscelânea,100g,419,"14,7","65,8","11,9","51,2",1,Médio,Científico,Sim,Sim,Sim
+512,CAPUCCINO EM PÓ,Miscelânea,100g,417,"11,3","73,6","8,6","2,4",382,Médio,Científico,Não,Sim,Não
+513,FERMENTO EM PÓ QUÍMICO,Miscelânea,100g,90,"0,5","43,9","0,1",0,10052,Baixo,Científico,Sim,Sim,Sim
+514,FERMENTO BIOLÓGICO,Miscelânea,100g,90,17,"7,7","1,5","4,2",40,Baixo,Científico,Sim,Sim,Sim
+515,GELATINA EM PÓ,Miscelânea,100g,380,"8,9","89,2",0,0,235,Médio,Científico,Não,Não,Sim
+516,SAL DIETÉTICO,Miscelânea,100g,0,0,0,0,0,23432,Médio,Científico,Sim,Sim,Sim
+517,SAL GROSSO,Miscelânea,100g,0,0,0,0,0,39943,Baixo,Científico,Sim,Sim,Sim
+518,SHOYU,Miscelânea,100g,61,"3,3","11,6","0,3",0,5024,Médio,Científico,Não,Não,Não
+519,TEMPERO À BASE DE SAL,Miscelânea,100g,21,"2,7","2,1","0,3","0,6",32560,Baixo,Científico,Sim,Sim,Sim
+520,AZEITONA PRETA,Industrializado Processados,100g,194,"1,2","5,5","20,3","4,6",1567,Alto,Científico,Sim,Sim,Sim
+521,AZEITONA VERDE,Industrializado Processados,100g,137,"0,9","4,1","14,2","3,8",1347,Alto,Científico,Sim,Sim,Sim
+522,CHANTILLY SPRAY,Industrializado Ultra Processado,100g,315,"0,5","16,9","27,3",0,110,Médio,Científico,Não,Sim,Sim
+523,LEITE DE COCO,Industrializado Minimamente Processado,100g,166,1,"2,2","18,4","0,7",44,Médio,Científico,Sim,Sim,Sim
+524,MAIONESE TRADICIONAL,Industrializado Processados,100g,302,"0,6","7,9","30,5",0,787,Médio,Científico,Não,Sim,Sim
+525,ACARAJÉ,Industrializado Minimamente Processado,100g,289,"8,3","19,1","19,9","9,4",305,Médio,Científico,Sim,Sim,Sim
+526,ARROZ CARRETEIRO,Industrializado Minimamente Processado,100g,154,"10,8","11,6","7,1","1,5",1622,Médio,Científico,Não,Não,Sim
+527,BAIÃO DE DOIS,Industrializado Minimamente Processado,100g,136,"6,2","20,4","3,2","5,1",93,Médio,Científico,Sim,Sim,Sim
+528,BARREADO,Industrializado Minimamente Processado,100g,165,"18,3","0,2","9,5","0,1",48,Médio,Científico,Não,Não,Sim
+529,BIFE À CAVALO,Industrializado Minimamente Processado,100g,291,"23,7",0,"21,1",0,83,Alto,Científico,Não,Não,Sim
+530,BOLINHO DE ARROZ,Industrializado Minimamente Processado,100g,274,8,"41,7","8,3","2,7",59,Médio,Científico,Não,Sim,Sim
+531,CAMARÃO À BAIANA,Industrializado Minimamente Processado,100g,101,"7,9","3,2",6,"0,4",85,Alto,Científico,Não,Não,Sim
+532,CHARUTO DE REPOLHO,Industrializado Minimamente Processado,100g,78,"6,8","10,1","1,1","1,5",12,Médio,Científico,Não,Não,Sim
+533,CUSCUZ DE MILHO,Carboidratos Complexos,100g,113,"2,2","25,3","0,7","2,1",248,Baixo,Científico,Sim,Sim,Sim
+534,CUSCUZ PAULISTA,Industrializado Minimamente Processado,100g,142,"2,6","22,5","4,6","2,4",236,Médio,Científico,Não,Não,Sim
+535,"CUXÁ, MOLHO",Miscelânea,100g,80,"5,6","5,7","3,6",3,1344,Médio,Científico,Não,Não,Sim
+536,DOBRADINHA,Proteína da Carne,100g,125,"19,8",0,"4,4",-,29,Alto,Científico,Não,Não,Sim
+537,ESTROGONOFE DE CARNE,Proteína da Carne,100g,173,15,3,"10,8",-,123,Alto,Científico,Não,Não,Não
+538,ESTROGONOFE DE FRANGO,Proteína da Ave,100g,157,"17,6","2,6",8,-,99,Médio,Científico,Não,Não,Não
+539,FEIJÃO TROPEIRO MINEIRO,Proteína Vegetal,100g,152,"10,2","19,6","6,8","3,6",365,Médio,Científico,Não,Não,Sim
+540,FEIJOADA,Proteína da Carne,100g,117,"8,7","11,6","6,5","5,1",278,Alto,Científico,Não,Não,Sim
+541,FRANGO COM AÇAFRÃO,Proteína da Ave,100g,113,"9,7","4,1","6,2","0,2",29,Médio,Científico,Não,Não,Sim
+542,MACARRÃO MOLHO BOLOGNESA,Carboidratos Complexos,100g,120,"4,9","22,5","0,9","0,8",9,Baixo,Científico,Não,Não,Não
+543,MANIÇOBA,Proteína da Carne,100g,134,10,"3,4","8,7","2,2",407,Alto,Científico,Não,Não,Sim
+544,QUIBEBE,Verduras,100g,86,"8,6","6,6","2,7","1,7",247,Baixo,Científico,Não,Não,Sim
+545,SALADA DE LEGUMES COM MAIONESE,Verduras,100g,96,"1,1","8,9",7,"2,2",228,Baixo,Científico,Não,Vegetariano,Sim
+546,SALADA DE LEGUMES COZIDA NO VAPOR,Verduras,100g,35,2,"7,1","0,3","2,5",3,Baixo,Científico,Sim,Sim,Sim
+547,SALPICÃO DE FRANGO,Proteína da Ave,100g,148,"13,9","4,6","7,8","0,4",248,Médio,Científico,Não,Não,Sim
+548,SARAPATEL,Proteína da Carne,100g,123,"18,5","1,1","4,4",-,216,Alto,Científico,Não,Não,Sim
+549,TABULE,Carboidratos Complexos,100g,57,2,"10,6","1,2","2,1",1,Baixo,Científico,Sim,Sim,Não
+550,TACACÁ,Miscelânea,100g,47,7,"3,4","0,4","0,2","4,1",Médio,Científico,Não,Não,Sim
+551,TAPIOCA COM MANTEIGA,Carboidratos Complexos,100g,348,"0,1","63,6","10,9",-,30,Baixo,Científico,Não,Vegetariano,Sim
+552,TUCUPI COM PIMENTA-DE-CHEIRO,Miscelânea,100g,27,"2,1","4,7","0,3","0,2",28,Médio,Científico,Sim,Sim,Sim
+553,VACA ATOLADA,Proteína da Carne,100g,145,"5,1","10,1","9,3","2,3",63,Alto,Científico,Não,Não,Sim
+554,VATAPÁ,Miscelânea,100g,255,6,"9,7","23,2","1,7",47,Alto,Científico,Não,Não,Sim
+555,VIRADO À PAULISTA,Proteína Vegetal,100g,307,"10,2","14,1","25,6","2,2",41,Alto,Científico,Não,Não,Sim
+556,YAKISOBA,Carboidratos Complexos,100g,113,"7,5","18,3","2,6","1,1",14,Baixo,Científico,Não,Não,Não
+557,AMENDOIM GRÃO CRU,Sementes Oleaginosas,100g,544,"27,2","20,3","43,9",8,-,Baixo,Científico,Sim,Sim,Sim
+558,AMENDOIM TORRADO SALGADO,Sementes Oleaginosas,100g,606,"22,5","18,7",54,"7,8",39,Baixo,Científico,Sim,Sim,Sim
+559,ERVILHA EM VAGEM,Proteína Vegetal,100g,88,"7,5","14,2","0,5","9,7",24,Baixo,Científico,Sim,Sim,Sim
+560,ERVILHA ENLATADA,Proteína Vegetal,100g,74,"4,6","13,4","0,4","5,1",22,Baixo,Científico,Sim,Sim,Sim
+561,FEIJÃO CARIOCA COZIDO,Proteína Vegetal,100g,76,"4,8","13,6","0,5","8,5",27,Baixo,Científico,Sim,Sim,Sim
+562,FEIJÃO CARIOCA CRU,Proteína Vegetal,100g,329,20,"61,2","1,3","18,4",123,Baixo,Científico,Sim,Sim,Sim
+563,FEIJÃO FRADINHO COZIDO,Proteína Vegetal,100g,78,"5,1","13,5","0,6","7,5",17,Baixo,Científico,Sim,Sim,Sim
+564,FEIJÃO FRADINHO CRU,Proteína Vegetal,100g,339,"20,2","61,2","2,4","23,6",78,Baixo,Científico,Sim,Sim,Sim
+565,FEIJÃO JALO COZIDO,Proteína Vegetal,100g,93,"6,1","16,5","0,5","13,9",29,Baixo,Científico,Sim,Sim,Sim
+566,FEIJÃO JALO CRU,Proteína Vegetal,100g,328,"20,1","61,5","0,9","30,3",98,Baixo,Científico,Sim,Sim,Sim
+567,FEIJÃO PRETO COZIDO,Proteína Vegetal,100g,77,"4,5",14,"0,5","8,4",29,Baixo,Científico,Sim,Sim,Sim
+568,FEIJÃO PRETO CRU,Proteína Vegetal,100g,324,"21,3","58,8","1,2","21,8",111,Baixo,Científico,Sim,Sim,Sim
+569,FEIJÃO RAJADO COZIDO,Proteína Vegetal,100g,85,"5,5","15,3","0,4","9,3",29,Baixo,Científico,Sim,Sim,Sim
+570,FEIJÃO RAJADO CRU,Proteína Vegetal,100g,326,"17,3","62,9","1,2",24,111,Baixo,Científico,Sim,Sim,Sim
+571,FEIJÃO ROSINHA COZIDO,Proteína Vegetal,100g,68,"4,5","11,8","0,5","4,8",19,Baixo,Científico,Sim,Sim,Sim
+572,FEIJÃO ROSINHA CRU,Proteína Vegetal,100g,337,"20,9","62,2","1,3","20,6",68,Baixo,Científico,Sim,Sim,Sim
+573,FEIJÃO ROXO COZIDO,Proteína Vegetal,100g,77,"5,7","12,9","0,5","11,5",23,Baixo,Científico,Sim,Sim,Sim
+574,FEIJÃO ROXO CRU,Proteína Vegetal,100g,331,"22,2",60,"1,2","33,8",120,Baixo,Científico,Sim,Sim,Sim
+575,GRÃO-DE-BICO CRU,Proteína Vegetal,100g,355,"21,2","57,9","5,4","12,4",114,Médio,Científico,Sim,Sim,Sim
+576,GUANDU CRU,Proteína Vegetal,100g,344,19,64,"2,1","21,3",129,Médio,Científico,Sim,Sim,Sim
+577,LENTILHA COZIDA,Proteína Vegetal,100g,93,"6,3","16,3","0,5","7,9",16,Baixo,Científico,Sim,Sim,Sim
+578,PIPOCA SEM ÓLEO E SAL,Carboidratos Complexos,100g,377,"10,7","74,4","4,3",15,5,Baixo,científico,Sim,Sim,Sim
+579,CREPIOCA DE CARNE MOIDA SEM ÓLEO E SAL,Proteínas,100g,313,"25,1","18,8","16,6",2,50,Baixo,científico,Não,Não,Sim
+580,CREPIOCA DE FRANGO DESFIADO SEM ÓLEO E SAL,Proteínas,100g,299,"27,6","18,8","12,4",2,50,Baixo,científico,Não,Não,Sim
+581,CREPIOCA DE SARDINHA SEM ÓLEO E SAL,Proteínas,100g,305,"22,1","18,8","16,5",2,50,Baixo,científico,Não,Não,Sim
+582,WHEY PROTEIN CONCENTRADO (80%),Suplementos alimentares,100 g,330,80,5,3.3,0,140,Médio,Científico,Não,Sim,Sim
+583,WHEY PROTEIN ISOLADO (90%),Suplementos alimentares,100 g,320,90,2,1,0,120,Alto,Científico,Não,Sim,Sim
+584,WHEY PROTEIN HIDROLIZADO (90%),Suplementos alimentares,100 g,320,90,2,1,0,120,Alto,Científico,Não,Sim,Sim
+585,BEEF PROTEIN CONCENTRADA,Suplementos alimentares,100 g,350,75,5,5,0,200,Alto,Científico,Não,Sim,Sim
+586,BEEF PROTEIN ISOLADA,Suplementos alimentares,100 g,340,90,3,2,0,150,Alto,Científico,Não,Sim,Sim
+587,VENGAN PROTEIN ISOLADA,Suplementos alimentares,100 g,310,80,8,6,5,50,Médio,Científico,Sim,Sim,Sim
+588,SOY PROTEIN ISOLADA,Suplementos alimentares,100 g,315,90,6,1,0,15,Médio,Científico,Sim,Sim,Sim
+589,ALBUMINA (clara de ovo em pó),Suplementos alimentares,100 g,330,88,0,0,0,0,Médio,Científico,Não,Sim,Sim
+590,CREATINA MONOHIDRATADA,Suplementos alimentares,100 g,0,0,0,0,0,0,Baixo,Científico,Sim,Sim,Sim
+591,CREATINA MICRONIZADA,Suplementos alimentares,100 g,0,0,0,0,0,0,Baixo,Científico,Sim,Sim,Sim
+592,MALTODEXTRINA,Suplementos alimentares,100 g,380,0,95,0,0,0,Baixo,Científico,Sim,Sim,Sim
+593,DEXTROSE,Suplementos alimentares,100 g,400,0,100,0,0,0,Baixo,Científico,Sim,Sim,Sim
+594,PALATINOSE,Suplementos alimentares,100 g,380,0,95,0,0,0,Baixo,Científico,Sim,Sim,Sim
+595,HIPERCALÓRICO,Suplementos alimentares,100 g,500,20,60,22,2,120,Alto,Científico,Sim,Sim,Não
