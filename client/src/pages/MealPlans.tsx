@@ -77,7 +77,43 @@ export default function MealPlans() {
   const [isSavePlanModalOpen, setIsSavePlanModalOpen] = useState(false);
   const [planName, setPlanName] = useState("");
   const [equivalents, setEquivalents] = useState<Record<string, FoodEquivalent[]>>({});
+  const [suggestedEquivalents, setSuggestedEquivalents] = useState<FoodEquivalent[]>([]);
+  const [loadingEquivalents, setLoadingEquivalents] = useState(false);
 
+  // Função para buscar equivalências em tempo real
+  const fetchEquivalences = async (food: Food, quantity: number) => {
+    if (!food) return;
+    
+    setLoadingEquivalents(true);
+    try {
+      const response = await fetch('/api/foods/equivalents', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ foodId: food.id, quantity })
+      });
+
+      if (response.ok) {
+        const suggestions: FoodEquivalent[] = await response.json();
+        setSuggestedEquivalents(suggestions);
+      } else {
+        setSuggestedEquivalents([]);
+      }
+    } catch (error) {
+      console.error('Erro ao buscar equivalências:', error);
+      setSuggestedEquivalents([]);
+    } finally {
+      setLoadingEquivalents(false);
+    }
+  };
+
+  // Atualizar equivalências quando alimento ou quantidade mudam
+  useEffect(() => {
+    if (selectedFood && quantity && parseInt(quantity) > 0) {
+      fetchEquivalences(selectedFood, parseInt(quantity));
+    } else {
+      setSuggestedEquivalents([]);
+    }
+  }, [selectedFood, quantity]);
 
 
   // Buscar dados da anamnesis ativa para metas
@@ -670,6 +706,69 @@ export default function MealPlans() {
                                   {Math.round(selectedFood.fats * parseInt(quantity) / 100 * 10) / 10}g
                                 </span></div>
                               </div>
+                            </div>
+                          )}
+
+                          {/* Seção de Sugestões de Equivalências */}
+                          {suggestedEquivalents.length > 0 && (
+                            <div className="bg-emerald-900/20 border border-emerald-500/30 rounded-lg p-4">
+                              <div className="flex items-center gap-2 mb-4">
+                                <div className="h-5 w-5 text-emerald-400">
+                                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M4 12H20M20 12L16 8M20 12L16 16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                                  </svg>
+                                </div>
+                                <h4 className="text-sm font-bold text-emerald-300 tracking-wider">SUGESTÕES DE TROCA PARA ESTA ESCOLHA</h4>
+                              </div>
+                              
+                              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                {suggestedEquivalents.slice(0, 2).map((equivalent, index) => (
+                                  <div 
+                                    key={index} 
+                                    className="p-4 rounded-lg bg-slate-700/40 border border-slate-600/50 hover:border-emerald-400/50 transition-colors cursor-pointer"
+                                    onClick={() => {
+                                      // Substituir a seleção atual pela equivalência
+                                      setSelectedFood(equivalent.food);
+                                      setQuantity(Math.round(equivalent.calculatedPortion).toString());
+                                    }}
+                                  >
+                                    <div className="mb-2">
+                                      <div className="text-xs font-bold tracking-wider text-emerald-300">
+                                        {index === 0 ? '1ª OPÇÃO' : '2ª OPÇÃO'}
+                                      </div>
+                                    </div>
+                                    
+                                    <div className="text-sm text-slate-300 mb-3">
+                                      <span className="font-semibold text-white">{equivalent.calculatedPortion}g</span>
+                                      {' '}de{' '}
+                                      <span className="text-emerald-200 font-medium">
+                                        {equivalent.food.name}
+                                      </span>
+                                    </div>
+                                    
+                                    <div className="text-xs text-slate-400 mb-2">
+                                      {Math.round(equivalent.nutritionalComparison.calories.equivalent)} kcal |{' '}
+                                      P:{Math.round(equivalent.nutritionalComparison.proteins.equivalent)}g{' '}
+                                      C:{Math.round(equivalent.nutritionalComparison.carbohydrates.equivalent)}g{' '}
+                                      G:{Math.round(equivalent.nutritionalComparison.fats.equivalent)}g
+                                    </div>
+                                    
+                                    <div className="text-xs text-emerald-400">
+                                      Score: {equivalent.score.toFixed(2)} | Categoria: {equivalent.food.category}
+                                    </div>
+                                    
+                                    <div className="text-xs text-slate-500 mt-1">
+                                      Clique para selecionar esta opção
+                                    </div>
+                                  </div>
+                                ))}
+                              </div>
+                              
+                              {loadingEquivalents && (
+                                <div className="text-center py-4">
+                                  <div className="text-emerald-400 text-sm">Buscando equivalências...</div>
+                                </div>
+                              )}
                             </div>
                           )}
 
