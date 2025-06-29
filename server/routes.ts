@@ -827,8 +827,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       console.log(`Buscando equivalências para alimento ID: ${foodId}, quantidade: ${quantity}g`);
 
-      // Chamada da lógica de equivalência implementada no storage
-      const equivalents = await storage.getEquivalentFoods(foodId, quantity);
+      // Chamada da nova lógica de equivalência otimizada com tabela pré-calculada
+      const equivalents = await storage.getFoodEquivalences(foodId, quantity);
 
       console.log(`Encontradas ${equivalents.length} equivalências para o alimento ${foodId}`);
 

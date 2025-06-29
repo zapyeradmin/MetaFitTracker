@@ -425,6 +425,92 @@ export class DatabaseStorage implements IStorage {
     await db.delete(foods).where(eq(foods.id, id));
   }
 
+  // New optimized food equivalence system using pre-calculated table
+  async getFoodEquivalences(foodId: number, quantity: number): Promise<Array<{
+    food: Food;
+    calculatedPortion: number;
+    score: number;
+    nutritionalComparison: {
+      calories: { original: number; equivalent: number; diff: number };
+      proteins: { original: number; equivalent: number; diff: number };
+      carbohydrates: { original: number; equivalent: number; diff: number };
+      fats: { original: number; equivalent: number; diff: number };
+    };
+  }>> {
+    try {
+      // Get original food
+      const originalFood = await this.getFoodById(foodId);
+      if (!originalFood) {
+        return [];
+      }
+
+      // Calculate nutritional targets based on quantity
+      const targetCalories = (originalFood.calories / 100) * quantity;
+      const targetProteins = (originalFood.proteins / 100) * quantity;
+      const targetCarbs = (originalFood.carbohydrates / 100) * quantity;
+      const targetFats = (originalFood.fats / 100) * quantity;
+
+      // Get pre-calculated equivalences from database
+      const equivalences = await db
+        .select({
+          equivalentFood: foods,
+          score: sql<number>`fe.score`
+        })
+        .from(sql`food_equivalences fe`)
+        .innerJoin(foods, sql`fe.equivalent_food_id = foods.id`)
+        .where(sql`fe.food_id = ${foodId}`)
+        .orderBy(sql`fe.position`);
+
+      const results = [];
+
+      for (const { equivalentFood, score } of equivalences) {
+        // Calculate required portion to match calories
+        const requiredPortion = (targetCalories / equivalentFood.calories) * 100;
+        
+        // Calculate what we'll actually get with this portion
+        const actualCalories = (equivalentFood.calories / 100) * requiredPortion;
+        const actualProteins = (equivalentFood.proteins / 100) * requiredPortion;
+        const actualCarbs = (equivalentFood.carbohydrates / 100) * requiredPortion;
+        const actualFats = (equivalentFood.fats / 100) * requiredPortion;
+
+        results.push({
+          food: equivalentFood,
+          calculatedPortion: Math.round(requiredPortion * 10) / 10,
+          score: score,
+          nutritionalComparison: {
+            calories: {
+              original: Math.round(targetCalories * 10) / 10,
+              equivalent: Math.round(actualCalories * 10) / 10,
+              diff: Math.round((actualCalories - targetCalories) * 10) / 10
+            },
+            proteins: {
+              original: Math.round(targetProteins * 10) / 10,
+              equivalent: Math.round(actualProteins * 10) / 10,
+              diff: Math.round((actualProteins - targetProteins) * 10) / 10
+            },
+            carbohydrates: {
+              original: Math.round(targetCarbs * 10) / 10,
+              equivalent: Math.round(actualCarbs * 10) / 10,
+              diff: Math.round((actualCarbs - targetCarbs) * 10) / 10
+            },
+            fats: {
+              original: Math.round(targetFats * 10) / 10,
+              equivalent: Math.round(actualFats * 10) / 10,
+              diff: Math.round((actualFats - targetFats) * 10) / 10
+            }
+          }
+        });
+      }
+
+      return results;
+
+    } catch (error) {
+      console.error('Error getting food equivalences:', error);
+      // Fallback to legacy system if table doesn't exist yet
+      return await this.getEquivalentFoods(foodId, quantity);
+    }
+  }
+
   // Food equivalence logic implementation
   async getEquivalentFoods(foodId: number, quantity: number): Promise<Array<{
     food: Food;

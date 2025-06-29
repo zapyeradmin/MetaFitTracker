@@ -105,8 +105,8 @@ async def insert_foods_batch(foods: List[Dict[str, Any]]):
             await conn.executemany("""
                 INSERT INTO foods (
                     id, name, category, portion, calories, proteins, 
-                    carbohydrates, fats, fiber, sodium, cost, "dataSource",
-                    "isVegan", "isVegetarian", "isGlutenFree"
+                    carbohydrates, fats, fiber, sodium, cost, data_source,
+                    is_vegan, is_vegetarian, is_gluten_free
                 ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15)
                 ON CONFLICT (id) DO UPDATE SET
                     name = EXCLUDED.name,
@@ -119,10 +119,10 @@ async def insert_foods_batch(foods: List[Dict[str, Any]]):
                     fiber = EXCLUDED.fiber,
                     sodium = EXCLUDED.sodium,
                     cost = EXCLUDED.cost,
-                    "dataSource" = EXCLUDED."dataSource",
-                    "isVegan" = EXCLUDED."isVegan",
-                    "isVegetarian" = EXCLUDED."isVegetarian",
-                    "isGlutenFree" = EXCLUDED."isGlutenFree"
+                    data_source = EXCLUDED.data_source,
+                    is_vegan = EXCLUDED.is_vegan,
+                    is_vegetarian = EXCLUDED.is_vegetarian,
+                    is_gluten_free = EXCLUDED.is_gluten_free
             """, values)
             
             print(f"✓ Inserido lote {i//batch_size + 1}/{(total_foods-1)//batch_size + 1}")
