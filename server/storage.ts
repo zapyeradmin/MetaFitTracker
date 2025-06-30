@@ -694,8 +694,11 @@ export class DatabaseStorage implements IStorage {
       // Pesos: 30% calorias, 15% cada macro, 25% disponibilidade, bônus diversidade
       const score = (diffCalories * 0.3) + (diffProteins * 0.15) + (diffCarbs * 0.15) + (diffFats * 0.15) + availabilityPenalty - diversityBonus;
 
-      // Filtrar apenas porções razoáveis (entre 10g e 500g)
-      if (newPortion >= 10 && newPortion <= 500 && !isNaN(score) && score < 2) {
+      // Debug para verificar valores
+      console.log(`Candidate: ${candidate.name}, Score: ${score}, Portion: ${newPortion}`);
+      
+      // Filtrar apenas porções razoáveis (entre 10g e 500g) - score mais permissivo
+      if (newPortion >= 10 && newPortion <= 500 && !isNaN(score) && score < 5) {
         scoredCandidates.push({
           food: candidate,
           calculatedPortion: Math.round(newPortion),
