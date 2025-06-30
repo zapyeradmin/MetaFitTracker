@@ -827,12 +827,101 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       console.log(`Buscando equivalências para alimento ID: ${foodId}, quantidade: ${quantity}g`);
 
-      // Chamada da nova lógica de equivalência otimizada com tabela pré-calculada
-      const equivalents = await storage.getFoodEquivalences(foodId, quantity);
+      // Buscar o alimento original
+      const originalFood = await storage.getFoodById(foodId);
+      if (!originalFood) {
+        return res.status(404).json({ message: "Alimento não encontrado." });
+      }
 
-      console.log(`Encontradas ${equivalents.length} equivalências para o alimento ${foodId}`);
+      console.log(`Alimento encontrado: ${originalFood.name} (${originalFood.category})`);
 
-      res.json(equivalents);
+      // Buscar alimentos da mesma categoria
+      const categoryFoods = await storage.getFoodsByCategory(originalFood.category);
+      console.log(`Encontrados ${categoryFoods.length} alimentos na categoria ${originalFood.category}`);
+
+      // Filtrar candidatos (excluir o próprio alimento)
+      const candidates = categoryFoods.filter(food => food.id !== foodId);
+      console.log(`${candidates.length} candidatos para equivalência`);
+
+      if (candidates.length === 0) {
+        console.log(`Nenhum candidato encontrado para ${originalFood.name}`);
+        return res.json([]);
+      }
+
+      // Calcular valores nutricionais alvo
+      const targetCalories = (originalFood.calories / 100) * quantity;
+      const targetProteins = (originalFood.proteins / 100) * quantity;
+      const targetCarbs = (originalFood.carbohydrates / 100) * quantity;
+      const targetFats = (originalFood.fats / 100) * quantity;
+
+      console.log(`Metas: ${targetCalories}kcal, ${targetProteins}g prot, ${targetCarbs}g carb, ${targetFats}g gord`);
+
+      // Calcular equivalências simples
+      const equivalents = [];
+
+      for (const candidate of candidates) {
+        // Usar calorias como base para calcular a nova porção
+        const newPortion = candidate.calories > 0 ? (targetCalories / candidate.calories) * 100 : 100;
+        
+        // Verificar se a porção é razoável (entre 10g e 500g)
+        if (newPortion < 10 || newPortion > 500) {
+          continue;
+        }
+
+        // Calcular valores nutricionais da nova porção
+        const newCalories = (candidate.calories / 100) * newPortion;
+        const newProteins = (candidate.proteins / 100) * newPortion;
+        const newCarbs = (candidate.carbohydrates / 100) * newPortion;
+        const newFats = (candidate.fats / 100) * newPortion;
+
+        // Calcular diferenças percentuais
+        const diffCalories = targetCalories > 0 ? Math.abs(newCalories - targetCalories) / targetCalories : 0;
+        const diffProteins = targetProteins > 0 ? Math.abs(newProteins - targetProteins) / targetProteins : 0;
+        const diffCarbs = targetCarbs > 0 ? Math.abs(newCarbs - targetCarbs) / targetCarbs : 0;
+        const diffFats = targetFats > 0 ? Math.abs(newFats - targetFats) / targetFats : 0;
+
+        // Score simples (média das diferenças)
+        const score = (diffCalories + diffProteins + diffCarbs + diffFats) / 4;
+
+        console.log(`${candidate.name}: porção ${Math.round(newPortion)}g, score ${score.toFixed(3)}`);
+
+        equivalents.push({
+          food: candidate,
+          calculatedPortion: Math.round(newPortion),
+          score: score,
+          nutritionalComparison: {
+            calories: { 
+              original: Math.round(targetCalories * 10) / 10, 
+              equivalent: Math.round(newCalories * 10) / 10, 
+              diff: Math.round(diffCalories * 1000) / 10 
+            },
+            proteins: { 
+              original: Math.round(targetProteins * 10) / 10, 
+              equivalent: Math.round(newProteins * 10) / 10, 
+              diff: Math.round(diffProteins * 1000) / 10 
+            },
+            carbohydrates: { 
+              original: Math.round(targetCarbs * 10) / 10, 
+              equivalent: Math.round(newCarbs * 10) / 10, 
+              diff: Math.round(diffCarbs * 1000) / 10 
+            },
+            fats: { 
+              original: Math.round(targetFats * 10) / 10, 
+              equivalent: Math.round(newFats * 10) / 10, 
+              diff: Math.round(diffFats * 1000) / 10 
+            },
+          },
+        });
+      }
+
+      // Retornar os 2 melhores candidatos ordenados por score
+      const result = equivalents
+        .sort((a, b) => a.score - b.score)
+        .slice(0, 2);
+
+      console.log(`Encontradas ${result.length} equivalências para o alimento ${foodId}`);
+
+      res.json(result);
     } catch (error) {
       console.error("Erro ao buscar equivalentes:", error);
       res.status(500).json({ message: "Falha ao buscar alimentos equivalentes." });

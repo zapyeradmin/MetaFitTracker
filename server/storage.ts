@@ -511,276 +511,96 @@ export class DatabaseStorage implements IStorage {
     }
   }
 
-  // Food equivalence logic implementation - Versão simplificada e funcional
-  async getEquivalentFoods(foodId: number, quantity: number): Promise<Array<{
-    food: Food;
-    calculatedPortion: number;
-    score: number;
-    nutritionalComparison: {
-      calories: { original: number; equivalent: number; diff: number };
-      proteins: { original: number; equivalent: number; diff: number };
-      carbohydrates: { original: number; equivalent: number; diff: number };
-      fats: { original: number; equivalent: number; diff: number };
-    };
-  }>> {
-    console.log(`🔍 INÍCIO: Buscando equivalências para alimento ID: ${foodId}, quantidade: ${quantity}g`);
-    
-    try {
-      // Buscar o alimento original
-      console.log(`📍 PASSO 1: Buscando alimento original...`);
-      const originalFood = await this.getFoodById(foodId);
-      
-      if (!originalFood) {
-        console.log(`❌ ERRO: Alimento ${foodId} não encontrado`);
-        return [];
-      }
-      
-      console.log(`✅ PASSO 1 OK: Alimento encontrado - ${originalFood.name} (${originalFood.category})`);
-      
-      // Buscar todos os alimentos da mesma categoria
-      console.log(`📍 PASSO 2: Buscando categoria "${originalFood.category}"...`);
-      const allFoods = await db.select().from(foods).where(eq(foods.category, originalFood.category));
-      console.log(`✅ PASSO 2 OK: Encontrados ${allFoods.length} alimentos na categoria`);
-      
-      if (allFoods.length <= 1) {
-        console.log(`⚠️ AVISO: Categoria tem apenas ${allFoods.length} alimento(s), retornando vazio`);
-        return [];
-      }
-      
-      // Filtrar candidatos (excluir o próprio alimento)
-      console.log(`📍 PASSO 3: Filtrando candidatos...`);
-      const candidates = allFoods.filter(food => food.id !== foodId);
-      console.log(`✅ PASSO 3 OK: ${candidates.length} candidatos para equivalência`);
-      
-      if (candidates.length === 0) {
-        console.log(`⚠️ AVISO: Nenhum candidato encontrado após filtro`);
-        return [];
-      }
-      
-      // Mostrar alguns candidatos
-      console.log(`📋 Candidatos: ${candidates.slice(0, 3).map(c => c.name).join(', ')}...`);
-      
-      // Calcular valores nutricionais alvo
-      console.log(`📍 PASSO 4: Calculando metas nutricionais...`);
-      const targetCalories = (originalFood.calories / 100) * quantity;
-      const targetProteins = (originalFood.proteins / 100) * quantity;
-      const targetCarbs = (originalFood.carbohydrates / 100) * quantity;
-      const targetFats = (originalFood.fats / 100) * quantity;
-      
-      console.log(`✅ PASSO 4 OK: Metas - ${targetCalories}kcal, ${targetProteins}g prot, ${targetCarbs}g carb, ${targetFats}g gord`);
-      
-      // Calcular equivalências
-      console.log(`📍 PASSO 5: Calculando equivalências...`);
-      const results = this.calculateSimpleEquivalences(candidates, targetCalories, targetProteins, targetCarbs, targetFats);
-      
-      console.log(`✅ FINAL: Retornando ${results.length} equivalências`);
-      return results;
-      
-    } catch (error) {
-      console.error(`❌ ERRO CRÍTICO no getEquivalentFoods:`, error);
-      return [];
-    }
+  // Saved meal plans operations
+  async getUserSavedMealPlans(userId: string): Promise<SavedMealPlan[]> {
+    return await db.select().from(savedMealPlans).where(eq(savedMealPlans.userId, userId));
   }
-  
-  private calculateSimpleEquivalences(
-    candidates: Food[], 
-    targetCalories: number, 
-    targetProteins: number, 
-    targetCarbs: number, 
-    targetFats: number
-  ): Array<{
-    food: Food;
-    calculatedPortion: number;
-    score: number;
-    nutritionalComparison: {
-      calories: { original: number; equivalent: number; diff: number };
-      proteins: { original: number; equivalent: number; diff: number };
-      carbohydrates: { original: number; equivalent: number; diff: number };
-      fats: { original: number; equivalent: number; diff: number };
-    };
-  }> {
-    console.log(`🧮 Calculando equivalências para ${candidates.length} candidatos...`);
-    
-    const scoredCandidates = [];
-    
-    for (const candidate of candidates) {
-      // Usar calorias como base para calcular a nova porção
-      const newPortion = candidate.calories > 0 ? (targetCalories / candidate.calories) * 100 : 100;
-      
-      // Verificar se a porção é razoável
-      if (newPortion < 10 || newPortion > 500) {
-        console.log(`❌ Porção inviável para ${candidate.name}: ${Math.round(newPortion)}g`);
-        continue;
-      }
-      
-      // Calcular valores nutricionais da nova porção
-      const newCalories = (candidate.calories / 100) * newPortion;
-      const newProteins = (candidate.proteins / 100) * newPortion;
-      const newCarbs = (candidate.carbohydrates / 100) * newPortion;
-      const newFats = (candidate.fats / 100) * newPortion;
-      
-      // Calcular diferenças percentuais (menor = melhor)
-      const diffCalories = targetCalories > 0 ? Math.abs(newCalories - targetCalories) / targetCalories : 0;
-      const diffProteins = targetProteins > 0 ? Math.abs(newProteins - targetProteins) / targetProteins : 0;
-      const diffCarbs = targetCarbs > 0 ? Math.abs(newCarbs - targetCarbs) / targetCarbs : 0;
-      const diffFats = targetFats > 0 ? Math.abs(newFats - targetFats) / targetFats : 0;
-      
-      // Score simples (média das diferenças)
-      const nutritionalScore = (diffCalories + diffProteins + diffCarbs + diffFats) / 4;
-      
-      // Bônus para alimentos comuns no Brasil
-      const availabilityScore = this.getAvailabilityScore(candidate.name);
-      const finalScore = nutritionalScore * (2 - availabilityScore); // Favorece alimentos comuns
-      
-      console.log(`✅ ${candidate.name}: porção ${Math.round(newPortion)}g, score ${finalScore.toFixed(3)}`);
-      
-      scoredCandidates.push({
-        food: candidate,
-        calculatedPortion: Math.round(newPortion),
-        score: finalScore,
-        nutritionalComparison: {
-          calories: { 
-            original: Math.round(targetCalories * 10) / 10, 
-            equivalent: Math.round(newCalories * 10) / 10, 
-            diff: Math.round(diffCalories * 1000) / 10 
-          },
-          proteins: { 
-            original: Math.round(targetProteins * 10) / 10, 
-            equivalent: Math.round(newProteins * 10) / 10, 
-            diff: Math.round(diffProteins * 1000) / 10 
-          },
-          carbohydrates: { 
-            original: Math.round(targetCarbs * 10) / 10, 
-            equivalent: Math.round(newCarbs * 10) / 10, 
-            diff: Math.round(diffCarbs * 1000) / 10 
-          },
-          fats: { 
-            original: Math.round(targetFats * 10) / 10, 
-            equivalent: Math.round(newFats * 10) / 10, 
-            diff: Math.round(diffFats * 1000) / 10 
-          },
-        },
-      });
-    }
-    
-    // Retornar os 2 melhores candidatos ordenados por score
-    return scoredCandidates
-      .sort((a, b) => a.score - b.score)
-      .slice(0, 2);
+
+  async getSavedMealPlanById(id: number): Promise<SavedMealPlan | undefined> {
+    const [plan] = await db.select().from(savedMealPlans).where(eq(savedMealPlans.id, id));
+    return plan;
   }
+
+  async createSavedMealPlan(planData: InsertSavedMealPlan): Promise<SavedMealPlan> {
+    const [plan] = await db.insert(savedMealPlans).values(planData).returning();
+    return plan;
+  }
+
+  async updateSavedMealPlan(id: number, planData: Partial<InsertSavedMealPlan>): Promise<SavedMealPlan | undefined> {
+    const [plan] = await db
+      .update(savedMealPlans)
+      .set({ ...planData, updatedAt: new Date() })
+      .where(eq(savedMealPlans.id, id))
+      .returning();
+    return plan;
+  }
+
+  async deleteSavedMealPlan(id: number): Promise<void> {
+    await db.delete(savedMealPlans).where(eq(savedMealPlans.id, id));
+  }
+
+  // Método para calcular disponibilidade de alimentos no Brasil
+  private getAvailabilityScore(foodName: string): number {
+    const name = foodName.toLowerCase();
     
-    console.log(`📋 Alimento: ${originalFood.name} (${originalFood.category})`);
-
-    // Buscar todos os alimentos da mesma categoria (versão simples)
-    const allFoods = await db.select().from(foods).where(eq(foods.category, originalFood.category));
-    console.log(`📦 Encontrados ${allFoods.length} alimentos na categoria ${originalFood.category}`);
-    console.log(`📋 Categoria buscada: "${originalFood.category}"`);
+    // Alimentos muito comuns no Brasil
+    const veryCommon = [
+      'arroz', 'feijão', 'frango', 'ovo', 'batata', 'tomate', 'cebola', 'alho',
+      'banana', 'maçã', 'laranja', 'leite', 'pão', 'açúcar', 'sal', 'óleo',
+      'carne bovina', 'porco', 'peixe', 'macarrão', 'farinha', 'aveia',
+      'cenoura', 'abóbora', 'mandioca', 'milho', 'soja', 'iogurte', 'queijo'
+    ];
     
-    // Filtrar candidatos (excluir o próprio alimento)
-    const candidates = allFoods.filter(food => food.id !== foodId);
-    console.log(`🎯 ${candidates.length} candidatos para equivalência`);
+    // Alimentos comuns
+    const common = [
+      'quinoa', 'chia', 'linhaça', 'castanha', 'amendoim', 'nozes',
+      'salmão', 'tilápia', 'camarão', 'ricota', 'cottage', 'mussarela'
+    ];
     
-    if (allFoods.length > 0) {
-      console.log(`📄 Primeiros 3 alimentos da categoria:`);
-      allFoods.slice(0, 3).forEach(food => {
-        console.log(`   - ${food.name} (ID: ${food.id})`);
-      });
-    }
-
-    if (candidates.length === 0) {
-      console.log(`⚠️ Nenhum candidato encontrado`);
-      return [];
-    }
-
-    // Calcular valores nutricionais alvo
-    const targetCalories = (originalFood.calories / 100) * quantity;
-    const targetProteins = (originalFood.proteins / 100) * quantity;
-    const targetCarbs = (originalFood.carbohydrates / 100) * quantity;
-    const targetFats = (originalFood.fats / 100) * quantity;
-
-    console.log(`🎯 Metas: ${targetCalories}kcal, ${targetProteins}g prot, ${targetCarbs}g carb, ${targetFats}g gord`);
-
-    // Calcular equivalências de forma simples
-    const scoredCandidates: Array<{
-      food: Food;
-      calculatedPortion: number;
-      score: number;
-      nutritionalComparison: {
-        calories: { original: number; equivalent: number; diff: number };
-        proteins: { original: number; equivalent: number; diff: number };
-        carbohydrates: { original: number; equivalent: number; diff: number };
-        fats: { original: number; equivalent: number; diff: number };
-      };
-    }> = [];
-
-    // Calcular equivalências de forma simples baseada em calorias
-    for (const candidate of candidates) {
-      // Usar calorias como base para calcular a nova porção
-      const newPortion = candidate.calories > 0 ? (targetCalories / candidate.calories) * 100 : 100;
-      
-      // Verificar se a porção é razoável
-      if (newPortion < 10 || newPortion > 500) {
-        console.log(`❌ Porção inviável para ${candidate.name}: ${Math.round(newPortion)}g`);
-        continue;
+    // Verificar se o alimento é muito comum
+    for (const item of veryCommon) {
+      if (name.includes(item)) {
+        return 1.0; // Sem penalidade
       }
-      
-      // Calcular valores nutricionais da nova porção
-      const newCalories = (candidate.calories / 100) * newPortion;
-      const newProteins = (candidate.proteins / 100) * newPortion;
-      const newCarbs = (candidate.carbohydrates / 100) * newPortion;
-      const newFats = (candidate.fats / 100) * newPortion;
-      
-      // Calcular diferenças percentuais (menor = melhor)
-      const diffCalories = targetCalories > 0 ? Math.abs(newCalories - targetCalories) / targetCalories : 0;
-      const diffProteins = targetProteins > 0 ? Math.abs(newProteins - targetProteins) / targetProteins : 0;
-      const diffCarbs = targetCarbs > 0 ? Math.abs(newCarbs - targetCarbs) / targetCarbs : 0;
-      const diffFats = targetFats > 0 ? Math.abs(newFats - targetFats) / targetFats : 0;
-      
-      // Score simples (média das diferenças)
-      const nutritionalScore = (diffCalories + diffProteins + diffCarbs + diffFats) / 4;
-      
-      // Bônus para alimentos comuns no Brasil
-      const availabilityScore = this.getAvailabilityScore(candidate.name);
-      const finalScore = nutritionalScore * (2 - availabilityScore); // Favorece alimentos comuns
-      
-      console.log(`✅ ${candidate.name}: porção ${Math.round(newPortion)}g, score ${finalScore.toFixed(3)}`);
-      
-      scoredCandidates.push({
-        food: candidate,
-        calculatedPortion: Math.round(newPortion),
-        score: finalScore,
-        nutritionalComparison: {
-          calories: { 
-            original: Math.round(targetCalories * 10) / 10, 
-            equivalent: Math.round(newCalories * 10) / 10, 
-            diff: Math.round(diffCalories * 1000) / 10 
-          },
-          proteins: { 
-            original: Math.round(targetProteins * 10) / 10, 
-            equivalent: Math.round(newProteins * 10) / 10, 
-            diff: Math.round(diffProteins * 1000) / 10 
-          },
-          carbohydrates: { 
-            original: Math.round(targetCarbs * 10) / 10, 
-            equivalent: Math.round(newCarbs * 10) / 10, 
-            diff: Math.round(diffCarbs * 1000) / 10 
-          },
-          fats: { 
-            original: Math.round(targetFats * 10) / 10, 
-            equivalent: Math.round(newFats * 10) / 10, 
-            diff: Math.round(diffFats * 1000) / 10 
-          },
-        },
-      });
     }
+    
+    // Verificar se o alimento é comum
+    for (const item of common) {
+      if (name.includes(item)) {
+        return 0.8; // Pequena penalidade
+      }
+    }
+    
+    // Alimentos menos comuns
+    return 0.6;
+  }
 
-    // Retornar os 2 melhores candidatos ordenados por score
-    const result = scoredCandidates
-      .sort((a, b) => a.score - b.score)
-      .slice(0, 2);
-      
-    console.log(`✅ Retornando ${result.length} equivalências para ${originalFood.name}`);
-    return result;
+  // Saved meal plans operations
+  async getUserSavedMealPlans(userId: string): Promise<SavedMealPlan[]> {
+    return await db.select().from(savedMealPlans).where(eq(savedMealPlans.userId, userId));
+  }
+
+  async getSavedMealPlanById(id: number): Promise<SavedMealPlan | undefined> {
+    const [plan] = await db.select().from(savedMealPlans).where(eq(savedMealPlans.id, id));
+    return plan;
+  }
+
+  async createSavedMealPlan(planData: InsertSavedMealPlan): Promise<SavedMealPlan> {
+    const [plan] = await db.insert(savedMealPlans).values(planData).returning();
+    return plan;
+  }
+
+  async updateSavedMealPlan(id: number, planData: Partial<InsertSavedMealPlan>): Promise<SavedMealPlan | undefined> {
+    const [plan] = await db
+      .update(savedMealPlans)
+      .set({ ...planData, updatedAt: new Date() })
+      .where(eq(savedMealPlans.id, id))
+      .returning();
+    return plan;
+  }
+
+  async deleteSavedMealPlan(id: number): Promise<void> {
+    await db.delete(savedMealPlans).where(eq(savedMealPlans.id, id));
   }
 
   // Método auxiliar para determinar macronutriente principal por categoria
@@ -810,44 +630,7 @@ export class DatabaseStorage implements IStorage {
     return 'calories';
   }
 
-  // Método para calcular disponibilidade de alimentos no Brasil
-  private getAvailabilityScore(foodName: string): number {
-    const name = foodName.toLowerCase();
-    
-    // Alimentos muito comuns - disponíveis em qualquer mercado (score: 1.0 - sem penalidade)
-    const veryCommon = [
-      'arroz', 'feijão', 'frango', 'ovo', 'batata', 'tomate', 'cebola', 'alho',
-      'banana', 'maçã', 'laranja', 'leite', 'pão', 'açúcar', 'sal', 'óleo',
-      'carne bovina', 'porco', 'peixe', 'macarrão', 'farinha', 'aveia',
-      'cenoura', 'abóbora', 'mandioca', 'milho', 'soja', 'iogurte', 'queijo',
-      'alface', 'repolho', 'brócolis', 'couve', 'espinafre', 'abobrinha',
-      'limão', 'mamão', 'melancia', 'uva', 'manga', 'abacate', 'goiaba',
-      'sardinha', 'atum', 'linguiça', 'presunto', 'mortadela', 'margarina',
-      'manteiga', 'café', 'chá', 'água', 'refrigerante', 'suco'
-    ];
-    
-    // Alimentos comuns - encontrados na maioria dos mercados (score: 0.8 - pequena penalidade)
-    const common = [
-      'quinoa', 'chia', 'linhaça', 'castanha', 'amendoim', 'nozes',
-      'salmão', 'tilápia', 'camarão', 'lula', 'polvo', 'bacalhau',
-      'ricota', 'cottage', 'cream cheese', 'mussarela', 'cheddar',
-      'kiwi', 'morango', 'pêssego', 'pêra', 'ameixa', 'abacaxi',
-      'rúcula', 'agrião', 'acelga', 'beterraba', 'pepino', 'pimentão',
-      'cogumelo', 'palmito', 'azeitona', 'ervilha', 'vagem', 'quiabo',
-      'granola', 'cereais', 'biscoito', 'torrada', 'tapioca', 'polvilho'
-    ];
-    
-    // Alimentos menos comuns - encontrados em mercados maiores ou especializados (score: 0.6 - penalidade média)
-    const lessCommon = [
-      'tempeh', 'tofu', 'seitan', 'tahine', 'miso', 'kimchi',
-      'goji berry', 'açaí', 'pitaya', 'physalis', 'carambola',
-      'couve de bruxelas', 'aspargo', 'alcachofra', 'endívia',
-      'quinoa real', 'amaranto', 'trigo sarraceno', 'milheto',
-      'leite de amêndoas', 'leite de aveia', 'leite de coco',
-      'óleo de coco', 'óleo de abacate', 'vinagre balsâmico'
-    ];
-    
-    // Alimentos raros - difíceis de encontrar ou muito caros (score: 0.3 - alta penalidade)
+
     const rare = [
       'caviar', 'trufa', 'foie gras', 'wagyu', 'kobe', 'jamón ibérico',
       'tâmaras medjool', 'pistache', 'macadâmia', 'pecã',
