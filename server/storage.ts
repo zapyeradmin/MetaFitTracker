@@ -523,24 +523,169 @@ export class DatabaseStorage implements IStorage {
       fats: { original: number; equivalent: number; diff: number };
     };
   }>> {
-    console.log(`🔍 Buscando equivalências para alimento ID: ${foodId}, quantidade: ${quantity}g`);
+    console.log(`🔍 INÍCIO: Buscando equivalências para alimento ID: ${foodId}, quantidade: ${quantity}g`);
     
-    // Buscar o alimento original
-    const originalFood = await this.getFoodById(foodId);
-    if (!originalFood) {
-      console.log(`❌ Alimento ${foodId} não encontrado`);
+    try {
+      // Buscar o alimento original
+      console.log(`📍 PASSO 1: Buscando alimento original...`);
+      const originalFood = await this.getFoodById(foodId);
+      
+      if (!originalFood) {
+        console.log(`❌ ERRO: Alimento ${foodId} não encontrado`);
+        return [];
+      }
+      
+      console.log(`✅ PASSO 1 OK: Alimento encontrado - ${originalFood.name} (${originalFood.category})`);
+      
+      // Buscar todos os alimentos da mesma categoria
+      console.log(`📍 PASSO 2: Buscando categoria "${originalFood.category}"...`);
+      const allFoods = await db.select().from(foods).where(eq(foods.category, originalFood.category));
+      console.log(`✅ PASSO 2 OK: Encontrados ${allFoods.length} alimentos na categoria`);
+      
+      if (allFoods.length <= 1) {
+        console.log(`⚠️ AVISO: Categoria tem apenas ${allFoods.length} alimento(s), retornando vazio`);
+        return [];
+      }
+      
+      // Filtrar candidatos (excluir o próprio alimento)
+      console.log(`📍 PASSO 3: Filtrando candidatos...`);
+      const candidates = allFoods.filter(food => food.id !== foodId);
+      console.log(`✅ PASSO 3 OK: ${candidates.length} candidatos para equivalência`);
+      
+      if (candidates.length === 0) {
+        console.log(`⚠️ AVISO: Nenhum candidato encontrado após filtro`);
+        return [];
+      }
+      
+      // Mostrar alguns candidatos
+      console.log(`📋 Candidatos: ${candidates.slice(0, 3).map(c => c.name).join(', ')}...`);
+      
+      // Calcular valores nutricionais alvo
+      console.log(`📍 PASSO 4: Calculando metas nutricionais...`);
+      const targetCalories = (originalFood.calories / 100) * quantity;
+      const targetProteins = (originalFood.proteins / 100) * quantity;
+      const targetCarbs = (originalFood.carbohydrates / 100) * quantity;
+      const targetFats = (originalFood.fats / 100) * quantity;
+      
+      console.log(`✅ PASSO 4 OK: Metas - ${targetCalories}kcal, ${targetProteins}g prot, ${targetCarbs}g carb, ${targetFats}g gord`);
+      
+      // Calcular equivalências
+      console.log(`📍 PASSO 5: Calculando equivalências...`);
+      const results = this.calculateSimpleEquivalences(candidates, targetCalories, targetProteins, targetCarbs, targetFats);
+      
+      console.log(`✅ FINAL: Retornando ${results.length} equivalências`);
+      return results;
+      
+    } catch (error) {
+      console.error(`❌ ERRO CRÍTICO no getEquivalentFoods:`, error);
       return [];
     }
+  }
+  
+  private calculateSimpleEquivalences(
+    candidates: Food[], 
+    targetCalories: number, 
+    targetProteins: number, 
+    targetCarbs: number, 
+    targetFats: number
+  ): Array<{
+    food: Food;
+    calculatedPortion: number;
+    score: number;
+    nutritionalComparison: {
+      calories: { original: number; equivalent: number; diff: number };
+      proteins: { original: number; equivalent: number; diff: number };
+      carbohydrates: { original: number; equivalent: number; diff: number };
+      fats: { original: number; equivalent: number; diff: number };
+    };
+  }> {
+    console.log(`🧮 Calculando equivalências para ${candidates.length} candidatos...`);
+    
+    const scoredCandidates = [];
+    
+    for (const candidate of candidates) {
+      // Usar calorias como base para calcular a nova porção
+      const newPortion = candidate.calories > 0 ? (targetCalories / candidate.calories) * 100 : 100;
+      
+      // Verificar se a porção é razoável
+      if (newPortion < 10 || newPortion > 500) {
+        console.log(`❌ Porção inviável para ${candidate.name}: ${Math.round(newPortion)}g`);
+        continue;
+      }
+      
+      // Calcular valores nutricionais da nova porção
+      const newCalories = (candidate.calories / 100) * newPortion;
+      const newProteins = (candidate.proteins / 100) * newPortion;
+      const newCarbs = (candidate.carbohydrates / 100) * newPortion;
+      const newFats = (candidate.fats / 100) * newPortion;
+      
+      // Calcular diferenças percentuais (menor = melhor)
+      const diffCalories = targetCalories > 0 ? Math.abs(newCalories - targetCalories) / targetCalories : 0;
+      const diffProteins = targetProteins > 0 ? Math.abs(newProteins - targetProteins) / targetProteins : 0;
+      const diffCarbs = targetCarbs > 0 ? Math.abs(newCarbs - targetCarbs) / targetCarbs : 0;
+      const diffFats = targetFats > 0 ? Math.abs(newFats - targetFats) / targetFats : 0;
+      
+      // Score simples (média das diferenças)
+      const nutritionalScore = (diffCalories + diffProteins + diffCarbs + diffFats) / 4;
+      
+      // Bônus para alimentos comuns no Brasil
+      const availabilityScore = this.getAvailabilityScore(candidate.name);
+      const finalScore = nutritionalScore * (2 - availabilityScore); // Favorece alimentos comuns
+      
+      console.log(`✅ ${candidate.name}: porção ${Math.round(newPortion)}g, score ${finalScore.toFixed(3)}`);
+      
+      scoredCandidates.push({
+        food: candidate,
+        calculatedPortion: Math.round(newPortion),
+        score: finalScore,
+        nutritionalComparison: {
+          calories: { 
+            original: Math.round(targetCalories * 10) / 10, 
+            equivalent: Math.round(newCalories * 10) / 10, 
+            diff: Math.round(diffCalories * 1000) / 10 
+          },
+          proteins: { 
+            original: Math.round(targetProteins * 10) / 10, 
+            equivalent: Math.round(newProteins * 10) / 10, 
+            diff: Math.round(diffProteins * 1000) / 10 
+          },
+          carbohydrates: { 
+            original: Math.round(targetCarbs * 10) / 10, 
+            equivalent: Math.round(newCarbs * 10) / 10, 
+            diff: Math.round(diffCarbs * 1000) / 10 
+          },
+          fats: { 
+            original: Math.round(targetFats * 10) / 10, 
+            equivalent: Math.round(newFats * 10) / 10, 
+            diff: Math.round(diffFats * 1000) / 10 
+          },
+        },
+      });
+    }
+    
+    // Retornar os 2 melhores candidatos ordenados por score
+    return scoredCandidates
+      .sort((a, b) => a.score - b.score)
+      .slice(0, 2);
+  }
     
     console.log(`📋 Alimento: ${originalFood.name} (${originalFood.category})`);
 
     // Buscar todos os alimentos da mesma categoria (versão simples)
     const allFoods = await db.select().from(foods).where(eq(foods.category, originalFood.category));
     console.log(`📦 Encontrados ${allFoods.length} alimentos na categoria ${originalFood.category}`);
+    console.log(`📋 Categoria buscada: "${originalFood.category}"`);
     
     // Filtrar candidatos (excluir o próprio alimento)
     const candidates = allFoods.filter(food => food.id !== foodId);
     console.log(`🎯 ${candidates.length} candidatos para equivalência`);
+    
+    if (allFoods.length > 0) {
+      console.log(`📄 Primeiros 3 alimentos da categoria:`);
+      allFoods.slice(0, 3).forEach(food => {
+        console.log(`   - ${food.name} (ID: ${food.id})`);
+      });
+    }
 
     if (candidates.length === 0) {
       console.log(`⚠️ Nenhum candidato encontrado`);
