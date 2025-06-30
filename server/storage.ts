@@ -688,8 +688,11 @@ export class DatabaseStorage implements IStorage {
         }
       }
 
-      // Pesos: Calorias são importantes, macros também, diversidade dá bônus
-      const score = (diffCalories * 0.4) + (diffProteins * 0.2) + (diffCarbs * 0.2) + (diffFats * 0.2) - diversityBonus;
+      // Score de disponibilidade (alimentos mais comuns têm prioridade)
+      const availabilityPenalty = (1 - this.getAvailabilityScore(candidate.name)) * 0.3;
+      
+      // Pesos: 30% calorias, 15% cada macro, 25% disponibilidade, bônus diversidade
+      const score = (diffCalories * 0.3) + (diffProteins * 0.15) + (diffCarbs * 0.15) + (diffFats * 0.15) + availabilityPenalty - diversityBonus;
 
       // Filtrar apenas porções razoáveis (entre 10g e 500g)
       if (newPortion >= 10 && newPortion <= 500 && !isNaN(score) && score < 2) {
@@ -754,6 +757,73 @@ export class DatabaseStorage implements IStorage {
     
     // Fallback para calorias (verduras, bebidas, etc.)
     return 'calories';
+  }
+
+  // Método para calcular disponibilidade de alimentos no Brasil
+  private getAvailabilityScore(foodName: string): number {
+    const name = foodName.toLowerCase();
+    
+    // Alimentos muito comuns - disponíveis em qualquer mercado (score: 1.0 - sem penalidade)
+    const veryCommon = [
+      'arroz', 'feijão', 'frango', 'ovo', 'batata', 'tomate', 'cebola', 'alho',
+      'banana', 'maçã', 'laranja', 'leite', 'pão', 'açúcar', 'sal', 'óleo',
+      'carne bovina', 'porco', 'peixe', 'macarrão', 'farinha', 'aveia',
+      'cenoura', 'abóbora', 'mandioca', 'milho', 'soja', 'iogurte', 'queijo',
+      'alface', 'repolho', 'brócolis', 'couve', 'espinafre', 'abobrinha',
+      'limão', 'mamão', 'melancia', 'uva', 'manga', 'abacate', 'goiaba',
+      'sardinha', 'atum', 'linguiça', 'presunto', 'mortadela', 'margarina',
+      'manteiga', 'café', 'chá', 'água', 'refrigerante', 'suco'
+    ];
+    
+    // Alimentos comuns - encontrados na maioria dos mercados (score: 0.8 - pequena penalidade)
+    const common = [
+      'quinoa', 'chia', 'linhaça', 'castanha', 'amendoim', 'nozes',
+      'salmão', 'tilápia', 'camarão', 'lula', 'polvo', 'bacalhau',
+      'ricota', 'cottage', 'cream cheese', 'mussarela', 'cheddar',
+      'kiwi', 'morango', 'pêssego', 'pêra', 'ameixa', 'abacaxi',
+      'rúcula', 'agrião', 'acelga', 'beterraba', 'pepino', 'pimentão',
+      'cogumelo', 'palmito', 'azeitona', 'ervilha', 'vagem', 'quiabo',
+      'granola', 'cereais', 'biscoito', 'torrada', 'tapioca', 'polvilho'
+    ];
+    
+    // Alimentos menos comuns - encontrados em mercados maiores ou especializados (score: 0.6 - penalidade média)
+    const lessCommon = [
+      'tempeh', 'tofu', 'seitan', 'tahine', 'miso', 'kimchi',
+      'goji berry', 'açaí', 'pitaya', 'physalis', 'carambola',
+      'couve de bruxelas', 'aspargo', 'alcachofra', 'endívia',
+      'quinoa real', 'amaranto', 'trigo sarraceno', 'milheto',
+      'leite de amêndoas', 'leite de aveia', 'leite de coco',
+      'óleo de coco', 'óleo de abacate', 'vinagre balsâmico'
+    ];
+    
+    // Alimentos raros - difíceis de encontrar ou muito caros (score: 0.3 - alta penalidade)
+    const rare = [
+      'caviar', 'trufa', 'foie gras', 'wagyu', 'kobe', 'jamón ibérico',
+      'tâmaras medjool', 'pistache', 'macadâmia', 'pecã',
+      'spirulina', 'chlorella', 'wheatgrass', 'matcha premium',
+      'óleo de trufa', 'vinagre de champagne', 'sal do himalaia rosa',
+      'baunilha madagáscar', 'açafrão', 'cardamomo'
+    ];
+    
+    // Verificar em qual categoria o alimento se encaixa
+    for (const food of veryCommon) {
+      if (name.includes(food)) return 1.0;
+    }
+    
+    for (const food of common) {
+      if (name.includes(food)) return 0.8;
+    }
+    
+    for (const food of lessCommon) {
+      if (name.includes(food)) return 0.6;
+    }
+    
+    for (const food of rare) {
+      if (name.includes(food)) return 0.3;
+    }
+    
+    // Score padrão para alimentos não categorizados
+    return 0.7;
   }
 
 
