@@ -368,9 +368,21 @@ export default function MealPlans() {
     }
 
     try {
+      // Enriquecer dados com equivalências armazenadas
+      const enrichedMeals = mealPlan.map((meal, mealIndex) => ({
+        ...meal,
+        items: meal.items.map((item, itemIndex) => {
+          const foodItemId = `${mealIndex}-${item.food.id}-${itemIndex}`;
+          return {
+            ...item,
+            equivalents: equivalents[foodItemId] || [] // Adicionar equivalências se existirem
+          };
+        })
+      }));
+
       const planData = {
         name: planName.trim(),
-        meals: mealPlan,
+        meals: enrichedMeals, // Usar refeições enriquecidas com equivalências
         totalCalories: mealPlan.reduce((total, meal) => 
           total + meal.items.reduce((mealTotal, item) => 
             mealTotal + (item.food.calories * item.quantity / 100), 0

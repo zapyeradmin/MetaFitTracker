@@ -165,10 +165,25 @@ export default function SavedMealPlans() {
                 const carbs = ((food.carbs || food.carbohydrates || 0) * quantity / 100).toFixed(1);
                 const fats = ((food.fats || 0) * quantity / 100).toFixed(1);
                 
+                // Gerar seção de equivalências se disponíveis
+                const equivalentsSection = item.equivalents && item.equivalents.length > 0 
+                  ? `
+                    <div style="margin-top: 8px; padding: 8px; background: #ecfdf5; border-radius: 4px; border-left: 3px solid #059669;">
+                      <div style="font-size: 12px; font-weight: bold; color: #059669; margin-bottom: 4px;">✨ Sugestões de Equivalências:</div>
+                      ${item.equivalents.map((equiv: any, i: number) => `
+                        <div style="font-size: 11px; color: #065f46; margin: 2px 0;">
+                          ${i + 1}. <strong>${equiv.food.name}</strong> - ${equiv.calculatedPortion}g
+                          <span style="color: #6b7280;">(Score: ${(equiv.score * 100).toFixed(0)}%)</span>
+                        </div>
+                      `).join("")}
+                    </div>
+                  ` : '';
+                
                 return `
                   <div style="margin: 8px 0; padding: 8px; background: #f9fafb; border-radius: 4px; font-size: 14px; border-left: 3px solid #10b981;">
                     <strong>${food.name || 'Alimento'}</strong> - ${quantity}g<br>
                     Calorias: ${calories}kcal | Proteínas: ${protein}g | Carbs: ${carbs}g | Gorduras: ${fats}g
+                    ${equivalentsSection}
                   </div>
                 `;
               }).join("")}
@@ -439,26 +454,48 @@ export default function SavedMealPlans() {
                             const quantity = item.quantity || 100;
                             
                             return (
-                              <div
-                                key={foodIndex}
-                                className="flex justify-between items-center bg-slate-600/30 p-3 rounded"
-                              >
-                                <div>
-                                  <div className="text-white font-medium">{food.name}</div>
-                                  <div className="text-slate-400 text-sm">
-                                    Porção: {quantity}g
+                              <div key={foodIndex} className="bg-slate-600/30 p-3 rounded space-y-3">
+                                {/* Alimento principal */}
+                                <div className="flex justify-between items-center">
+                                  <div>
+                                    <div className="text-white font-medium">{food.name}</div>
+                                    <div className="text-slate-400 text-sm">
+                                      Porção: {quantity}g
+                                    </div>
+                                  </div>
+                                  <div className="text-right text-sm">
+                                    <div className="text-emerald-400">
+                                      {Math.round((food.calories * quantity) / 100)}kcal
+                                    </div>
+                                    <div className="text-slate-400">
+                                      P: {((food.protein || food.proteins || 0) * quantity / 100).toFixed(1)}g | 
+                                      C: {((food.carbs || food.carbohydrates || 0) * quantity / 100).toFixed(1)}g | 
+                                      G: {((food.fats || 0) * quantity / 100).toFixed(1)}g
+                                    </div>
                                   </div>
                                 </div>
-                                <div className="text-right text-sm">
-                                  <div className="text-emerald-400">
-                                    {Math.round((food.calories * quantity) / 100)}kcal
+
+                                {/* Equivalências (se disponíveis) */}
+                                {item.equivalents && item.equivalents.length > 0 && (
+                                  <div className="border-t border-slate-500/30 pt-3">
+                                    <div className="text-emerald-400 text-xs font-semibold mb-2 flex items-center gap-1">
+                                      ✨ Sugestões de Equivalências:
+                                    </div>
+                                    <div className="space-y-1">
+                                      {item.equivalents.map((equiv: any, equivIndex: number) => (
+                                        <div key={equivIndex} className="text-xs text-slate-300 bg-emerald-500/10 p-2 rounded">
+                                          <span className="text-emerald-300 font-medium">
+                                            {equivIndex + 1}. {equiv.food.name}
+                                          </span>
+                                          <span className="text-slate-400 ml-2">
+                                            - {equiv.calculatedPortion}g 
+                                            (Score: {(equiv.score * 100).toFixed(0)}%)
+                                          </span>
+                                        </div>
+                                      ))}
+                                    </div>
                                   </div>
-                                  <div className="text-slate-400">
-                                    P: {((food.protein || food.proteins || 0) * quantity / 100).toFixed(1)}g | 
-                                    C: {((food.carbs || food.carbohydrates || 0) * quantity / 100).toFixed(1)}g | 
-                                    G: {((food.fats || 0) * quantity / 100).toFixed(1)}g
-                                  </div>
-                                </div>
+                                )}
                               </div>
                             );
                           })}
