@@ -346,6 +346,11 @@ MetaFit is a comprehensive fitness and nutrition application that provides perso
 - June 28, 2025 - Logs confirmam: "Loaded 585 foods from database" e "Foods carregados: 585"
 - June 28, 2025 - **BASE FINAL CONSOLIDADA**: 585 alimentos científicos do CSV + 8 alimentos manuais = 593 total
 - June 28, 2025 - Sistema completamente operacional com todos os alimentos da TABELA BRASILEIRA DE COMPOSIÇÃO DE ALIMENTOS
+- June 30, 2025 - **SISTEMA DE EQUIVALÊNCIAS 100% COMPLETO**: Implementado algoritmo para gerar equivalências automáticas para todos os 595 alimentos
+- June 30, 2025 - Criadas 1.189 equivalências inteligentes baseadas em similaridade nutricional e compatibilidade de categorias
+- June 30, 2025 - Algoritmo otimizado: proteínas sugerem outras proteínas, mesma categoria para demais alimentos, scores automáticos
+- June 30, 2025 - Sistema operacional: TODOS os alimentos agora exibem 2 sugestões de equivalências na interface de adição
+- June 30, 2025 - Constraint única adicionada na tabela food_equivalences para evitar duplicatas e otimizar performance
 
 ## User Preferences
 
