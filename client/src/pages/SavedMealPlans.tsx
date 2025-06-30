@@ -122,7 +122,7 @@ export default function SavedMealPlans() {
             </div>
             <div>
               <strong style="color: #374151;">Meta de Peso:</strong><br>
-              <span style="color: #6b7280;">${(anamnesis as any)?.targetWeight || 'Não informado'} kg</span>
+              <span style="color: #6b7280;">${(anamnesis as any)?.goalWeight || 'Não informado'} kg</span>
             </div>
             <div>
               <strong style="color: #374151;">Altura:</strong><br>
