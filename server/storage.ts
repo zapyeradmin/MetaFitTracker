@@ -511,7 +511,7 @@ export class DatabaseStorage implements IStorage {
     }
   }
 
-  // Food equivalence logic implementation
+  // Food equivalence logic implementation - Versão simplificada e funcional
   async getEquivalentFoods(foodId: number, quantity: number): Promise<Array<{
     food: Food;
     calculatedPortion: number;
@@ -523,66 +523,39 @@ export class DatabaseStorage implements IStorage {
       fats: { original: number; equivalent: number; diff: number };
     };
   }>> {
-    // Passo 1: Obter dados do alimento original
+    console.log(`🔍 Buscando equivalências para alimento ID: ${foodId}, quantidade: ${quantity}g`);
+    
+    // Buscar o alimento original
     const originalFood = await this.getFoodById(foodId);
     if (!originalFood) {
+      console.log(`❌ Alimento ${foodId} não encontrado`);
+      return [];
+    }
+    
+    console.log(`📋 Alimento: ${originalFood.name} (${originalFood.category})`);
+
+    // Buscar todos os alimentos da mesma categoria (versão simples)
+    const allFoods = await db.select().from(foods).where(eq(foods.category, originalFood.category));
+    console.log(`📦 Encontrados ${allFoods.length} alimentos na categoria ${originalFood.category}`);
+    
+    // Filtrar candidatos (excluir o próprio alimento)
+    const candidates = allFoods.filter(food => food.id !== foodId);
+    console.log(`🎯 ${candidates.length} candidatos para equivalência`);
+
+    if (candidates.length === 0) {
+      console.log(`⚠️ Nenhum candidato encontrado`);
       return [];
     }
 
-    // Calcular valores alvo baseados na quantidade
+    // Calcular valores nutricionais alvo
     const targetCalories = (originalFood.calories / 100) * quantity;
     const targetProteins = (originalFood.proteins / 100) * quantity;
     const targetCarbs = (originalFood.carbohydrates / 100) * quantity;
     const targetFats = (originalFood.fats / 100) * quantity;
 
-    // Passo 2: Buscar candidatos com diversidade de sabores
-    let candidates: Food[] = [];
-    const primaryMacro = this.getPrimaryMacroForCategory(originalFood.category);
-    
-    if (primaryMacro === 'proteins') {
-      // Para proteínas, buscar variedade de fontes proteicas
-      const proteinCategories = [
-        'Proteínas', 'Carne', 'Carnes', 'Aves', 'Frango', 
-        'Peixe', 'Peixes', 'Ovos', 'Laticínios', 'Leite',
-        'Queijo', 'Iogurte', 'Suplementos'
-      ];
+    console.log(`🎯 Metas: ${targetCalories}kcal, ${targetProteins}g prot, ${targetCarbs}g carb, ${targetFats}g gord`);
 
-      let allCandidates: Food[] = [];
-      
-      // Buscar em múltiplas categorias de proteína
-      for (const category of proteinCategories) {
-        try {
-          const categoryFoods = await this.getFoodsByCategory(category);
-          allCandidates.push(...categoryFoods);
-        } catch (error) {
-          continue;
-        }
-      }
-
-      // Buscar proteínas por nome e teor proteico
-      try {
-        const proteinNames = await db.select().from(foods).where(
-          sql`${foods.name} ILIKE '%whey%' OR 
-              ${foods.name} ILIKE '%albumina%' OR 
-              ${foods.name} ILIKE '%proteína%' OR
-              ${foods.proteins} > 15`
-        );
-        allCandidates.push(...proteinNames);
-      } catch (error) {
-        console.log('Erro ao buscar proteínas por nome:', error);
-      }
-
-      // Remover duplicatas
-      candidates = allCandidates.filter((food, index, self) => 
-        index === self.findIndex(f => f.id === food.id)
-      );
-    } else {
-      // Para outras categorias, manter lógica original
-      candidates = await this.getFoodsByCategory(originalFood.category);
-    }
-    
-    const filteredCandidates = candidates.filter(food => food.id !== originalFood.id);
-
+    // Calcular equivalências de forma simples
     const scoredCandidates: Array<{
       food: Food;
       calculatedPortion: number;
@@ -595,144 +568,74 @@ export class DatabaseStorage implements IStorage {
       };
     }> = [];
 
-    for (const candidate of filteredCandidates) {
-      // Passo 3: Determinar macronutriente principal por categoria
-      let newPortion = 100;
-      const primaryMacro = this.getPrimaryMacroForCategory(originalFood.category);
-      let targetMacroValue: number;
-      let candidateMacroValuePer100g: number;
-
-      // Define os valores alvo baseado no macro principal
-      if (primaryMacro === 'proteins' && candidate.proteins > 0) {
-        targetMacroValue = targetProteins;
-        candidateMacroValuePer100g = candidate.proteins;
-      } else if (primaryMacro === 'carbohydrates' && candidate.carbohydrates > 0) {
-        targetMacroValue = targetCarbs;
-        candidateMacroValuePer100g = candidate.carbohydrates;
-      } else if (primaryMacro === 'fats' && candidate.fats > 0) {
-        targetMacroValue = targetFats;
-        candidateMacroValuePer100g = candidate.fats;
-      } else {
-        // Fallback para calorias
-        targetMacroValue = targetCalories;
-        candidateMacroValuePer100g = candidate.calories;
+    // Calcular equivalências de forma simples baseada em calorias
+    for (const candidate of candidates) {
+      // Usar calorias como base para calcular a nova porção
+      const newPortion = candidate.calories > 0 ? (targetCalories / candidate.calories) * 100 : 100;
+      
+      // Verificar se a porção é razoável
+      if (newPortion < 10 || newPortion > 500) {
+        console.log(`❌ Porção inviável para ${candidate.name}: ${Math.round(newPortion)}g`);
+        continue;
       }
-
-      // Calcula a nova porção para equiparar o macro principal
-      if (candidateMacroValuePer100g > 0) {
-        newPortion = (targetMacroValue / candidateMacroValuePer100g) * 100;
-      }
-
-      // Passo 4: Calcular valores nutricionais com a nova porção
+      
+      // Calcular valores nutricionais da nova porção
       const newCalories = (candidate.calories / 100) * newPortion;
       const newProteins = (candidate.proteins / 100) * newPortion;
       const newCarbs = (candidate.carbohydrates / 100) * newPortion;
       const newFats = (candidate.fats / 100) * newPortion;
-
-      // Passo 5: Calcular score de similaridade (menor é melhor)
+      
+      // Calcular diferenças percentuais (menor = melhor)
       const diffCalories = targetCalories > 0 ? Math.abs(newCalories - targetCalories) / targetCalories : 0;
       const diffProteins = targetProteins > 0 ? Math.abs(newProteins - targetProteins) / targetProteins : 0;
       const diffCarbs = targetCarbs > 0 ? Math.abs(newCarbs - targetCarbs) / targetCarbs : 0;
       const diffFats = targetFats > 0 ? Math.abs(newFats - targetFats) / targetFats : 0;
-
-      // Aplicar bônus de diversidade de sabor para proteínas
-      let diversityBonus = 0;
-      if (primaryMacro === 'proteins') {
-        // Calcular bônus de diversidade baseado no tipo de proteína
-        const originalName = originalFood.name.toLowerCase();
-        const candidateName = candidate.name.toLowerCase();
-        
-        // Mapeamento de tipos de proteína
-        const proteinTypes = {
-          beef: ['bovina', 'boi', 'vaca', 'carne', 'patinho', 'alcatra', 'picanha', 'músculo'],
-          chicken: ['frango', 'galinha', 'ave', 'peito', 'coxa', 'asa'],
-          fish: ['peixe', 'salmão', 'tilápia', 'sardinha', 'atum', 'bacalhau', 'linguado'],
-          pork: ['suína', 'porco', 'presunto', 'bacon', 'costela'],
-          eggs: ['ovo', 'clara', 'gema'],
-          dairy: ['leite', 'queijo', 'iogurte', 'requeijão', 'cottage'],
-          supplements: ['whey', 'albumina', 'proteína', 'suplemento', 'isolado', 'concentrado']
-        };
-
-        // Identificar tipos
-        let originalType = 'other';
-        let candidateType = 'other';
-
-        for (const [type, keywords] of Object.entries(proteinTypes)) {
-          if (keywords.some(keyword => originalName.includes(keyword))) {
-            originalType = type;
-          }
-          if (keywords.some(keyword => candidateName.includes(keyword))) {
-            candidateType = type;
-          }
-        }
-
-        // Calcular bônus baseado na diversidade
-        if (originalType !== candidateType && originalType !== 'other' && candidateType !== 'other') {
-          // Priorizar certas transições específicas
-          if (originalType === 'beef' && (candidateType === 'chicken' || candidateType === 'fish')) {
-            diversityBonus = 0.3; // Bônus alto para carne → frango/peixe
-          } else if (originalType === 'eggs' && (candidateType === 'supplements' || candidateType === 'beef' || candidateType === 'chicken')) {
-            diversityBonus = 0.25; // Bônus alto para ovos → whey/carne
-          } else if (originalType === 'chicken' && candidateType === 'fish') {
-            diversityBonus = 0.2; // Bônus médio para frango → peixe
-          } else {
-            diversityBonus = 0.15; // Bônus padrão para outras mudanças de tipo
-          }
-        } else if (originalType === candidateType && originalType !== 'other') {
-          diversityBonus = 0.05; // Bônus menor para variações dentro do mesmo tipo
-        }
-
-        // Bônus extra para suplementos quando o original não é suplemento
-        if (originalType !== 'supplements' && candidateType === 'supplements') {
-          diversityBonus += 0.1;
-        }
-      }
-
-      // Score de disponibilidade (alimentos mais comuns têm prioridade)
-      const availabilityPenalty = (1 - this.getAvailabilityScore(candidate.name)) * 0.3;
       
-      // Pesos: 30% calorias, 15% cada macro, 25% disponibilidade, bônus diversidade
-      const score = (diffCalories * 0.3) + (diffProteins * 0.15) + (diffCarbs * 0.15) + (diffFats * 0.15) + availabilityPenalty - diversityBonus;
-
-      // Debug para verificar valores
-      console.log(`Candidate: ${candidate.name}, Score: ${score}, Portion: ${newPortion}`);
+      // Score simples (média das diferenças)
+      const nutritionalScore = (diffCalories + diffProteins + diffCarbs + diffFats) / 4;
       
-      // Filtrar apenas porções razoáveis (entre 10g e 500g) - score mais permissivo
-      if (newPortion >= 10 && newPortion <= 500 && !isNaN(score) && score < 5) {
-        scoredCandidates.push({
-          food: candidate,
-          calculatedPortion: Math.round(newPortion),
-          score: score,
-          nutritionalComparison: {
-            calories: { 
-              original: Math.round(targetCalories * 10) / 10, 
-              equivalent: Math.round(newCalories * 10) / 10, 
-              diff: Math.round(diffCalories * 1000) / 10 
-            },
-            proteins: { 
-              original: Math.round(targetProteins * 10) / 10, 
-              equivalent: Math.round(newProteins * 10) / 10, 
-              diff: Math.round(diffProteins * 1000) / 10 
-            },
-            carbohydrates: { 
-              original: Math.round(targetCarbs * 10) / 10, 
-              equivalent: Math.round(newCarbs * 10) / 10, 
-              diff: Math.round(diffCarbs * 1000) / 10 
-            },
-            fats: { 
-              original: Math.round(targetFats * 10) / 10, 
-              equivalent: Math.round(newFats * 10) / 10, 
-              diff: Math.round(diffFats * 1000) / 10 
-            },
+      // Bônus para alimentos comuns no Brasil
+      const availabilityScore = this.getAvailabilityScore(candidate.name);
+      const finalScore = nutritionalScore * (2 - availabilityScore); // Favorece alimentos comuns
+      
+      console.log(`✅ ${candidate.name}: porção ${Math.round(newPortion)}g, score ${finalScore.toFixed(3)}`);
+      
+      scoredCandidates.push({
+        food: candidate,
+        calculatedPortion: Math.round(newPortion),
+        score: finalScore,
+        nutritionalComparison: {
+          calories: { 
+            original: Math.round(targetCalories * 10) / 10, 
+            equivalent: Math.round(newCalories * 10) / 10, 
+            diff: Math.round(diffCalories * 1000) / 10 
           },
-        });
-      }
+          proteins: { 
+            original: Math.round(targetProteins * 10) / 10, 
+            equivalent: Math.round(newProteins * 10) / 10, 
+            diff: Math.round(diffProteins * 1000) / 10 
+          },
+          carbohydrates: { 
+            original: Math.round(targetCarbs * 10) / 10, 
+            equivalent: Math.round(newCarbs * 10) / 10, 
+            diff: Math.round(diffCarbs * 1000) / 10 
+          },
+          fats: { 
+            original: Math.round(targetFats * 10) / 10, 
+            equivalent: Math.round(newFats * 10) / 10, 
+            diff: Math.round(diffFats * 1000) / 10 
+          },
+        },
+      });
     }
 
-    // Passo 6: Retornar os 2 melhores candidatos
-    return scoredCandidates
+    // Retornar os 2 melhores candidatos ordenados por score
+    const result = scoredCandidates
       .sort((a, b) => a.score - b.score)
       .slice(0, 2);
+      
+    console.log(`✅ Retornando ${result.length} equivalências para ${originalFood.name}`);
+    return result;
   }
 
   // Método auxiliar para determinar macronutriente principal por categoria
