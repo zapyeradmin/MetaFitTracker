@@ -24,6 +24,7 @@ import {
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, like, desc, and } from "drizzle-orm";
+import { randomUUID } from "crypto";
 
 export interface IStorage {
   // User operations for custom authentication
@@ -99,7 +100,10 @@ export class DatabaseStorage implements IStorage {
   }
 
   async createUser(userData: Omit<InsertUser, 'id'>): Promise<User> {
-    const [user] = await db.insert(users).values(userData).returning();
+    const [user] = await db.insert(users).values({
+      id: randomUUID(),
+      ...userData
+    }).returning();
     return user;
   }
 
@@ -153,7 +157,10 @@ export class DatabaseStorage implements IStorage {
   }
 
   async createUserProfile(profile: InsertUserProfile): Promise<UserProfile> {
-    const [newProfile] = await db.insert(userProfiles).values(profile).returning();
+    const [newProfile] = await db.insert(userProfiles).values({
+      id: randomUUID(),
+      ...profile
+    }).returning();
     return newProfile;
   }
 
@@ -175,6 +182,7 @@ export class DatabaseStorage implements IStorage {
       height: anamnesisData.height,
       currentWeight: anamnesisData.currentWeight,
       goalWeight: anamnesisData.goalWeight,
+      country: anamnesisData.country,
       state: anamnesisData.state,
       city: anamnesisData.city,
       objective: anamnesisData.objective,
@@ -216,6 +224,7 @@ export class DatabaseStorage implements IStorage {
       .where(eq(anamnesis.userId, anamnesisData.userId));
     
     const [anamnesisRecord] = await db.insert(anamnesis).values({
+      id: randomUUID(),
       ...anamnesisData,
       isActive: true,
       createdAt: new Date(),
@@ -261,6 +270,7 @@ export class DatabaseStorage implements IStorage {
 
   async createNotification(notificationData: InsertNotification): Promise<Notification> {
     const [notification] = await db.insert(notifications).values({
+      id: randomUUID(),
       ...notificationData,
       createdAt: new Date()
     }).returning();
@@ -285,6 +295,7 @@ export class DatabaseStorage implements IStorage {
 
   async createReminderSettings(settingsData: InsertReminderSettings): Promise<ReminderSettings> {
     const [settings] = await db.insert(reminderSettings).values({
+      id: randomUUID(),
       ...settingsData,
       createdAt: new Date(),
       updatedAt: new Date()
